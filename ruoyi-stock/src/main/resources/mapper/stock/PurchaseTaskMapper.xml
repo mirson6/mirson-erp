@@ -1,0 +1,343 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.stock.mapper.PurchaseTaskMapper">
+
+    <resultMap type="PurchaseTask" id="PurchaseTaskResult">
+        <result property="id"    column="id"    />
+        <result property="purchaseTaskNumber"    column="purchase_task_number"    />
+        <result property="productionPlanId"    column="production_plan_id"    />
+        <result property="standardOrder"    column="standard_order"    />
+        <result property="productionMaterialId"    column="production_material_id"    />
+        <result property="salesDetailId"    column="sales_detail_id"    />
+        <result property="productionOrder"    column="production_order"    />
+        <result property="materialId"    column="material_id"    />
+        <result property="materialType"    column="material_type"    />
+        <result property="materialCode"    column="material_code"    />
+        <result property="materialDescription"    column="material_description"    />
+        <result property="materialCategory"    column="material_category"    />
+        <result property="subMaterialCategory"    column="sub_material_category"    />
+        <result property="parentMaterialCode"    column="parent_material_code"    />
+        <result property="productNumber"    column="product_number"    />
+        <result property="oldBomCode"    column="old_bom_code"    />
+        <result property="workCenter"    column="work_center"    />
+        <result property="applicationDate"    column="application_date"    />
+        <result property="purchaseOrderNumber"    column="purchase_order_number"    />
+        <result property="returnMaterialCode"    column="return_material_code"    />
+        <result property="branchFactory"    column="branch_factory"    />
+        <result property="warehouseCode"    column="warehouse_code"    />
+        <result property="warehouseName"    column="warehouse_name"    />
+        <result property="originalDemandQuantity"    column="original_demand_quantity"    />
+        <result property="originalUnit"    column="original_unit"    />
+        <result property="purchaseUnit"    column="purchase_unit"    />
+        <result property="productionDemandQuantity"    column="production_demand_quantity"    />
+        <result property="purchasedDemand"    column="purchased_demand"    />
+        <result property="receivedQuantity"    column="received_quantity"    />
+        <result property="inventoryQuantity"    column="inventory_quantity"    />
+        <result property="inspectionDate"    column="inspection_date"    />
+        <result property="foreignTradeCode"    column="foreign_trade_code"    />
+        <result property="shippedQuantity"    column="shipped_quantity"    />
+        <result property="foreignTradeName"    column="foreign_trade_name"    />
+        <result property="customerName"    column="customer_name"    />
+        <result property="customerNumber"    column="customer_number"    />
+        <result property="sequenceNumber"    column="sequence_number"    />
+        <result property="act"    column="act"    />
+        <result property="taskStatus"    column="task_status"    />
+        <result property="hasProcurementTaskNumber"  column="has_procurement_task_number"  jdbcType="VARCHAR"  javaType="string"  />
+        <result property="isCombined"    column="is_combined"    />
+        <result property="formStatus"    column="form_status"    />
+        <result property="approver"    column="approver"    />
+        <result property="approvalDate"    column="approval_date"    />
+        <result property="creator"    column="creator"    />
+        <result property="creationTime"    column="creation_time"    />
+        <result property="modifier"    column="modifier"    />
+        <result property="modificationTime"    column="modification_time"    />
+        <result property="innerOrder"    column="inner_order"    />
+    </resultMap>
+
+    <sql id="selectPurchaseTaskVo">
+        select a.*
+        from purchase_task a
+    </sql>
+
+    <select id="selectPurchaseTaskList" parameterType="PurchaseTask"  resultMap="PurchaseTaskResult" >
+        select a.id, a.purchase_task_number, a.production_plan_id, a.standard_order, a.production_material_id, a.sales_detail_id,  a.production_order, a.material_id, a.material_type, a.material_code, a.material_description, a.material_category, a.sub_material_category, a.parent_material_code, a.product_number, b.old_material_code as old_bom_code, a.work_center, a.application_date, a.purchase_order_number, a.return_material_code, a.branch_factory, a.warehouse_code, a.warehouse_name, a.original_demand_quantity, a.original_unit, a.production_demand_quantity, b.inventory_quantity, a.inspection_date, a.shipped_quantity, a.foreign_trade_code, a.foreign_trade_name, a.customer_name, a.customer_number, a.sequence_number, a.act, a.task_status, a.has_procurement_task_number, a.is_combined, a.form_status, a.approver, a.approval_date, a.creator, a.creation_time, a.modifier, a.modification_time, a.inner_order
+        from purchase_task a
+        left join bom_main b on a.material_id = b.id
+        <where>
+            <if test="purchaseTaskNumber != null  and purchaseTaskNumber != ''"> and a.purchase_task_number like concat('%', #{purchaseTaskNumber}, '%')</if>
+            <if test="productionPlanId != null "> and a.production_plan_id = #{productionPlanId}</if>
+            <if test="standardOrder != null  and standardOrder.indexOf(',') == -1"> and a.standard_order like concat('%', #{standardOrder}, '%')</if>
+            <if test="standardOrder != null  and standardOrder.indexOf(',') != -1">
+                and a.standard_order in
+                <foreach item="id" collection="multiStandardOrder" open="(" separator="," close=")">
+                    #{id}
+                </foreach>
+            </if>
+            <if test="productionMaterialId != null "> and a.production_material_id = #{productionMaterialId}</if>
+            <if test="salesDetailId != null "> and a.sales_detail_id = #{salesDetailId}</if>
+            <if test="productionOrder != null  and productionOrder != ''"> and a.production_order like concat('%', #{productionOrder}, '%')</if>
+            <if test="materialType != null  and materialType != ''"> and a.material_type = #{materialType}</if>
+            <if test="materialCode != null  and materialCode != ''"> and a.material_code like concat('%', #{materialCode}, '%')</if>
+            <if test="materialDescription != null  and materialDescription != ''"> and a.material_description like concat('%', #{materialDescription}, '%')</if>
+            <if test="materialCategory != null  and materialCategory != ''"> and a.material_category = #{materialCategory}</if>
+            <if test="subMaterialCategory != null  and subMaterialCategory != ''"> and a.sub_material_category = #{subMaterialCategory}</if>
+            <if test="parentMaterialCode != null  and parentMaterialCode != ''"> and a.parent_material_code like concat('%', #{parentMaterialCode}, '%')</if>
+            <if test="productNumber != null  and productNumber != ''"> and a.product_number like concat('%', #{productNumber}, '%')</if>
+            <if test="oldBomCode != null  and oldBomCode != ''"> and a.old_bom_code like concat('%', #{oldBomCode}, '%')</if>
+            <if test="workCenter != null  and workCenter != ''"> and a.work_center = #{workCenter}</if>
+            <if test="params.beginApplicationDate != null and params.beginApplicationDate != '' and params.endApplicationDate != null and params.endApplicationDate != ''"> and a.application_date between #{params.beginApplicationDate} and #{params.endApplicationDate}</if>
+            <if test="purchaseOrderNumber != null  and purchaseOrderNumber != ''"> and a.purchase_order_number like concat('%', #{purchaseOrderNumber}, '%')</if>
+            <if test="returnMaterialCode != null  and returnMaterialCode != ''"> and a.return_material_code like concat('%', #{returnMaterialCode}, '%')</if>
+            <if test="branchFactory != null  and branchFactory != ''"> and a.branch_factory = #{branchFactory}</if>
+            <if test="hasProcurementTaskNumber != null  and hasProcurementTaskNumber == 'Y'.toString()"> and (a.purchase_task_number is not null or a.purchase_task_number != '') </if>
+            <if test="hasProcurementTaskNumber != null  and hasProcurementTaskNumber == 'N'.toString()"> and (a.purchase_task_number is null or a.purchase_task_number = '') </if>
+            <if test="isCombined != null  and isCombined != ''"> and a.is_combined = #{isCombined}</if>
+            <if test="innerOrder != null "> and a.inner_order = #{innerOrder}</if>
+        </where>
+        order by a.id desc
+    </select>
+
+    <select id="selectPurchaseTaskListByIds" parameterType="PurchaseTask"  resultMap="PurchaseTaskResult" >
+        <include refid="selectPurchaseTaskVo"/>
+        where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </select>
+
+    <select id="selectPurchaseTaskById" parameterType="Long" resultMap="PurchaseTaskResult">
+        <include refid="selectPurchaseTaskVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertPurchaseTask" parameterType="PurchaseTask" useGeneratedKeys="true" keyProperty="id">
+        insert into purchase_task
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="purchaseTaskNumber != null">purchase_task_number,</if>
+            <if test="productionPlanId != null">production_plan_id,</if>
+            <if test="standardOrder != null">standard_order,</if>
+            <if test="salesDetailId != null">sales_detail_id,</if>
+            <if test="productionMaterialId != null">production_material_id,</if>
+            <if test="productionOrder != null">production_order,</if>
+            <if test="materialId != null">material_id,</if>
+            <if test="materialType != null">material_type,</if>
+            <if test="materialCode != null">material_code,</if>
+            <if test="materialDescription != null">material_description,</if>
+            <if test="materialCategory != null">material_category,</if>
+            <if test="subMaterialCategory != null">sub_material_category,</if>
+            <if test="parentMaterialCode != null">parent_material_code,</if>
+            <if test="productNumber != null">product_number,</if>
+            <if test="oldBomCode != null">old_bom_code,</if>
+            <if test="workCenter != null">work_center,</if>
+            <if test="applicationDate != null">application_date,</if>
+            <if test="purchaseOrderNumber != null">purchase_order_number,</if>
+            <if test="returnMaterialCode != null">return_material_code,</if>
+            <if test="branchFactory != null">branch_factory,</if>
+            <if test="warehouseCode != null">warehouse_code,</if>
+            <if test="warehouseName != null">warehouse_name,</if>
+            <if test="originalDemandQuantity != null">original_demand_quantity,</if>
+            <if test="originalUnit != null">original_unit,</if>
+            <if test="purchaseUnit != null">purchase_unit,</if>
+            <if test="productionDemandQuantity != null">production_demand_quantity,</if>
+            <if test="purchasedDemand != null">purchased_demand,</if>
+            <if test="receivedQuantity != null">received_quantity,</if>
+            <if test="inventoryQuantity != null">inventory_quantity,</if>
+            <if test="inspectionDate != null">inspection_date,</if>
+            <if test="foreignTradeCode != null">foreign_trade_code,</if>
+            <if test="shippedQuantity != null">shipped_quantity,</if>
+            <if test="foreignTradeName != null">foreign_trade_name,</if>
+            <if test="customerName != null">customer_name,</if>
+            <if test="customerNumber != null">customer_number,</if>
+            <if test="sequenceNumber != null">sequence_number,</if>
+            <if test="act != null">act,</if>
+            <if test="taskStatus != null">task_status,</if>
+            <if test="hasProcurementTaskNumber != null">has_procurement_task_number,</if>
+            <if test="isCombined != null">is_combined,</if>
+            <if test="formStatus != null">form_status,</if>
+            <if test="approver != null">approver,</if>
+            <if test="approvalDate != null">approval_date,</if>
+            <if test="creator != null">creator,</if>
+            <if test="creationTime != null">creation_time,</if>
+            <if test="modifier != null">modifier,</if>
+            <if test="modificationTime != null">modification_time,</if>
+            <if test="innerOrder != null">inner_order,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="purchaseTaskNumber != null">#{purchaseTaskNumber},</if>
+            <if test="productionPlanId != null">#{productionPlanId},</if>
+            <if test="standardOrder != null">#{standardOrder},</if>
+            <if test="salesDetailId != null">#{salesDetailId},</if>
+            <if test="productionMaterialId != null">#{productionMaterialId},</if>
+            <if test="productionOrder != null">#{productionOrder},</if>
+            <if test="materialId != null">#{materialId},</if>
+            <if test="materialType != null">#{materialType},</if>
+            <if test="materialCode != null">#{materialCode},</if>
+            <if test="materialDescription != null">#{materialDescription},</if>
+            <if test="materialCategory != null">#{materialCategory},</if>
+            <if test="subMaterialCategory != null">#{subMaterialCategory},</if>
+            <if test="parentMaterialCode != null">#{parentMaterialCode},</if>
+            <if test="productNumber != null">#{productNumber},</if>
+            <if test="oldBomCode != null">#{oldBomCode},</if>
+            <if test="workCenter != null">#{workCenter},</if>
+            <if test="applicationDate != null">#{applicationDate},</if>
+            <if test="purchaseOrderNumber != null">#{purchaseOrderNumber},</if>
+            <if test="returnMaterialCode != null">#{returnMaterialCode},</if>
+            <if test="branchFactory != null">#{branchFactory},</if>
+            <if test="warehouseCode != null">#{warehouseCode},</if>
+            <if test="warehouseName != null">#{warehouseName},</if>
+            <if test="originalDemandQuantity != null">#{originalDemandQuantity},</if>
+            <if test="originalUnit != null">#{originalUnit},</if>
+            <if test="purchaseUnit != null">#{purchaseUnit},</if>
+            <if test="productionDemandQuantity != null">#{productionDemandQuantity},</if>
+            <if test="purchasedDemand != null">#{purchasedDemand},</if>
+            <if test="receivedQuantity != null">#{receivedQuantity},</if>
+            <if test="inventoryQuantity != null">#{inventoryQuantity},</if>
+            <if test="inspectionDate != null">#{inspectionDate},</if>
+            <if test="foreignTradeCode != null">#{foreignTradeCode},</if>
+            <if test="shippedQuantity != null">#{shippedQuantity},</if>
+            <if test="foreignTradeName != null">#{foreignTradeName},</if>
+            <if test="customerName != null">#{customerName},</if>
+            <if test="customerNumber != null">#{customerNumber},</if>
+            <if test="sequenceNumber != null">#{sequenceNumber},</if>
+            <if test="act != null">#{act},</if>
+            <if test="taskStatus != null">#{taskStatus},</if>
+            <if test="hasProcurementTaskNumber != null">#{hasProcurementTaskNumber},</if>
+            <if test="isCombined != null">#{isCombined},</if>
+            <if test="formStatus != null">#{formStatus},</if>
+            <if test="approver != null">#{approver},</if>
+            <if test="approvalDate != null">#{approvalDate},</if>
+            <if test="creator != null">#{creator},</if>
+            <if test="creationTime != null">#{creationTime},</if>
+            <if test="modifier != null">#{modifier},</if>
+            <if test="modificationTime != null">#{modificationTime},</if>
+            <if test="innerOrder != null">#{innerOrder},</if>
+        </trim>
+    </insert>
+
+
+    <update id="updatePurchaseTaskWithoutNullCheck" parameterType="PurchaseTask">
+        update purchase_task
+        <trim prefix="SET" suffixOverrides=",">
+            purchase_task_number = #{purchaseTaskNumber},
+            production_plan_id = #{productionPlanId},
+            standard_order = #{standardOrder},
+            sales_detail_id = #{salesDetailId},
+            production_material_id = #{productionMaterialId},
+            production_order = #{productionOrder},
+            material_id = #{materialId},
+            material_type = #{materialType},
+            material_code = #{materialCode},
+            material_description = #{materialDescription},
+            material_category = #{materialCategory},
+            sub_material_category = #{subMaterialCategory},
+            parent_material_code = #{parentMaterialCode},
+            product_number = #{productNumber},
+            old_bom_code = #{oldBomCode},
+            work_center = #{workCenter},
+            application_date = #{applicationDate},
+            purchase_order_number = #{purchaseOrderNumber},
+            return_material_code = #{returnMaterialCode},
+            branch_factory = #{branchFactory},
+            warehouse_code = #{warehouseCode},
+            warehouse_name = #{warehouseName},
+            original_demand_quantity = #{originalDemandQuantity},
+            original_unit = #{originalUnit},
+            purchase_unit = #{purchaseUnit},
+            production_demand_quantity = #{productionDemandQuantity},
+            purchased_demand = #{purchasedDemand},
+            received_quantity = #{receivedQuantity},
+            inventory_quantity = #{inventoryQuantity},
+            inspection_date = #{inspectionDate},
+            foreign_trade_code = #{foreignTradeCode},
+            shipped_quantity = #{shippedQuantity},
+            foreign_trade_name = #{foreignTradeName},
+            customer_name = #{customerName},
+            customer_number = #{customerNumber},
+            sequence_number = #{sequenceNumber},
+            act = #{act},
+            task_status = #{taskStatus},
+            has_procurement_task_number = #{hasProcurementTaskNumber},
+            is_combined = #{isCombined},
+            form_status = #{formStatus},
+            approver = #{approver},
+            approval_date = #{approvalDate},
+            modifier = #{modifier},
+            modification_time = #{modificationTime},
+            inner_order = #{innerOrder},
+        </trim>
+        where id = #{id}
+    </update>
+
+    <update id="updatePurchaseTask" parameterType="PurchaseTask">
+        update purchase_task
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="purchaseTaskNumber != null">purchase_task_number = #{purchaseTaskNumber},</if>
+            <if test="productionPlanId != null">production_plan_id = #{productionPlanId},</if>
+            <if test="standardOrder != null">standard_order = #{standardOrder},</if>
+            <if test="salesDetailId != null">sales_detail_id = #{salesDetailId},</if>
+            <if test="productionMaterialId != null">production_material_id = #{productionMaterialId},</if>
+            <if test="productionOrder != null">production_order = #{productionOrder},</if>
+            <if test="materialId != null">material_id = #{materialId},</if>
+            <if test="materialType != null">material_type = #{materialType},</if>
+            <if test="materialCode != null">material_code = #{materialCode},</if>
+            <if test="materialDescription != null">material_description = #{materialDescription},</if>
+            <if test="materialCategory != null">material_category = #{materialCategory},</if>
+            <if test="subMaterialCategory != null">sub_material_category = #{subMaterialCategory},</if>
+            <if test="parentMaterialCode != null">parent_material_code = #{parentMaterialCode},</if>
+            <if test="productNumber != null">product_number = #{productNumber},</if>
+            <if test="oldBomCode != null">old_bom_code = #{oldBomCode},</if>
+            <if test="workCenter != null">work_center = #{workCenter},</if>
+            <if test="applicationDate != null">application_date = #{applicationDate},</if>
+            <if test="purchaseOrderNumber != null">purchase_order_number = #{purchaseOrderNumber},</if>
+            <if test="returnMaterialCode != null">return_material_code = #{returnMaterialCode},</if>
+            <if test="branchFactory != null">branch_factory = #{branchFactory},</if>
+            <if test="warehouseCode != null">warehouse_code = #{warehouseCode},</if>
+            <if test="warehouseName != null">warehouse_name = #{warehouseName},</if>
+            <if test="originalDemandQuantity != null">original_demand_quantity = #{originalDemandQuantity},</if>
+            <if test="originalUnit != null">original_unit = #{originalUnit},</if>
+            <if test="purchaseUnit != null">purchase_unit = #{purchaseUnit},</if>
+            <if test="productionDemandQuantity != null">production_demand_quantity = #{productionDemandQuantity},</if>
+            <if test="purchasedDemand != null">purchased_demand = #{purchasedDemand},</if>
+            <if test="receivedQuantity != null">received_quantity = #{receivedQuantity},</if>
+            <if test="inventoryQuantity != null">inventory_quantity = #{inventoryQuantity},</if>
+            <if test="inspectionDate != null">inspection_date = #{inspectionDate},</if>
+            <if test="foreignTradeCode != null">foreign_trade_code = #{foreignTradeCode},</if>
+            <if test="shippedQuantity != null">shipped_quantity = #{shippedQuantity},</if>
+            <if test="foreignTradeName != null">foreign_trade_name = #{foreignTradeName},</if>
+            <if test="customerName != null">customer_name = #{customerName},</if>
+            <if test="customerNumber != null">customer_number = #{customerNumber},</if>
+            <if test="sequenceNumber != null">sequence_number = #{sequenceNumber},</if>
+            <if test="act != null">act = #{act},</if>
+            <if test="taskStatus != null">task_status = #{taskStatus},</if>
+            <if test="hasProcurementTaskNumber != null">has_procurement_task_number = #{hasProcurementTaskNumber},</if>
+            <if test="isCombined != null">is_combined = #{isCombined},</if>
+            <if test="formStatus != null">form_status = #{formStatus},</if>
+            <if test="approver != null">approver = #{approver},</if>
+            <if test="approvalDate != null">approval_date = #{approvalDate},</if>
+            <if test="creator != null">creator = #{creator},</if>
+            <if test="creationTime != null">creation_time = #{creationTime},</if>
+            <if test="modifier != null">modifier = #{modifier},</if>
+            <if test="modificationTime != null">modification_time = #{modificationTime},</if>
+            <if test="innerOrder != null">inner_order = #{innerOrder},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deletePurchaseTaskById" parameterType="Long">
+        delete from purchase_task where id = #{id}
+    </delete>
+
+    <delete id="deletePurchaseTaskByProductionPlanId" parameterType="Long">
+        delete from purchase_task where production_plan_id = #{id}
+    </delete>
+
+
+    <delete id="deletePurchaseTaskByIds" parameterType="String">
+        delete from purchase_task where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

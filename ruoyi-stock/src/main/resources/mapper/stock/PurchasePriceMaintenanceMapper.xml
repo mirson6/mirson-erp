@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.stock.mapper.PurchasePriceMaintenanceMapper">
+
+    <resultMap type="PurchasePriceMaintenance" id="PurchasePriceMaintenanceResult">
+        <result property="id"    column="id"    />
+        <result property="supplierCode"    column="supplier_code"    />
+        <result property="supplierName"    column="supplier_name"    />
+        <result property="materialId"    column="material_id"    />
+        <result property="materialType"    column="material_type"    />
+        <result property="materialCode"    column="material_code"    />
+        <result property="materialName"    column="material_name"    />
+        <result property="materialDescription"    column="material_description"    />
+        <result property="supplierMaterialCode"    column="supplier_material_code"    />
+        <result property="currency"    column="currency"    />
+        <result property="purchaseUnit"    column="purchase_unit"    />
+        <result property="targetPurchasePrice"    column="target_purchase_price"    />
+        <result property="taxRate"    column="tax_rate"    />
+        <result property="latestPurchasePrice"    column="latest_purchase_price"    />
+        <result property="basicUnit"    column="basic_unit"    />
+        <result property="minimumPurchasePrice"    column="minimum_purchase_price"    />
+        <result property="supplierMinimumPurchasePrice"    column="supplier_minimum_purchase_price"    />
+        <result property="latestPurchaseDate"    column="latest_purchase_date"    />
+        <result property="remarks"    column="remarks"    />
+        <result property="formStatus"    column="form_status"    />
+        <result property="approver"    column="approver"    />
+        <result property="approvalDate"    column="approval_date"    />
+        <result property="creator"    column="creator"    />
+        <result property="creationTime"    column="creation_time"    />
+        <result property="modifier"    column="modifier"    />
+        <result property="modificationTime"    column="modification_time"    />
+    </resultMap>
+
+    <sql id="selectPurchasePriceMaintenanceVo">
+        select a.id, a.supplier_code, a.supplier_name, a.material_id, a.material_type, a.material_code, a.material_name, a.material_description, a.supplier_material_code, a.currency, a.purchase_unit, a.target_purchase_price, a.tax_rate, a.latest_purchase_price, a.basic_unit, a.minimum_purchase_price, a.supplier_minimum_purchase_price, a.latest_purchase_date, a.remarks, a.form_status, a.approver, a.approval_date, a.creator, a.creation_time, a.modifier, a.modification_time from purchase_price_maintenance a
+    </sql>
+
+    <select id="selectPurchasePriceMaintenanceList" parameterType="PurchasePriceMaintenance"  resultMap="PurchasePriceMaintenanceResult" >
+        <include refid="selectPurchasePriceMaintenanceVo"/>
+        <where>
+            <if test="supplierCode != null  and supplierCode != ''"> and a.supplier_code like concat('%', #{supplierCode}, '%')</if>
+            <if test="supplierName != null  and supplierName != ''"> and a.supplier_name like concat('%', #{supplierName}, '%')</if>
+            <if test="materialCode != null  and materialCode != ''"> and a.material_code like concat('%', #{materialCode}, '%')</if>
+            <if test="materialName != null  and materialName != ''"> and a.material_name like concat('%', #{materialName}, '%')</if>
+            <if test="supplierMaterialCode != null  and supplierMaterialCode != ''"> and a.supplier_material_code like concat('%', #{supplierMaterialCode}, '%')</if>
+            <if test="materialDescription != null  and materialDescription != ''"> and a.material_description like concat('%', #{materialDescription}, '%')</if>
+            <if test="basicUnit != null  and basicUnit != ''"> and a.basic_unit = #{basicUnit}</if>
+            <if test="formStatus != null  and formStatus != ''"> and a.form_status = #{formStatus}</if>
+        </where>
+        order by a.id desc
+    </select>
+
+    <select id="selectPurchasePriceMaintenanceById" parameterType="Long" resultMap="PurchasePriceMaintenanceResult">
+        <include refid="selectPurchasePriceMaintenanceVo"/>
+        where id = #{id}
+    </select>
+
+    <select id="selectPurchasePriceMaintenanceByUnique" resultMap="PurchasePriceMaintenanceResult">
+        <include refid="selectPurchasePriceMaintenanceVo"/>
+        where supplier_code = #{supplierCode}
+          and material_code = #{materialCode}
+    </select>
+
+
+
+    <insert id="insertPurchasePriceMaintenance" parameterType="PurchasePriceMaintenance" useGeneratedKeys="true" keyProperty="id">
+        insert into purchase_price_maintenance
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="supplierCode != null">supplier_code,</if>
+            <if test="supplierName != null">supplier_name,</if>
+            <if test="materialId != null">material_id,</if>
+            <if test="materialType != null">material_type,</if>
+            <if test="materialCode != null">material_code,</if>
+            <if test="materialName != null and materialName != ''">material_name,</if>
+            <if test="materialDescription != null">material_description,</if>
+            <if test="supplierMaterialCode != null">supplier_material_code,</if>
+            <if test="currency != null">currency,</if>
+            <if test="purchaseUnit != null">purchase_unit,</if>
+            <if test="targetPurchasePrice != null">target_purchase_price,</if>
+            <if test="taxRate != null">tax_rate,</if>
+            <if test="latestPurchasePrice != null">latest_purchase_price,</if>
+            <if test="basicUnit != null">basic_unit,</if>
+            <if test="minimumPurchasePrice != null">minimum_purchase_price,</if>
+            <if test="supplierMinimumPurchasePrice != null">supplier_minimum_purchase_price,</if>
+            <if test="latestPurchaseDate != null">latest_purchase_date,</if>
+            <if test="remarks != null">remarks,</if>
+            <if test="formStatus != null">form_status,</if>
+            <if test="approver != null">approver,</if>
+            <if test="approvalDate != null">approval_date,</if>
+            <if test="creator != null">creator,</if>
+            <if test="creationTime != null">creation_time,</if>
+            <if test="modifier != null">modifier,</if>
+            <if test="modificationTime != null">modification_time,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="supplierCode != null">#{supplierCode},</if>
+            <if test="supplierName != null">#{supplierName},</if>
+            <if test="materialId != null">#{materialId},</if>
+            <if test="materialType != null">#{materialType},</if>
+            <if test="materialCode != null">#{materialCode},</if>
+            <if test="materialName != null and materialName != ''">#{materialName},</if>
+            <if test="materialDescription != null">#{materialDescription},</if>
+            <if test="supplierMaterialCode != null">#{supplierMaterialCode},</if>
+            <if test="currency != null">#{currency},</if>
+            <if test="purchaseUnit != null">#{purchaseUnit},</if>
+            <if test="targetPurchasePrice != null">#{targetPurchasePrice},</if>
+            <if test="taxRate != null">#{taxRate},</if>
+            <if test="latestPurchasePrice != null">#{latestPurchasePrice},</if>
+            <if test="basicUnit != null">#{basicUnit},</if>
+            <if test="minimumPurchasePrice != null">#{minimumPurchasePrice},</if>
+            <if test="supplierMinimumPurchasePrice != null">#{supplierMinimumPurchasePrice},</if>
+            <if test="latestPurchaseDate != null">#{latestPurchaseDate},</if>
+            <if test="remarks != null">#{remarks},</if>
+            <if test="formStatus != null">#{formStatus},</if>
+            <if test="approver != null">#{approver},</if>
+            <if test="approvalDate != null">#{approvalDate},</if>
+            <if test="creator != null">#{creator},</if>
+            <if test="creationTime != null">#{creationTime},</if>
+            <if test="modifier != null">#{modifier},</if>
+            <if test="modificationTime != null">#{modificationTime},</if>
+        </trim>
+    </insert>
+
+
+    <update id="updatePurchasePriceMaintenanceWithoutNullCheck" parameterType="PurchasePriceMaintenance">
+        update purchase_price_maintenance
+        <trim prefix="SET" suffixOverrides=",">
+            supplier_code = #{supplierCode},
+            supplier_name = #{supplierName},
+            material_id = #{materialId},
+            material_type = #{materialType},
+            material_code = #{materialCode},
+            material_name = #{materialName},
+            material_description = #{materialDescription},
+            supplier_material_code = #{supplierMaterialCode},
+            currency = #{currency},
+            purchase_unit = #{purchaseUnit},
+            target_purchase_price = #{targetPurchasePrice},
+            tax_rate = #{taxRate},
+            latest_purchase_price = #{latestPurchasePrice},
+            basic_unit = #{basicUnit},
+            minimum_purchase_price = #{minimumPurchasePrice},
+            supplier_minimum_purchase_price = #{supplierMinimumPurchasePrice},
+            latest_purchase_date = #{latestPurchaseDate},
+            remarks = #{remarks},
+            form_status = #{formStatus},
+            approver = #{approver},
+            approval_date = #{approvalDate},
+            modifier = #{modifier},
+            modification_time = #{modificationTime},
+        </trim>
+        where id = #{id}
+    </update>
+
+    <update id="updatePurchasePriceMaintenance" parameterType="PurchasePriceMaintenance">
+        update purchase_price_maintenance
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="supplierCode != null">supplier_code = #{supplierCode},</if>
+            <if test="supplierName != null">supplier_name = #{supplierName},</if>
+            <if test="materialId != null">material_id = #{materialId},</if>
+            <if test="materialType != null">material_type = #{materialType},</if>
+            <if test="materialCode != null">material_code = #{materialCode},</if>
+            <if test="materialName != null and materialName != ''">material_name = #{materialName},</if>
+            <if test="materialDescription != null">material_description = #{materialDescription},</if>
+            <if test="supplierMaterialCode != null">supplier_material_code = #{supplierMaterialCode},</if>
+            <if test="currency != null">currency = #{currency},</if>
+            <if test="purchaseUnit != null">purchase_unit = #{purchaseUnit},</if>
+            <if test="targetPurchasePrice != null">target_purchase_price = #{targetPurchasePrice},</if>
+            <if test="taxRate != null">tax_rate = #{taxRate},</if>
+            <if test="latestPurchasePrice != null">latest_purchase_price = #{latestPurchasePrice},</if>
+            <if test="basicUnit != null">basic_unit = #{basicUnit},</if>
+            <if test="minimumPurchasePrice != null">minimum_purchase_price = #{minimumPurchasePrice},</if>
+            <if test="supplierMinimumPurchasePrice != null">supplier_minimum_purchase_price = #{supplierMinimumPurchasePrice},</if>
+            <if test="latestPurchaseDate != null">latest_purchase_date = #{latestPurchaseDate},</if>
+            <if test="remarks != null">remarks = #{remarks},</if>
+            <if test="formStatus != null">form_status = #{formStatus},</if>
+            <if test="approver != null">approver = #{approver},</if>
+            <if test="approvalDate != null">approval_date = #{approvalDate},</if>
+            <if test="creator != null">creator = #{creator},</if>
+            <if test="creationTime != null">creation_time = #{creationTime},</if>
+            <if test="modifier != null">modifier = #{modifier},</if>
+            <if test="modificationTime != null">modification_time = #{modificationTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deletePurchasePriceMaintenanceById" parameterType="Long">
+        delete from purchase_price_maintenance where id = #{id}
+    </delete>
+
+    <delete id="deletePurchasePriceMaintenanceByIds" parameterType="String">
+        delete from purchase_price_maintenance where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

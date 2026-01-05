@@ -1,0 +1,283 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.stock.mapper.ReceiptMainMapper">
+    
+    <resultMap type="ReceiptMain" id="ReceiptMainResult">
+        <result property="id"    column="id"    />
+        <result property="receiptNumber"    column="receipt_number"    />
+        <result property="foreignTradeCode"    column="foreign_trade_code"    />
+        <result property="foreignTradeName"    column="foreign_trade_name"    />
+        <result property="customerNumber"    column="customer_number"    />
+        <result property="customerName"    column="customer_name"    />
+        <result property="productAmount"    column="product_amount"    />
+        <result property="productQuantity"    column="product_quantity"    />
+        <result property="feeAmount"    column="fee_amount"    />
+        <result property="feeQuantity"    column="fee_quantity"    />
+        <result property="totalAmount"    column="total_amount"    />
+        <result property="verifiedAmount"    column="verified_amount"    />
+        <result property="unverifiedAmount"    column="unverified_amount"    />
+        <result property="verifiedDate"    column="verified_date"    />
+        <result property="currency"    column="currency"    />
+        <result property="receiptStatus"    column="receipt_status"    />
+        <result property="paymentMethod"    column="payment_method"    />
+        <result property="verificationStatus"    column="verification_status"    />
+        <result property="documentDate"    column="document_date"    />
+        <result property="documentStatus"    column="document_status"    />
+        <result property="remarks"    column="remarks"    />
+        <result property="formStatus"    column="form_status"    />
+        <result property="approver"    column="approver"    />
+        <result property="approvalDate"    column="approval_date"    />
+        <result property="creator"    column="creator"    />
+        <result property="creationTime"    column="creation_time"    />
+        <result property="modifier"    column="modifier"    />
+        <result property="modificationTime"    column="modification_time"    />
+    </resultMap>
+
+    <resultMap id="ReceiptMainReceiptProductDetailsResult" type="ReceiptMain" extends="ReceiptMainResult">
+        <collection property="receiptProductDetailsList" notNullColumn="sub_id" javaType="java.util.List" resultMap="ReceiptProductDetailsResult" />
+    </resultMap>
+
+    <resultMap type="ReceiptProductDetails" id="ReceiptProductDetailsResult">
+        <result property="id"    column="sub_id"    />
+        <result property="receiptMainId"    column="sub_receipt_main_id"    />
+        <result property="receiptNumber"    column="sub_receipt_number"    />
+        <result property="salesMainId"    column="sub_sales_main_id"    />
+        <result property="contractNumber"    column="sub_contract_number"    />
+        <result property="customerNumber"    column="sub_customer_number"    />
+        <result property="customerName"    column="sub_customer_name"    />
+        <result property="customerOrderNumber"    column="sub_customer_order_number"    />
+        <result property="currency"    column="sub_currency"    />
+        <result property="contractAmount"    column="sub_contract_amount"    />
+        <result property="contractQuantity"    column="sub_contract_quantity"    />
+        <result property="shippedAmount"    column="sub_shipped_amount"    />
+        <result property="receivedAmount"    column="sub_received_amount"    />
+        <result property="unshippedAmount"    column="sub_unshipped_amount"    />
+        <result property="unreceivedAmount"    column="sub_unreceived_amount"    />
+        <result property="currentReceiptAmount"    column="sub_current_receipt_amount"    />
+        <result property="operatorCode"    column="sub_operator_code"    />
+        <result property="operatorName"    column="sub_operator_name"    />
+        <result property="operationTime"    column="sub_operation_time"    />
+        <result property="remarks"    column="sub_remarks"    />
+        <result property="creator"    column="sub_creator"    />
+        <result property="creationTime"    column="sub_creation_time"    />
+        <result property="modifier"    column="sub_modifier"    />
+        <result property="modificationTime"    column="sub_modification_time"    />
+    </resultMap>
+
+    <sql id="selectReceiptMainVo">
+         select a.id, a.receipt_number, a.foreign_trade_code, a.foreign_trade_name, a.customer_number, a.customer_name, a.product_amount, a.product_quantity, a.fee_amount, a.fee_quantity, a.total_amount, a.verified_amount, a.unverified_amount, a.verified_date, a.currency, a.receipt_status, a.payment_method, a.verification_status, a.document_date, a.document_status, a.remarks, a.form_status, a.approver, a.approval_date, a.creator, a.creation_time, a.modifier, a.modification_time  from receipt_main a
+    </sql>
+
+    <select id="selectReceiptMainList" parameterType="ReceiptMain"  resultMap="ReceiptMainResult" >
+        <include refid="selectReceiptMainVo"/>
+        <where>  
+            <if test="receiptNumber != null  and receiptNumber != ''"> and a.receipt_number like concat('%', #{receiptNumber}, '%')</if>
+            <if test="foreignTradeCode != null  and foreignTradeCode != ''"> and a.foreign_trade_code like concat('%', #{foreignTradeCode}, '%')</if>
+            <if test="foreignTradeName != null  and foreignTradeName != ''"> and a.foreign_trade_name like concat('%', #{foreignTradeName}, '%')</if>
+            <if test="customerNumber != null  and customerNumber != ''"> and a.customer_number like concat('%', #{customerNumber}, '%')</if>
+            <if test="customerName != null  and customerName != ''"> and a.customer_name like concat('%', #{customerName}, '%')</if>
+            <if test="params.beginDocumentDate != null and params.beginDocumentDate != '' and params.endDocumentDate != null and params.endDocumentDate != ''"> and a.document_date between #{params.beginDocumentDate} and #{params.endDocumentDate}</if>
+            <if test="documentStatus != null  and documentStatus != ''"> and a.document_status = #{documentStatus}</if>
+            <if test="params.contractNumber != null  and params.contractNumber != ''">
+                and exists (select 1 from receipt_product_details d where d.receipt_main_id = a.id and d.contract_number like concat(#{params.contractNumber}, '%'))
+            </if>
+        </where>
+        order by a.id desc
+    </select>
+    
+    <select id="selectReceiptMainById" parameterType="Long" resultMap="ReceiptMainReceiptProductDetailsResult">
+        select a.id, a.receipt_number, a.foreign_trade_code, a.foreign_trade_name, a.customer_number, a.customer_name, a.product_amount, a.product_quantity, a.fee_amount, a.fee_quantity, a.total_amount, a.verified_amount, a.unverified_amount, a.verified_date, a.currency, a.receipt_status, a.payment_method, a.verification_status, a.document_date, a.document_status, a.remarks, a.form_status, a.approver, a.approval_date, a.creator, a.creation_time, a.modifier, a.modification_time,
+ b.id as sub_id, b.receipt_main_id as sub_receipt_main_id, b.receipt_number as sub_receipt_number, b.sales_main_id as sub_sales_main_id, b.contract_number as sub_contract_number, b.customer_number as sub_customer_number, b.customer_name as sub_customer_name, b.customer_order_number as sub_customer_order_number, b.currency as sub_currency, b.contract_amount as sub_contract_amount, b.contract_quantity as sub_contract_quantity, b.shipped_amount as sub_shipped_amount, b.received_amount as sub_received_amount, b.unshipped_amount as sub_unshipped_amount, b.unreceived_amount as sub_unreceived_amount, b.current_receipt_amount as sub_current_receipt_amount, b.operator_code as sub_operator_code, b.operator_name as sub_operator_name, b.operation_time as sub_operation_time, b.remarks as sub_remarks, b.creator as sub_creator, b.creation_time as sub_creation_time, b.modifier as sub_modifier, b.modification_time as sub_modification_time
+        from receipt_main a
+        left join receipt_product_details b on b.receipt_main_id = a.id
+        where a.id = #{id}
+    </select>
+        
+    <insert id="insertReceiptMain" parameterType="ReceiptMain" useGeneratedKeys="true" keyProperty="id">
+        insert into receipt_main
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="receiptNumber != null">receipt_number,</if>
+            <if test="foreignTradeCode != null">foreign_trade_code,</if>
+            <if test="foreignTradeName != null">foreign_trade_name,</if>
+            <if test="customerNumber != null">customer_number,</if>
+            <if test="customerName != null">customer_name,</if>
+            <if test="productAmount != null">product_amount,</if>
+            <if test="productQuantity != null">product_quantity,</if>
+            <if test="feeAmount != null">fee_amount,</if>
+            <if test="feeQuantity != null">fee_quantity,</if>
+            <if test="totalAmount != null">total_amount,</if>
+            <if test="verifiedAmount != null">verified_amount,</if>
+            <if test="unverifiedAmount != null">unverified_amount,</if>
+            <if test="verifiedDate != null">verified_date,</if>
+            <if test="currency != null">currency,</if>
+            <if test="receiptStatus != null">receipt_status,</if>
+            <if test="paymentMethod != null">payment_method,</if>
+            <if test="verificationStatus != null">verification_status,</if>
+            <if test="documentDate != null">document_date,</if>
+            <if test="documentStatus != null">document_status,</if>
+            <if test="remarks != null">remarks,</if>
+            <if test="formStatus != null">form_status,</if>
+            <if test="approver != null">approver,</if>
+            <if test="approvalDate != null">approval_date,</if>
+            <if test="creator != null">creator,</if>
+            <if test="creationTime != null">creation_time,</if>
+            <if test="modifier != null">modifier,</if>
+            <if test="modificationTime != null">modification_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="receiptNumber != null">#{receiptNumber},</if>
+            <if test="foreignTradeCode != null">#{foreignTradeCode},</if>
+            <if test="foreignTradeName != null">#{foreignTradeName},</if>
+            <if test="customerNumber != null">#{customerNumber},</if>
+            <if test="customerName != null">#{customerName},</if>
+            <if test="productAmount != null">#{productAmount},</if>
+            <if test="productQuantity != null">#{productQuantity},</if>
+            <if test="feeAmount != null">#{feeAmount},</if>
+            <if test="feeQuantity != null">#{feeQuantity},</if>
+            <if test="totalAmount != null">#{totalAmount},</if>
+            <if test="verifiedAmount != null">#{verifiedAmount},</if>
+            <if test="unverifiedAmount != null">#{unverifiedAmount},</if>
+            <if test="verifiedDate != null">#{verifiedDate},</if>
+            <if test="currency != null">#{currency},</if>
+            <if test="receiptStatus != null">#{receiptStatus},</if>
+            <if test="paymentMethod != null">#{paymentMethod},</if>
+            <if test="verificationStatus != null">#{verificationStatus},</if>
+            <if test="documentDate != null">#{documentDate},</if>
+            <if test="documentStatus != null">#{documentStatus},</if>
+            <if test="remarks != null">#{remarks},</if>
+            <if test="formStatus != null">#{formStatus},</if>
+            <if test="approver != null">#{approver},</if>
+            <if test="approvalDate != null">#{approvalDate},</if>
+            <if test="creator != null">#{creator},</if>
+            <if test="creationTime != null">#{creationTime},</if>
+            <if test="modifier != null">#{modifier},</if>
+            <if test="modificationTime != null">#{modificationTime},</if>
+         </trim>
+    </insert>
+
+
+    <update id="updateReceiptMainWithoutNullCheck" parameterType="ReceiptMain">
+        update receipt_main
+        <trim prefix="SET" suffixOverrides=",">
+                receipt_number = #{receiptNumber},
+                foreign_trade_code = #{foreignTradeCode},
+                foreign_trade_name = #{foreignTradeName},
+                customer_number = #{customerNumber},
+                customer_name = #{customerName},
+                product_amount = #{productAmount},
+                product_quantity = #{productQuantity},
+                fee_amount = #{feeAmount},
+                fee_quantity = #{feeQuantity},
+                total_amount = #{totalAmount},
+                verified_amount = #{verifiedAmount},
+                unverified_amount = #{unverifiedAmount},
+                verified_date = #{verifiedDate},
+                currency = #{currency},
+                receipt_status = #{receiptStatus},
+                payment_method = #{paymentMethod},
+                verification_status = #{verificationStatus},
+                document_date = #{documentDate},
+                document_status = #{documentStatus},
+                remarks = #{remarks},
+                form_status = #{formStatus},
+                approver = #{approver},
+                approval_date = #{approvalDate},
+                modifier = #{modifier},
+                modification_time = #{modificationTime},
+        </trim>
+        where id = #{id}
+    </update>
+
+    <update id="updateReceiptMain" parameterType="ReceiptMain">
+        update receipt_main
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="receiptNumber != null">receipt_number = #{receiptNumber},</if>
+            <if test="foreignTradeCode != null">foreign_trade_code = #{foreignTradeCode},</if>
+            <if test="foreignTradeName != null">foreign_trade_name = #{foreignTradeName},</if>
+            <if test="customerNumber != null">customer_number = #{customerNumber},</if>
+            <if test="customerName != null">customer_name = #{customerName},</if>
+            <if test="productAmount != null">product_amount = #{productAmount},</if>
+            <if test="productQuantity != null">product_quantity = #{productQuantity},</if>
+            <if test="feeAmount != null">fee_amount = #{feeAmount},</if>
+            <if test="feeQuantity != null">fee_quantity = #{feeQuantity},</if>
+            <if test="totalAmount != null">total_amount = #{totalAmount},</if>
+            <if test="verifiedAmount != null">verified_amount = #{verifiedAmount},</if>
+            <if test="unverifiedAmount != null">unverified_amount = #{unverifiedAmount},</if>
+            <if test="verifiedDate != null">verified_date = #{verifiedDate},</if>
+            <if test="currency != null">currency = #{currency},</if>
+            <if test="receiptStatus != null">receipt_status = #{receiptStatus},</if>
+            <if test="paymentMethod != null">payment_method = #{paymentMethod},</if>
+            <if test="verificationStatus != null">verification_status = #{verificationStatus},</if>
+            <if test="documentDate != null">document_date = #{documentDate},</if>
+            <if test="documentStatus != null">document_status = #{documentStatus},</if>
+            <if test="remarks != null">remarks = #{remarks},</if>
+            <if test="formStatus != null">form_status = #{formStatus},</if>
+            <if test="approver != null">approver = #{approver},</if>
+            <if test="approvalDate != null">approval_date = #{approvalDate},</if>
+            <if test="creator != null">creator = #{creator},</if>
+            <if test="creationTime != null">creation_time = #{creationTime},</if>
+            <if test="modifier != null">modifier = #{modifier},</if>
+            <if test="modificationTime != null">modification_time = #{modificationTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteReceiptMainById" parameterType="Long">
+        delete from receipt_main where id = #{id}
+    </delete>
+
+    <delete id="deleteReceiptMainByIds" parameterType="String">
+        delete from receipt_main where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+    
+    <delete id="deleteReceiptProductDetailsByReceiptMainIds" parameterType="String">
+        delete from receipt_product_details where receipt_main_id in 
+        <foreach item="receiptMainId" collection="array" open="(" separator="," close=")">
+            #{receiptMainId}
+        </foreach>
+    </delete>
+
+    <delete id="deleteReceiptProductDetailsByReceiptMainId" parameterType="Long">
+        delete from receipt_product_details where receipt_main_id = #{receiptMainId}
+    </delete>
+
+
+    <delete id="deleteReceiptExpenseDetailsByReceiptMainIds" parameterType="String">
+        delete from receipt_expense_details where receipt_main_id in
+        <foreach item="receiptMainId" collection="array" open="(" separator="," close=")">
+            #{receiptMainId}
+        </foreach>
+    </delete>
+
+    <delete id="deleteReceiptExpenseDetailsByReceiptMainId" parameterType="Long">
+        delete from receipt_expense_details where receipt_main_id = #{receiptMainId}
+    </delete>
+
+    <delete id="deleteReceiptPaymentDetailsByReceiptMainIds" parameterType="String">
+        delete from receipt_payment_details where receipt_main_id in
+        <foreach item="receiptMainId" collection="array" open="(" separator="," close=")">
+            #{receiptMainId}
+        </foreach>
+    </delete>
+
+    <delete id="deleteReceiptPaymentDetailsByReceiptMainId" parameterType="Long">
+        delete from receipt_payment_details where receipt_main_id = #{receiptMainId}
+    </delete>
+
+    <update id="updateReceiptProductReceiveAmount" >
+        update receipt_product_details set received_amount = #{receivedAmount}, unreceived_amount = #{unreceivedAmount} where sales_main_id = #{salesMainId}
+    </update>
+
+
+    <insert id="batchReceiptProductDetails">
+        insert into receipt_product_details( id, receipt_main_id, receipt_number, sales_main_id, contract_number, customer_number, customer_name, customer_order_number, currency, contract_amount, contract_quantity, shipped_amount, received_amount, unshipped_amount, unreceived_amount, current_receipt_amount, operator_code, operator_name, operation_time, remarks, creator, creation_time, modifier, modification_time) values
+		<foreach item="item" index="index" collection="list" separator=",">
+            ( #{item.id}, #{item.receiptMainId}, #{item.receiptNumber}, #{item.salesMainId}, #{item.contractNumber}, #{item.customerNumber}, #{item.customerName}, #{item.customerOrderNumber}, #{item.currency}, #{item.contractAmount}, #{item.contractQuantity}, #{item.shippedAmount}, #{item.receivedAmount}, #{item.unshippedAmount}, #{item.unreceivedAmount}, #{item.currentReceiptAmount}, #{item.operatorCode}, #{item.operatorName}, #{item.operationTime}, #{item.remarks}, #{item.creator}, #{item.creationTime}, #{item.modifier}, #{item.modificationTime})
+        </foreach>
+    </insert>
+</mapper>

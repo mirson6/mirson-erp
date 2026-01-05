@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.stock.mapper.ProductionTaskDetailOutsourcingMapper">
+    
+    <resultMap type="ProductionTaskDetailOutsourcing" id="ProductionTaskDetailOutsourcingResult">
+        <result property="id"    column="id"    />
+        <result property="productionTaskDetailId"    column="production_task_detail_id"    />
+        <result property="materialId"    column="material_id"    />
+        <result property="materialCode"    column="material_code"    />
+        <result property="materialDescription"    column="material_description"    />
+        <result property="requiredQuantity"    column="required_quantity"    />
+        <result property="usage"    column="usage"    />
+        <result property="basicUseQuantity"    column="basic_use_quantity"    />
+        <result property="basicQuantity"    column="basic_quantity"    />
+        <result property="issuedQuantity"    column="issued_quantity"    />
+        <result property="pendingQuantity"    column="pending_quantity"    />
+        <result property="inventoryQuantity"    column="inventory_quantity"    />
+        <result property="modifier"    column="modifier"    />
+        <result property="modificationTime"    column="modification_time"    />
+    </resultMap>
+
+    <sql id="selectProductionTaskDetailOutsourcingVo">
+         select a.id, a.production_task_detail_id, a.material_id, a.material_code, a.material_description, a.required_quantity, a.`usage`, a.basic_use_quantity, a.basic_quantity, a.issued_quantity, a.pending_quantity, a.inventory_quantity, a.modifier, a.modification_time from production_task_detail_outsourcing a
+    </sql>
+
+    <select id="selectProductionTaskDetailOutsourcingList" parameterType="ProductionTaskDetailOutsourcing"  resultMap="ProductionTaskDetailOutsourcingResult" >
+        <include refid="selectProductionTaskDetailOutsourcingVo"/>
+        <where>  
+            <if test="productionTaskDetailId != null "> and a.production_task_detail_id = #{productionTaskDetailId}</if>
+            <if test="materialId != null  and materialId != ''"> and a.material_id = #{materialId}</if>
+            <if test="materialCode != null  and materialCode != ''"> and a.material_code = #{materialCode}</if>
+            <if test="materialDescription != null  and materialDescription != ''"> and a.material_description = #{materialDescription}</if>
+            <if test="requiredQuantity != null "> and a.required_quantity = #{requiredQuantity}</if>
+            <if test="usage != null "> and a.`usage` = #{usage}</if>
+            <if test="basicUseQuantity != null "> and a.basic_use_quantity = #{basicUseQuantity}</if>
+            <if test="basicQuantity != null "> and a.basic_quantity = #{basicQuantity}</if>
+            <if test="issuedQuantity != null "> and a.issued_quantity = #{issuedQuantity}</if>
+            <if test="pendingQuantity != null "> and a.pending_quantity = #{pendingQuantity}</if>
+            <if test="inventoryQuantity != null "> and a.inventory_quantity = #{inventoryQuantity}</if>
+            <if test="modifier != null  and modifier != ''"> and a.modifier = #{modifier}</if>
+            <if test="modificationTime != null "> and a.modification_time = #{modificationTime}</if>
+        </where>
+        order by a.id desc
+    </select>
+    
+    <select id="selectProductionTaskDetailOutsourcingById" parameterType="Long" resultMap="ProductionTaskDetailOutsourcingResult">
+        <include refid="selectProductionTaskDetailOutsourcingVo"/>
+        where id = #{id}
+    </select>
+
+    <select id="selectProductionTaskDetailOutsourcingListByProductionTaskDetailId" parameterType="Long" resultMap="ProductionTaskDetailOutsourcingResult">
+        <include refid="selectProductionTaskDetailOutsourcingVo"/>
+        where production_task_detail_id = #{productionTaskDetailId}
+    </select>
+
+        
+    <insert id="insertProductionTaskDetailOutsourcing" parameterType="ProductionTaskDetailOutsourcing" useGeneratedKeys="true" keyProperty="id">
+        insert into production_task_detail_outsourcing
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="productionTaskDetailId != null">production_task_detail_id,</if>
+            <if test="materialId != null">material_id,</if>
+            <if test="materialCode != null">material_code,</if>
+            <if test="materialDescription != null">material_description,</if>
+            <if test="requiredQuantity != null">required_quantity,</if>
+            <if test="usage != null">`usage`,</if>
+            <if test="basicUseQuantity != null">basic_use_quantity,</if>
+            <if test="basicQuantity != null">basic_quantity,</if>
+            <if test="issuedQuantity != null">issued_quantity,</if>
+            <if test="pendingQuantity != null">pending_quantity,</if>
+            <if test="inventoryQuantity != null">inventory_quantity,</if>
+            <if test="modifier != null">modifier,</if>
+            <if test="modificationTime != null">modification_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="productionTaskDetailId != null">#{productionTaskDetailId},</if>
+            <if test="materialId != null">#{materialId},</if>
+            <if test="materialCode != null">#{materialCode},</if>
+            <if test="materialDescription != null">#{materialDescription},</if>
+            <if test="requiredQuantity != null">#{requiredQuantity},</if>
+            <if test="usage != null">#{usage},</if>
+            <if test="basicUseQuantity != null">#{basicUseQuantity},</if>
+            <if test="basicQuantity != null">#{basicQuantity},</if>
+            <if test="issuedQuantity != null">#{issuedQuantity},</if>
+            <if test="pendingQuantity != null">#{pendingQuantity},</if>
+            <if test="inventoryQuantity != null">#{inventoryQuantity},</if>
+            <if test="modifier != null">#{modifier},</if>
+            <if test="modificationTime != null">#{modificationTime},</if>
+         </trim>
+    </insert>
+
+
+    <update id="updateProductionTaskDetailOutsourcingWithoutNullCheck" parameterType="ProductionTaskDetailOutsourcing">
+        update production_task_detail_outsourcing
+        <trim prefix="SET" suffixOverrides=",">
+                production_task_detail_id = #{productionTaskDetailId},
+                material_id = #{materialId},
+                material_code = #{materialCode},
+                material_description = #{materialDescription},
+                required_quantity = #{requiredQuantity},
+                `usage` = #{usage},
+                basic_use_quantity = #{basicUseQuantity},
+                basic_quantity = #{basicQuantity},
+                issued_quantity = #{issuedQuantity},
+                pending_quantity = #{pendingQuantity},
+                inventory_quantity = #{inventoryQuantity},
+                modifier = #{modifier},
+                modification_time = #{modificationTime},
+        </trim>
+        where id = #{id}
+    </update>
+
+    <update id="updateProductionTaskDetailOutsourcing" parameterType="ProductionTaskDetailOutsourcing">
+        update production_task_detail_outsourcing
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="productionTaskDetailId != null">production_task_detail_id = #{productionTaskDetailId},</if>
+            <if test="materialId != null">material_id = #{materialId},</if>
+            <if test="materialCode != null">material_code = #{materialCode},</if>
+            <if test="materialDescription != null">material_description = #{materialDescription},</if>
+            <if test="requiredQuantity != null">required_quantity = #{requiredQuantity},</if>
+            <if test="usage != null">`usage` = #{usage},</if>
+            <if test="basicUseQuantity != null">basic_use_quantity = #{basicUseQuantity},</if>
+            <if test="basicQuantity != null">basic_quantity = #{basicQuantity},</if>
+            <if test="issuedQuantity != null">issued_quantity = #{issuedQuantity},</if>
+            <if test="pendingQuantity != null">pending_quantity = #{pendingQuantity},</if>
+            <if test="inventoryQuantity != null">inventory_quantity = #{inventoryQuantity},</if>
+            <if test="modifier != null">modifier = #{modifier},</if>
+            <if test="modificationTime != null">modification_time = #{modificationTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteProductionTaskDetailOutsourcingById" parameterType="Long">
+        delete from production_task_detail_outsourcing where id = #{id}
+    </delete>
+
+    <delete id="deleteProductionTaskDetailOutsourcingByIds" parameterType="String">
+        delete from production_task_detail_outsourcing where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

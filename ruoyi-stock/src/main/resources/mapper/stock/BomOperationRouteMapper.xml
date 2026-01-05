@@ -1,0 +1,631 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.stock.mapper.BomOperationRouteMapper">
+    
+    <resultMap type="BomOperationRoute" id="BomOperationRouteResult">
+        <result property="id"    column="id"    />
+        <result property="materialId"    column="material_id"    />
+        <result property="materialCode"    column="material_code"    />
+        <result property="materialType"    column="material_type"    />
+        <result property="materialDescription"    column="material_description"    />
+        <result property="processCode"    column="process_code"    />
+        <result property="materialProcessCode"    column="material_process_code"    />
+        <result property="materialName"    column="material_name"    />
+        <result property="workCenter"    column="work_center"    />
+        <result property="nextDepartment"    column="next_department"    />
+        <result property="moldCode"    column="mold_code"    />
+        <result property="moldName"    column="mold_name"    />
+        <result property="colorNumber"    column="color_number"    />
+        <result property="processName"    column="process_name"    />
+        <result property="routeDetail"    column="route_detail"    />
+        <result property="isFinishedProduct"    column="is_finished_product"    />
+        <result property="colorFormula"    column="color_formula"    />
+        <result property="unit"    column="unit"    />
+        <result property="perBranchNum"    column="per_branch_num"    />
+        <result property="partsNum"    column="parts_num"    />
+        <result property="partsUnit"    column="parts_unit"    />
+        <result property="blowoutPerOutputCount"    column="blowout_per_output_count"    />
+        <result property="optOperation"    column="opt_operation"    />
+        <result property="blowoutGrossWeight"    column="blowout_gross_weight"    />
+        <result property="blowoutNetWeight"    column="blowout_net_weight"    />
+        <result property="blowoutNetPlastic"    column="blowout_net_plastic"    />
+        <result property="blowoutPerBlowTime"    column="blowout_per_blow_time"    />
+        <result property="shapingPerShapingPieceCount"    column="shaping_per_shaping_piece_count"    />
+        <result property="shapingMoldHoleCount"    column="shaping_mold_hole_count"    />
+        <result property="shapingPerHolePieceCount"    column="shaping_per_hole_piece_count"    />
+        <result property="shapingLargeOrderTime"    column="shaping_large_order_time"    />
+        <result property="shapingPerOrderTime"    column="shaping_per_order_time"    />
+        <result property="effectPerBranchUsage"    column="effect_per_branch_usage"    />
+        <result property="effectInsertionCountOutput"    column="effect_insertion_count_output"    />
+        <result property="topTemperature"    column="top_temperature"    />
+        <result property="effectHandsProductionTime"    column="effect_hands_production_time"    />
+        <result property="downTemperature"    column="down_temperature"    />
+        <result property="effectLargeOrderProductionTime"    column="effect_large_order_production_time"    />
+        <result property="outerBoxBranches"    column="outer_box_branches"    />
+        <result property="effectRealHandsProductionTime"    column="effect_real_hands_production_time"    />
+        <result property="effectGlueAmount"    column="effect_glue_amount"    />
+        <result property="innerBoxBranches"    column="inner_box_branches"    />
+        <result property="effectInsertionCategory"    column="effect_insertion_category"    />
+        <result property="ironWeight"    column="iron_weight"    />
+        <result property="ironQuantity"    column="iron_quantity"    />
+        <result property="silkScreenPerSquareInch"    column="silk_screen_per_square_inch"    />
+        <result property="silkScreenPerPieceCount"    column="silk_screen_per_piece_count"    />
+        <result property="silkScreenPerPieceMaterial"    column="silk_screen_per_piece_material"    />
+        <result property="silkScreenPerPieceTime"    column="silk_screen_per_piece_time"    />
+        <result property="silkScreenLargeOrderTime"    column="silk_screen_large_order_time"    />
+        <result property="silkScreenRealTimePerBoard"    column="silk_screen_real_time_per_board"    />
+        <result property="silkScreenBoardSize"    column="silk_screen_board_size"    />
+        <result property="silkScreenPrice"    column="silk_screen_price"    />
+        <result property="silkScreenCount"    column="silk_screen_count"    />
+        <result property="punchingMoldHoleCount"    column="punching_mold_hole_count"    />
+        <result property="punchingPerHolePieceCount"    column="punching_per_hole_piece_count"    />
+        <result property="punchDieBladeCount"    column="punch_die_blade_count"    />
+        <result property="punchingPerHoleWeight"    column="punching_per_hole_weight"    />
+        <result property="punchDiePiecesPerBatch"    column="punch_die_pieces_per_batch"    />
+        <result property="punchingPerMeterPieceCount"    column="punching_per_meter_piece_count"    />
+        <result property="punchingColorNumber"    column="punching_color_number"    />
+        <result property="punchingPerCutTime"    column="punching_per_cut_time"    />
+        <result property="dyeingPerBalePieceCount"    column="dyeing_per_bale_piece_count"    />
+        <result property="dyeingColorNumberCode"    column="dyeing_color_number_code"    />
+        <result property="dyeingColorNumber"    column="dyeing_color_number"    />
+        <result property="packagingPerBoxUsage"    column="packaging_per_box_usage"    />
+        <result property="packagingManipulation"    column="packaging_manipulation"    />
+        <result property="bonePerOutputCount"    column="bone_per_output_count"    />
+        <result property="boneGrossWeight"    column="bone_gross_weight"    />
+        <result property="boneNetWeight"    column="bone_net_weight"    />
+        <result property="boneNetPlastic"    column="bone_net_plastic"    />
+        <result property="bonePerBlowTime"    column="bone_per_blow_time"    />
+        <result property="waterOutCount"    column="water_out_count"    />
+        <result property="waterOutGrossWeight"    column="water_out_gross_weight"    />
+        <result property="waterOutNetWeight"    column="water_out_net_weight"    />
+        <result property="waterOutMaterialWeight"    column="water_out_material_weight"    />
+        <result property="waterOutTime"    column="water_out_time"    />
+        <result property="assemPerBranchUsage"    column="assem_per_branch_usage"    />
+        <result property="assemInsertionCountOutput"    column="assem_insertion_count_output"    />
+        <result property="assemHandsProductionTime"    column="assem_hands_production_time"    />
+        <result property="assemLargeOrderProductionTime"    column="assem_large_order_production_time"    />
+        <result property="assemRealHandsProductionTime"    column="assem_real_hands_production_time"    />
+        <result property="assemGlueAmount"    column="assem_glue_amount"    />
+        <result property="assemInsertionCategory"    column="assem_insertion_category"    />
+        <result property="assemOptSequence"    column="assem_opt_sequence"    />
+        <result property="assemPartsName"    column="assem_parts_name"    />
+        <result property="loss"    column="loss"    />
+        <result property="remarks"    column="remarks"    />
+        <result property="documentStatus"    column="document_status"    />
+        <result property="approver"    column="approver"    />
+        <result property="creator"    column="creator"    />
+        <result property="creationDate"    column="creation_date"    />
+        <result property="modifier"    column="modifier"    />
+        <result property="ironHandsProductionTime"    column="iron_hands_production_time"    />
+        <result property="modificationDate"    column="modification_date"    />
+        <result property="ironLargeOrderProductionTime"    column="iron_large_order_production_time"    />
+        <result property="ironRealHandsProductionTime"    column="iron_real_hands_production_time"    />
+        <result property="ironInsertionCountOutput"    column="iron_insertion_count_output"    />
+        <result property="punchingNewToolingNumber"    column="punching_new_tooling_number"    />
+        <result property="oldToolingNumber"    column="old_tooling_number"    />
+        <result property="processEncode" column="process_encode" />
+    </resultMap>
+
+    <sql id="selectBomOperationRouteVo">
+        select a.id, a.material_id, a.material_code, a.material_description, a.material_type, a.process_code, a.material_process_code, a.material_name, a.work_center, a.next_department, a.mold_code, a.mold_name, a.color_number, a.process_name, a.route_detail, a.is_finished_product, a.color_formula, a.unit, a.per_branch_num, a.parts_num, a.parts_unit, a.blowout_per_output_count, a.opt_operation, a.blowout_gross_weight, a.blowout_net_weight, a.blowout_net_plastic, a.blowout_per_blow_time, a.shaping_per_shaping_piece_count, a.shaping_mold_hole_count, a.shaping_per_hole_piece_count, a.shaping_large_order_time, a.shaping_per_order_time, a.effect_per_branch_usage, a.effect_insertion_count_output, a.top_temperature, a.effect_hands_production_time, a.down_temperature, a.effect_large_order_production_time, a.outer_box_branches, a.effect_real_hands_production_time, a.effect_glue_amount, a.inner_box_branches, a.effect_insertion_category, a.iron_weight, a.iron_quantity, a.silk_screen_per_square_inch, a.silk_screen_per_piece_count, a.silk_screen_per_piece_material, a.silk_screen_per_piece_time, a.silk_screen_large_order_time, a.silk_screen_real_time_per_board, a.silk_screen_board_size, a.silk_screen_price, a.silk_screen_count, a.punching_mold_hole_count, a.punching_per_hole_piece_count, a.punch_die_blade_count, a.punching_per_hole_weight, a.punch_die_pieces_per_batch, a.punching_per_meter_piece_count, a.punching_color_number, a.punching_per_cut_time, a.dyeing_per_bale_piece_count, a.dyeing_color_number_code, a.dyeing_color_number, a.packaging_per_box_usage, a.packaging_manipulation, a.bone_per_output_count, a.bone_gross_weight, a.bone_net_weight, a.bone_net_plastic, a.bone_per_blow_time, a.water_out_count, a.water_out_gross_weight, a.water_out_net_weight, a.water_out_material_weight, a.water_out_time, a.assem_per_branch_usage, a.assem_insertion_count_output, a.assem_hands_production_time, a.assem_large_order_production_time, a.assem_real_hands_production_time, a.assem_glue_amount, a.assem_insertion_category, a.assem_opt_sequence, a.assem_parts_name, a.loss, a.remarks, a.document_status, a.approver, a.creator, a.creation_date, a.modifier, a.iron_hands_production_time, a.modification_date, a.iron_large_order_production_time, a.iron_real_hands_production_time, a.iron_insertion_count_output, a.punching_new_tooling_number, a.old_tooling_number, a.process_encode from bom_operation_route a
+    </sql>
+
+    <select id="selectBomOperationRouteList" parameterType="BomOperationRoute" resultMap="BomOperationRouteResult">
+        <include refid="selectBomOperationRouteVo"/>
+        <where>  
+            <if test="materialId != null "> and a.material_id = #{materialId}</if>
+            <if test="materialCode != null  and materialCode != ''"> and a.material_code = #{materialCode}</if>
+            <if test="materialDescription != null  and materialDescription != ''"> and a.material_description = #{materialDescription}</if>
+            <if test="processCode != null  and processCode != ''"> and a.process_code = #{processCode}</if>
+            <if test="materialProcessCode != null  and materialProcessCode != ''"> and a.material_process_code = #{materialProcessCode}</if>
+            <if test="materialName != null  and materialName != ''"> and a.material_name like concat('%', #{materialName}, '%')</if>
+            <if test="workCenter != null  and workCenter != ''"> and a.work_center like concat('%', #{workCenter}, '%')</if>
+            <if test="nextDepartment != null  and nextDepartment != ''"> and a.next_department = #{nextDepartment}</if>
+            <if test="moldCode != null  and moldCode != ''"> and a.mold_code = #{moldCode}</if>
+            <if test="moldName != null  and moldName != ''"> and a.mold_name like concat('%', #{moldName}, '%')</if>
+            <if test="colorNumber != null  and colorNumber != ''"> and a.color_number = #{colorNumber}</if>
+            <if test="processName != null  and processName != ''"> and a.process_name like concat('%', #{processName}, '%')</if>
+            <if test="routeDetail != null  and routeDetail != ''"> and a.route_detail = #{routeDetail}</if>
+            <if test="isFinishedProduct != null  and isFinishedProduct != ''"> and a.is_finished_product = #{isFinishedProduct}</if>
+            <if test="colorFormula != null  and colorFormula != ''"> and a.color_formula = #{colorFormula}</if>
+            <if test="unit != null  and unit != ''"> and a.unit = #{unit}</if>
+            <if test="perBranchNum != null "> and a.per_branch_num = #{perBranchNum}</if>
+            <if test="partsNum != null "> and a.parts_num = #{partsNum}</if>
+            <if test="partsUnit != null  and partsUnit != ''"> and a.parts_unit = #{partsUnit}</if>
+            <if test="blowoutPerOutputCount != null "> and a.blowout_per_output_count = #{blowoutPerOutputCount}</if>
+            <if test="blowoutGrossWeight != null "> and a.blowout_gross_weight = #{blowoutGrossWeight}</if>
+            <if test="blowoutNetWeight != null "> and a.blowout_net_weight = #{blowoutNetWeight}</if>
+            <if test="blowoutNetPlastic != null "> and a.blowout_net_plastic = #{blowoutNetPlastic}</if>
+            <if test="blowoutPerBlowTime != null "> and a.blowout_per_blow_time = #{blowoutPerBlowTime}</if>
+            <if test="shapingPerShapingPieceCount != null "> and a.shaping_per_shaping_piece_count = #{shapingPerShapingPieceCount}</if>
+            <if test="shapingMoldHoleCount != null "> and a.shaping_mold_hole_count = #{shapingMoldHoleCount}</if>
+            <if test="shapingPerHolePieceCount != null "> and a.shaping_per_hole_piece_count = #{shapingPerHolePieceCount}</if>
+            <if test="shapingLargeOrderTime != null "> and a.shaping_large_order_time = #{shapingLargeOrderTime}</if>
+            <if test="shapingPerOrderTime != null "> and a.shaping_per_order_time = #{shapingPerOrderTime}</if>
+            <if test="effectPerBranchUsage != null "> and a.effect_per_branch_usage = #{effectPerBranchUsage}</if>
+            <if test="effectInsertionCountOutput != null "> and a.effect_insertion_count_output = #{effectInsertionCountOutput}</if>
+            <if test="effectHandsProductionTime != null "> and a.effect_hands_production_time = #{effectHandsProductionTime}</if>
+            <if test="effectLargeOrderProductionTime != null "> and a.effect_large_order_production_time = #{effectLargeOrderProductionTime}</if>
+            <if test="effectRealHandsProductionTime != null "> and a.effect_real_hands_production_time = #{effectRealHandsProductionTime}</if>
+            <if test="effectGlueAmount != null "> and a.effect_glue_amount = #{effectGlueAmount}</if>
+            <if test="effectInsertionCategory != null  and effectInsertionCategory != ''"> and a.effect_insertion_category = #{effectInsertionCategory}</if>
+            <if test="silkScreenPerSquareInch != null "> and a.silk_screen_per_square_inch = #{silkScreenPerSquareInch}</if>
+            <if test="silkScreenPerPieceCount != null "> and a.silk_screen_per_piece_count = #{silkScreenPerPieceCount}</if>
+            <if test="silkScreenPerPieceMaterial != null "> and a.silk_screen_per_piece_material = #{silkScreenPerPieceMaterial}</if>
+            <if test="silkScreenPerPieceTime != null "> and a.silk_screen_per_piece_time = #{silkScreenPerPieceTime}</if>
+            <if test="silkScreenLargeOrderTime != null "> and a.silk_screen_large_order_time = #{silkScreenLargeOrderTime}</if>
+            <if test="silkScreenRealTimePerBoard != null "> and a.silk_screen_real_time_per_board = #{silkScreenRealTimePerBoard}</if>
+            <if test="silkScreenBoardSize != null  and silkScreenBoardSize != ''"> and a.silk_screen_board_size = #{silkScreenBoardSize}</if>
+            <if test="silkScreenPrice != null "> and a.silk_screen_price = #{silkScreenPrice}</if>
+            <if test="silkScreenCount != null "> and a.silk_screen_count = #{silkScreenCount}</if>
+            <if test="punchingMoldHoleCount != null "> and a.punching_mold_hole_count = #{punchingMoldHoleCount}</if>
+            <if test="punchingPerHolePieceCount != null "> and a.punching_per_hole_piece_count = #{punchingPerHolePieceCount}</if>
+            <if test="punchDieBladeCount != null "> and a.punch_die_blade_count = #{punchDieBladeCount}</if>
+            <if test="punchingPerHoleWeight != null "> and a.punching_per_hole_weight = #{punchingPerHoleWeight}</if>
+            <if test="punchDiePiecesPerBatch != null "> and a.punch_die_pieces_per_batch = #{punchDiePiecesPerBatch}</if>
+            <if test="punchingPerMeterPieceCount != null "> and a.punching_per_meter_piece_count = #{punchingPerMeterPieceCount}</if>
+            <if test="punchingColorNumber != null  and punchingColorNumber != ''"> and a.punching_color_number = #{punchingColorNumber}</if>
+            <if test="punchingPerCutTime != null "> and a.punching_per_cut_time = #{punchingPerCutTime}</if>
+            <if test="dyeingPerBalePieceCount != null "> and a.dyeing_per_bale_piece_count = #{dyeingPerBalePieceCount}</if>
+            <if test="dyeingColorNumberCode != null  and dyeingColorNumberCode != ''"> and a.dyeing_color_number_code = #{dyeingColorNumberCode}</if>
+            <if test="dyeingColorNumber != null  and dyeingColorNumber != ''"> and a.dyeing_color_number = #{dyeingColorNumber}</if>
+            <if test="packagingPerBoxUsage != null "> and a.packaging_per_box_usage = #{packagingPerBoxUsage}</if>
+            <if test="packagingManipulation != null "> and a.packaging_manipulation = #{packagingManipulation}</if>
+            <if test="bonePerOutputCount != null "> and a.bone_per_output_count = #{bonePerOutputCount}</if>
+            <if test="boneGrossWeight != null "> and a.bone_gross_weight = #{boneGrossWeight}</if>
+            <if test="boneNetWeight != null "> and a.bone_net_weight = #{boneNetWeight}</if>
+            <if test="boneNetPlastic != null "> and a.bone_net_plastic = #{boneNetPlastic}</if>
+            <if test="bonePerBlowTime != null "> and a.bone_per_blow_time = #{bonePerBlowTime}</if>
+            <if test="waterOutCount != null "> and a.water_out_count = #{waterOutCount}</if>
+            <if test="waterOutGrossWeight != null "> and a.water_out_gross_weight = #{waterOutGrossWeight}</if>
+            <if test="waterOutNetWeight != null "> and a.water_out_net_weight = #{waterOutNetWeight}</if>
+            <if test="waterOutMaterialWeight != null "> and a.water_out_material_weight = #{waterOutMaterialWeight}</if>
+            <if test="waterOutTime != null "> and a.water_out_time = #{waterOutTime}</if>
+            <if test="assemPerBranchUsage != null "> and a.assem_per_branch_usage = #{assemPerBranchUsage}</if>
+            <if test="assemInsertionCountOutput != null "> and a.assem_insertion_count_output = #{assemInsertionCountOutput}</if>
+            <if test="assemHandsProductionTime != null "> and a.assem_hands_production_time = #{assemHandsProductionTime}</if>
+            <if test="assemLargeOrderProductionTime != null "> and a.assem_large_order_production_time = #{assemLargeOrderProductionTime}</if>
+            <if test="assemRealHandsProductionTime != null "> and a.assem_real_hands_production_time = #{assemRealHandsProductionTime}</if>
+            <if test="assemGlueAmount != null "> and a.assem_glue_amount = #{assemGlueAmount}</if>
+            <if test="assemInsertionCategory != null  and assemInsertionCategory != ''"> and a.assem_insertion_category = #{assemInsertionCategory}</if>
+            <if test="assemOptSequence != null  and assemOptSequence != ''"> and a.assem_opt_sequence = #{assemOptSequence}</if>
+            <if test="assemPartsName != null  and assemPartsName != ''"> and a.assem_parts_name like concat('%', #{assemPartsName}, '%')</if>
+            <if test="loss != null "> and a.loss = #{loss}</if>
+            <if test="remarks != null  and remarks != ''"> and a.remarks = #{remarks}</if>
+            <if test="documentStatus != null  and documentStatus != ''"> and a.document_status = #{documentStatus}</if>
+            <if test="approver != null  and approver != ''"> and a.approver = #{approver}</if>
+            <if test="creator != null  and creator != ''"> and a.creator = #{creator}</if>
+            <if test="creationDate != null "> and a.creation_date = #{creationDate}</if>
+            <if test="modifier != null  and modifier != ''"> and a.modifier = #{modifier}</if>
+            <if test="modificationDate != null "> and a.modification_date = #{modificationDate}</if>
+            <if test="optOperation != null  and optOperation != ''"> and a.opt_operation = #{optOperation}</if>
+            <if test="ironHandsProductionTime != null "> and a.iron_hands_production_time = #{ironHandsProductionTime}</if>
+            <if test="ironLargeOrderProductionTime != null "> and a.iron_large_order_production_time = #{ironLargeOrderProductionTime}</if>
+            <if test="ironRealHandsProductionTime != null "> and a.iron_real_hands_production_time = #{ironRealHandsProductionTime}</if>
+            <if test="ironInsertionCountOutput != null "> and a.iron_insertion_count_output = #{ironInsertionCountOutput}</if>
+            <if test="punchingNewToolingNumber != null  and punchingNewToolingNumber != ''"> and a.punching_new_tooling_number = #{punchingNewToolingNumber}</if>
+            <if test="oldToolingNumber != null  and oldToolingNumber != ''"> and a.old_tooling_number = #{oldToolingNumber}</if>
+        </where>
+        order by a.id desc
+    </select>
+    
+    <select id="selectBomOperationRouteById" parameterType="Long" resultMap="BomOperationRouteResult">
+        <include refid="selectBomOperationRouteVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertBomOperationRoute" parameterType="BomOperationRoute" useGeneratedKeys="true" keyProperty="id">
+        insert into bom_operation_route
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="materialId != null">material_id,</if>
+            <if test="materialCode != null and materialCode != ''">material_code,</if>
+            <if test="materialType != null and materialType != ''">material_type,</if>
+            <if test="materialDescription != null">material_description,</if>
+            <if test="processCode != null">process_code,</if>
+            <if test="materialProcessCode != null">material_process_code,</if>
+            <if test="materialName != null">material_name,</if>
+            <if test="workCenter != null">work_center,</if>
+            <if test="nextDepartment != null">next_department,</if>
+            <if test="moldCode != null">mold_code,</if>
+            <if test="moldName != null">mold_name,</if>
+            <if test="colorNumber != null">color_number,</if>
+            <if test="processName != null">process_name,</if>
+            <if test="routeDetail != null">route_detail,</if>
+            <if test="isFinishedProduct != null">is_finished_product,</if>
+            <if test="colorFormula != null">color_formula,</if>
+            <if test="unit != null">unit,</if>
+            <if test="perBranchNum != null">per_branch_num,</if>
+            <if test="partsNum != null">parts_num,</if>
+            <if test="partsUnit != null">parts_unit,</if>
+            <if test="blowoutPerOutputCount != null">blowout_per_output_count,</if>
+            <if test="optOperation != null">opt_operation,</if>
+            <if test="blowoutGrossWeight != null">blowout_gross_weight,</if>
+            <if test="blowoutNetWeight != null">blowout_net_weight,</if>
+            <if test="blowoutNetPlastic != null">blowout_net_plastic,</if>
+            <if test="blowoutPerBlowTime != null">blowout_per_blow_time,</if>
+            <if test="shapingPerShapingPieceCount != null">shaping_per_shaping_piece_count,</if>
+            <if test="shapingMoldHoleCount != null">shaping_mold_hole_count,</if>
+            <if test="shapingPerHolePieceCount != null">shaping_per_hole_piece_count,</if>
+            <if test="shapingLargeOrderTime != null">shaping_large_order_time,</if>
+            <if test="shapingPerOrderTime != null">shaping_per_order_time,</if>
+            <if test="effectPerBranchUsage != null">effect_per_branch_usage,</if>
+            <if test="effectInsertionCountOutput != null">effect_insertion_count_output,</if>
+            <if test="topTemperature != null">top_temperature,</if>
+            <if test="effectHandsProductionTime != null">effect_hands_production_time,</if>
+            <if test="downTemperature != null">down_temperature,</if>
+            <if test="effectLargeOrderProductionTime != null">effect_large_order_production_time,</if>
+            <if test="outerBoxBranches != null">outer_box_branches,</if>
+            <if test="effectRealHandsProductionTime != null">effect_real_hands_production_time,</if>
+            <if test="effectGlueAmount != null">effect_glue_amount,</if>
+            <if test="innerBoxBranches != null">inner_box_branches,</if>
+            <if test="effectInsertionCategory != null">effect_insertion_category,</if>
+            <if test="ironWeight != null">iron_weight,</if>
+            <if test="ironQuantity != null">iron_quantity,</if>
+            <if test="silkScreenPerSquareInch != null">silk_screen_per_square_inch,</if>
+            <if test="silkScreenPerPieceCount != null">silk_screen_per_piece_count,</if>
+            <if test="silkScreenPerPieceMaterial != null">silk_screen_per_piece_material,</if>
+            <if test="silkScreenPerPieceTime != null">silk_screen_per_piece_time,</if>
+            <if test="silkScreenLargeOrderTime != null">silk_screen_large_order_time,</if>
+            <if test="silkScreenRealTimePerBoard != null">silk_screen_real_time_per_board,</if>
+            <if test="silkScreenBoardSize != null">silk_screen_board_size,</if>
+            <if test="silkScreenPrice != null">silk_screen_price,</if>
+            <if test="silkScreenCount != null">silk_screen_count,</if>
+            <if test="punchingMoldHoleCount != null">punching_mold_hole_count,</if>
+            <if test="punchingPerHolePieceCount != null">punching_per_hole_piece_count,</if>
+            <if test="punchDieBladeCount != null">punch_die_blade_count,</if>
+            <if test="punchingPerHoleWeight != null">punching_per_hole_weight,</if>
+            <if test="punchDiePiecesPerBatch != null">punch_die_pieces_per_batch,</if>
+            <if test="punchingPerMeterPieceCount != null">punching_per_meter_piece_count,</if>
+            <if test="punchingColorNumber != null">punching_color_number,</if>
+            <if test="punchingPerCutTime != null">punching_per_cut_time,</if>
+            <if test="dyeingPerBalePieceCount != null">dyeing_per_bale_piece_count,</if>
+            <if test="dyeingColorNumberCode != null">dyeing_color_number_code,</if>
+            <if test="dyeingColorNumber != null">dyeing_color_number,</if>
+            <if test="packagingPerBoxUsage != null">packaging_per_box_usage,</if>
+            <if test="packagingManipulation != null">packaging_manipulation,</if>
+            <if test="bonePerOutputCount != null">bone_per_output_count,</if>
+            <if test="boneGrossWeight != null">bone_gross_weight,</if>
+            <if test="boneNetWeight != null">bone_net_weight,</if>
+            <if test="boneNetPlastic != null">bone_net_plastic,</if>
+            <if test="bonePerBlowTime != null">bone_per_blow_time,</if>
+            <if test="waterOutCount != null">water_out_count,</if>
+            <if test="waterOutGrossWeight != null">water_out_gross_weight,</if>
+            <if test="waterOutNetWeight != null">water_out_net_weight,</if>
+            <if test="waterOutMaterialWeight != null">water_out_material_weight,</if>
+            <if test="waterOutTime != null">water_out_time,</if>
+            <if test="assemPerBranchUsage != null">assem_per_branch_usage,</if>
+            <if test="assemInsertionCountOutput != null">assem_insertion_count_output,</if>
+            <if test="assemHandsProductionTime != null">assem_hands_production_time,</if>
+            <if test="assemLargeOrderProductionTime != null">assem_large_order_production_time,</if>
+            <if test="assemRealHandsProductionTime != null">assem_real_hands_production_time,</if>
+            <if test="assemGlueAmount != null">assem_glue_amount,</if>
+            <if test="assemInsertionCategory != null">assem_insertion_category,</if>
+            <if test="assemOptSequence != null">assem_opt_sequence,</if>
+            <if test="assemPartsName != null">assem_parts_name,</if>
+            <if test="loss != null">loss,</if>
+            <if test="remarks != null">remarks,</if>
+            <if test="documentStatus != null">document_status,</if>
+            <if test="approver != null">approver,</if>
+            <if test="creator != null">creator,</if>
+            <if test="creationDate != null">creation_date,</if>
+            <if test="modifier != null">modifier,</if>
+            <if test="ironHandsProductionTime != null">iron_hands_production_time,</if>
+            <if test="modificationDate != null">modification_date,</if>
+            <if test="ironLargeOrderProductionTime != null">iron_large_order_production_time,</if>
+            <if test="ironRealHandsProductionTime != null">iron_real_hands_production_time,</if>
+            <if test="ironInsertionCountOutput != null">iron_insertion_count_output,</if>
+            <if test="punchingNewToolingNumber != null">punching_new_tooling_number,</if>
+            <if test="oldToolingNumber != null">old_tooling_number,</if>
+            <if test="processEncode != null">process_encode,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="materialId != null">#{materialId},</if>
+            <if test="materialCode != null and materialCode != ''">#{materialCode},</if>
+            <if test="materialType != null and materialType != ''">#{materialType},</if>
+            <if test="materialDescription != null">#{materialDescription},</if>
+            <if test="processCode != null">#{processCode},</if>
+            <if test="materialProcessCode != null">#{materialProcessCode},</if>
+            <if test="materialName != null">#{materialName},</if>
+            <if test="workCenter != null">#{workCenter},</if>
+            <if test="nextDepartment != null">#{nextDepartment},</if>
+            <if test="moldCode != null">#{moldCode},</if>
+            <if test="moldName != null">#{moldName},</if>
+            <if test="colorNumber != null">#{colorNumber},</if>
+            <if test="processName != null">#{processName},</if>
+            <if test="routeDetail != null">#{routeDetail},</if>
+            <if test="isFinishedProduct != null">#{isFinishedProduct},</if>
+            <if test="colorFormula != null">#{colorFormula},</if>
+            <if test="unit != null">#{unit},</if>
+            <if test="perBranchNum != null">#{perBranchNum},</if>
+            <if test="partsNum != null">#{partsNum},</if>
+            <if test="partsUnit != null">#{partsUnit},</if>
+            <if test="blowoutPerOutputCount != null">#{blowoutPerOutputCount},</if>
+            <if test="optOperation != null">#{optOperation},</if>
+            <if test="blowoutGrossWeight != null">#{blowoutGrossWeight},</if>
+            <if test="blowoutNetWeight != null">#{blowoutNetWeight},</if>
+            <if test="blowoutNetPlastic != null">#{blowoutNetPlastic},</if>
+            <if test="blowoutPerBlowTime != null">#{blowoutPerBlowTime},</if>
+            <if test="shapingPerShapingPieceCount != null">#{shapingPerShapingPieceCount},</if>
+            <if test="shapingMoldHoleCount != null">#{shapingMoldHoleCount},</if>
+            <if test="shapingPerHolePieceCount != null">#{shapingPerHolePieceCount},</if>
+            <if test="shapingLargeOrderTime != null">#{shapingLargeOrderTime},</if>
+            <if test="shapingPerOrderTime != null">#{shapingPerOrderTime},</if>
+            <if test="effectPerBranchUsage != null">#{effectPerBranchUsage},</if>
+            <if test="effectInsertionCountOutput != null">#{effectInsertionCountOutput},</if>
+            <if test="topTemperature != null">#{topTemperature},</if>
+            <if test="effectHandsProductionTime != null">#{effectHandsProductionTime},</if>
+            <if test="downTemperature != null">#{downTemperature},</if>
+            <if test="effectLargeOrderProductionTime != null">#{effectLargeOrderProductionTime},</if>
+            <if test="outerBoxBranches != null">#{outerBoxBranches},</if>
+            <if test="effectRealHandsProductionTime != null">#{effectRealHandsProductionTime},</if>
+            <if test="effectGlueAmount != null">#{effectGlueAmount},</if>
+            <if test="innerBoxBranches != null">#{innerBoxBranches},</if>
+            <if test="effectInsertionCategory != null">#{effectInsertionCategory},</if>
+            <if test="ironWeight != null">#{ironWeight},</if>
+            <if test="ironQuantity != null">#{ironQuantity},</if>
+            <if test="silkScreenPerSquareInch != null">#{silkScreenPerSquareInch},</if>
+            <if test="silkScreenPerPieceCount != null">#{silkScreenPerPieceCount},</if>
+            <if test="silkScreenPerPieceMaterial != null">#{silkScreenPerPieceMaterial},</if>
+            <if test="silkScreenPerPieceTime != null">#{silkScreenPerPieceTime},</if>
+            <if test="silkScreenLargeOrderTime != null">#{silkScreenLargeOrderTime},</if>
+            <if test="silkScreenRealTimePerBoard != null">#{silkScreenRealTimePerBoard},</if>
+            <if test="silkScreenBoardSize != null">#{silkScreenBoardSize},</if>
+            <if test="silkScreenPrice != null">#{silkScreenPrice},</if>
+            <if test="silkScreenCount != null">#{silkScreenCount},</if>
+            <if test="punchingMoldHoleCount != null">#{punchingMoldHoleCount},</if>
+            <if test="punchingPerHolePieceCount != null">#{punchingPerHolePieceCount},</if>
+            <if test="punchDieBladeCount != null">#{punchDieBladeCount},</if>
+            <if test="punchingPerHoleWeight != null">#{punchingPerHoleWeight},</if>
+            <if test="punchDiePiecesPerBatch != null">#{punchDiePiecesPerBatch},</if>
+            <if test="punchingPerMeterPieceCount != null">#{punchingPerMeterPieceCount},</if>
+            <if test="punchingColorNumber != null">#{punchingColorNumber},</if>
+            <if test="punchingPerCutTime != null">#{punchingPerCutTime},</if>
+            <if test="dyeingPerBalePieceCount != null">#{dyeingPerBalePieceCount},</if>
+            <if test="dyeingColorNumberCode != null">#{dyeingColorNumberCode},</if>
+            <if test="dyeingColorNumber != null">#{dyeingColorNumber},</if>
+            <if test="packagingPerBoxUsage != null">#{packagingPerBoxUsage},</if>
+            <if test="packagingManipulation != null">#{packagingManipulation},</if>
+            <if test="bonePerOutputCount != null">#{bonePerOutputCount},</if>
+            <if test="boneGrossWeight != null">#{boneGrossWeight},</if>
+            <if test="boneNetWeight != null">#{boneNetWeight},</if>
+            <if test="boneNetPlastic != null">#{boneNetPlastic},</if>
+            <if test="bonePerBlowTime != null">#{bonePerBlowTime},</if>
+            <if test="waterOutCount != null">#{waterOutCount},</if>
+            <if test="waterOutGrossWeight != null">#{waterOutGrossWeight},</if>
+            <if test="waterOutNetWeight != null">#{waterOutNetWeight},</if>
+            <if test="waterOutMaterialWeight != null">#{waterOutMaterialWeight},</if>
+            <if test="waterOutTime != null">#{waterOutTime},</if>
+            <if test="assemPerBranchUsage != null">#{assemPerBranchUsage},</if>
+            <if test="assemInsertionCountOutput != null">#{assemInsertionCountOutput},</if>
+            <if test="assemHandsProductionTime != null">#{assemHandsProductionTime},</if>
+            <if test="assemLargeOrderProductionTime != null">#{assemLargeOrderProductionTime},</if>
+            <if test="assemRealHandsProductionTime != null">#{assemRealHandsProductionTime},</if>
+            <if test="assemGlueAmount != null">#{assemGlueAmount},</if>
+            <if test="assemInsertionCategory != null">#{assemInsertionCategory},</if>
+            <if test="assemOptSequence != null">#{assemOptSequence},</if>
+            <if test="assemPartsName != null">#{assemPartsName},</if>
+            <if test="loss != null">#{loss},</if>
+            <if test="remarks != null">#{remarks},</if>
+            <if test="documentStatus != null">#{documentStatus},</if>
+            <if test="approver != null">#{approver},</if>
+            <if test="creator != null">#{creator},</if>
+            <if test="creationDate != null">#{creationDate},</if>
+            <if test="modifier != null">#{modifier},</if>
+            <if test="ironHandsProductionTime != null">#{ironHandsProductionTime},</if>
+            <if test="modificationDate != null">#{modificationDate},</if>
+            <if test="ironLargeOrderProductionTime != null">#{ironLargeOrderProductionTime},</if>
+            <if test="ironRealHandsProductionTime != null">#{ironRealHandsProductionTime},</if>
+            <if test="ironInsertionCountOutput != null">#{ironInsertionCountOutput},</if>
+            <if test="punchingNewToolingNumber != null">#{punchingNewToolingNumber},</if>
+            <if test="oldToolingNumber != null">#{oldToolingNumber},</if>
+            <if test="processEncode != null">#{processEncode},</if>
+        </trim>
+    </insert>
+
+    <update id="updateBomOperationRoute" parameterType="BomOperationRoute">
+        update bom_operation_route
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="materialId != null">material_id = #{materialId},</if>
+            <if test="materialCode != null and materialCode != ''">material_code = #{materialCode},</if>
+            <if test="materialDescription != null">material_description = #{materialDescription},</if>
+            <if test="processCode != null">process_code = #{processCode},</if>
+            <if test="materialProcessCode != null">material_process_code = #{materialProcessCode},</if>
+            <if test="materialName != null">material_name = #{materialName},</if>
+            <if test="workCenter != null">work_center = #{workCenter},</if>
+            <if test="nextDepartment != null">next_department = #{nextDepartment},</if>
+            <if test="moldCode != null">mold_code = #{moldCode},</if>
+            <if test="moldName != null">mold_name = #{moldName},</if>
+            <if test="colorNumber != null">color_number = #{colorNumber},</if>
+            <if test="processName != null">process_name = #{processName},</if>
+            <if test="routeDetail != null">route_detail = #{routeDetail},</if>
+            <if test="isFinishedProduct != null">is_finished_product = #{isFinishedProduct},</if>
+            <if test="colorFormula != null">color_formula = #{colorFormula},</if>
+            <if test="unit != null">unit = #{unit},</if>
+            <if test="perBranchNum != null">per_branch_num = #{perBranchNum},</if>
+            <if test="partsNum != null">parts_num = #{partsNum},</if>
+            <if test="partsUnit != null">parts_unit = #{partsUnit},</if>
+            <if test="blowoutPerOutputCount != null">blowout_per_output_count = #{blowoutPerOutputCount},</if>
+            <if test="optOperation != null">opt_operation = #{optOperation},</if>
+            <if test="blowoutGrossWeight != null">blowout_gross_weight = #{blowoutGrossWeight},</if>
+            <if test="blowoutNetWeight != null">blowout_net_weight = #{blowoutNetWeight},</if>
+            <if test="blowoutNetPlastic != null">blowout_net_plastic = #{blowoutNetPlastic},</if>
+            <if test="blowoutPerBlowTime != null">blowout_per_blow_time = #{blowoutPerBlowTime},</if>
+            <if test="shapingPerShapingPieceCount != null">shaping_per_shaping_piece_count = #{shapingPerShapingPieceCount},</if>
+            <if test="shapingMoldHoleCount != null">shaping_mold_hole_count = #{shapingMoldHoleCount},</if>
+            <if test="shapingPerHolePieceCount != null">shaping_per_hole_piece_count = #{shapingPerHolePieceCount},</if>
+            <if test="shapingLargeOrderTime != null">shaping_large_order_time = #{shapingLargeOrderTime},</if>
+            <if test="shapingPerOrderTime != null">shaping_per_order_time = #{shapingPerOrderTime},</if>
+            <if test="effectPerBranchUsage != null">effect_per_branch_usage = #{effectPerBranchUsage},</if>
+            <if test="effectInsertionCountOutput != null">effect_insertion_count_output = #{effectInsertionCountOutput},</if>
+            <if test="topTemperature != null">top_temperature = #{topTemperature},</if>
+            <if test="effectHandsProductionTime != null">effect_hands_production_time = #{effectHandsProductionTime},</if>
+            <if test="downTemperature != null">down_temperature = #{downTemperature},</if>
+            <if test="effectLargeOrderProductionTime != null">effect_large_order_production_time = #{effectLargeOrderProductionTime},</if>
+            <if test="outerBoxBranches != null">outer_box_branches = #{outerBoxBranches},</if>
+            <if test="effectRealHandsProductionTime != null">effect_real_hands_production_time = #{effectRealHandsProductionTime},</if>
+            <if test="effectGlueAmount != null">effect_glue_amount = #{effectGlueAmount},</if>
+            <if test="innerBoxBranches != null">inner_box_branches = #{innerBoxBranches},</if>
+            <if test="effectInsertionCategory != null">effect_insertion_category = #{effectInsertionCategory},</if>
+            <if test="ironWeight != null">iron_weight = #{ironWeight},</if>
+            <if test="ironQuantity != null">iron_quantity = #{ironQuantity},</if>
+            <if test="silkScreenPerSquareInch != null">silk_screen_per_square_inch = #{silkScreenPerSquareInch},</if>
+            <if test="silkScreenPerPieceCount != null">silk_screen_per_piece_count = #{silkScreenPerPieceCount},</if>
+            <if test="silkScreenPerPieceMaterial != null">silk_screen_per_piece_material = #{silkScreenPerPieceMaterial},</if>
+            <if test="silkScreenPerPieceTime != null">silk_screen_per_piece_time = #{silkScreenPerPieceTime},</if>
+            <if test="silkScreenLargeOrderTime != null">silk_screen_large_order_time = #{silkScreenLargeOrderTime},</if>
+            <if test="silkScreenRealTimePerBoard != null">silk_screen_real_time_per_board = #{silkScreenRealTimePerBoard},</if>
+            <if test="silkScreenBoardSize != null">silk_screen_board_size = #{silkScreenBoardSize},</if>
+            <if test="silkScreenPrice != null">silk_screen_price = #{silkScreenPrice},</if>
+            <if test="silkScreenCount != null">silk_screen_count = #{silkScreenCount},</if>
+            <if test="punchingMoldHoleCount != null">punching_mold_hole_count = #{punchingMoldHoleCount},</if>
+            <if test="punchingPerHolePieceCount != null">punching_per_hole_piece_count = #{punchingPerHolePieceCount},</if>
+            <if test="punchDieBladeCount != null">punch_die_blade_count = #{punchDieBladeCount},</if>
+            <if test="punchingPerHoleWeight != null">punching_per_hole_weight = #{punchingPerHoleWeight},</if>
+            <if test="punchDiePiecesPerBatch != null">punch_die_pieces_per_batch = #{punchDiePiecesPerBatch},</if>
+            <if test="punchingPerMeterPieceCount != null">punching_per_meter_piece_count = #{punchingPerMeterPieceCount},</if>
+            <if test="punchingColorNumber != null">punching_color_number = #{punchingColorNumber},</if>
+            <if test="punchingPerCutTime != null">punching_per_cut_time = #{punchingPerCutTime},</if>
+            <if test="dyeingPerBalePieceCount != null">dyeing_per_bale_piece_count = #{dyeingPerBalePieceCount},</if>
+            <if test="dyeingColorNumberCode != null">dyeing_color_number_code = #{dyeingColorNumberCode},</if>
+            <if test="dyeingColorNumber != null">dyeing_color_number = #{dyeingColorNumber},</if>
+            <if test="packagingPerBoxUsage != null">packaging_per_box_usage = #{packagingPerBoxUsage},</if>
+            <if test="packagingManipulation != null">packaging_manipulation = #{packagingManipulation},</if>
+            <if test="bonePerOutputCount != null">bone_per_output_count = #{bonePerOutputCount},</if>
+            <if test="boneGrossWeight != null">bone_gross_weight = #{boneGrossWeight},</if>
+            <if test="boneNetWeight != null">bone_net_weight = #{boneNetWeight},</if>
+            <if test="boneNetPlastic != null">bone_net_plastic = #{boneNetPlastic},</if>
+            <if test="bonePerBlowTime != null">bone_per_blow_time = #{bonePerBlowTime},</if>
+            <if test="waterOutCount != null">water_out_count = #{waterOutCount},</if>
+            <if test="waterOutGrossWeight != null">water_out_gross_weight = #{waterOutGrossWeight},</if>
+            <if test="waterOutNetWeight != null">water_out_net_weight = #{waterOutNetWeight},</if>
+            <if test="waterOutMaterialWeight != null">water_out_material_weight = #{waterOutMaterialWeight},</if>
+            <if test="waterOutTime != null">water_out_time = #{waterOutTime},</if>
+            <if test="assemPerBranchUsage != null">assem_per_branch_usage = #{assemPerBranchUsage},</if>
+            <if test="assemInsertionCountOutput != null">assem_insertion_count_output = #{assemInsertionCountOutput},</if>
+            <if test="assemHandsProductionTime != null">assem_hands_production_time = #{assemHandsProductionTime},</if>
+            <if test="assemLargeOrderProductionTime != null">assem_large_order_production_time = #{assemLargeOrderProductionTime},</if>
+            <if test="assemRealHandsProductionTime != null">assem_real_hands_production_time = #{assemRealHandsProductionTime},</if>
+            <if test="assemGlueAmount != null">assem_glue_amount = #{assemGlueAmount},</if>
+            <if test="assemInsertionCategory != null">assem_insertion_category = #{assemInsertionCategory},</if>
+            <if test="assemOptSequence != null">assem_opt_sequence = #{assemOptSequence},</if>
+            <if test="assemPartsName != null">assem_parts_name = #{assemPartsName},</if>
+            <if test="loss != null">loss = #{loss},</if>
+            <if test="remarks != null">remarks = #{remarks},</if>
+            <if test="documentStatus != null">document_status = #{documentStatus},</if>
+            <if test="approver != null">approver = #{approver},</if>
+            <if test="creator != null">creator = #{creator},</if>
+            <if test="creationDate != null">creation_date = #{creationDate},</if>
+            <if test="modifier != null">modifier = #{modifier},</if>
+            <if test="ironHandsProductionTime != null">iron_hands_production_time = #{ironHandsProductionTime},</if>
+            <if test="modificationDate != null">modification_date = #{modificationDate},</if>
+            <if test="ironLargeOrderProductionTime != null">iron_large_order_production_time = #{ironLargeOrderProductionTime},</if>
+            <if test="ironRealHandsProductionTime != null">iron_real_hands_production_time = #{ironRealHandsProductionTime},</if>
+            <if test="ironInsertionCountOutput != null">iron_insertion_count_output = #{ironInsertionCountOutput},</if>
+            <if test="punchingNewToolingNumber != null">punching_new_tooling_number = #{punchingNewToolingNumber},</if>
+            <if test="oldToolingNumber != null">old_tooling_number = #{oldToolingNumber},</if>
+            <if test="processEncode != null">process_encode = #{processEncode},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteBomOperationRouteByBomId" parameterType="Long">
+        delete from bom_operation_route where material_id = #{bomId}
+    </delete>
+
+    <delete id="deleteBomOperationRouteByBomIds" parameterType="String">
+        delete from bom_operation_route where material_id in
+        <foreach item="materialId" collection="array" open="(" separator="," close=")">
+            #{materialId}
+        </foreach>
+    </delete>
+
+    <delete id="deleteBomOperationRouteById" parameterType="Long">
+        delete from bom_operation_route where id = #{id}
+    </delete>
+
+    <delete id="deleteBomOperationRouteByIds" parameterType="String">
+        delete from bom_operation_route where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <insert id="batchBomOperationRouteDetail">
+        insert into bom_operation_route(
+            id, material_id, material_code, material_type, material_description, process_code, material_process_code,
+            material_name, work_center, next_department, mold_code, mold_name, color_number,
+            process_name, route_detail, is_finished_product, color_formula, unit,
+            per_branch_num, parts_num, parts_unit,opt_operation,
+            blowout_per_output_count, blowout_gross_weight, blowout_net_weight, blowout_net_plastic,
+            blowout_per_blow_time, shaping_per_shaping_piece_count, shaping_mold_hole_count,
+            shaping_per_hole_piece_count, shaping_large_order_time, shaping_per_order_time,
+            effect_per_branch_usage, effect_insertion_count_output, effect_hands_production_time,
+            effect_large_order_production_time, effect_real_hands_production_time, effect_glue_amount,
+            effect_insertion_category, silk_screen_per_square_inch, silk_screen_per_piece_count,
+            silk_screen_per_piece_material, silk_screen_per_piece_time, silk_screen_large_order_time,
+            silk_screen_real_time_per_board, silk_screen_board_size,
+            silk_screen_price, silk_screen_count, punching_mold_hole_count, punching_per_hole_piece_count,
+            punch_die_blade_count, punching_per_hole_weight, punch_die_pieces_per_batch,
+            punching_per_meter_piece_count, punching_color_number, punching_per_cut_time,
+            dyeing_per_bale_piece_count, dyeing_color_number_code, dyeing_color_number,
+            packaging_per_box_usage, packaging_manipulation, bone_per_output_count,
+            bone_gross_weight, bone_net_weight, bone_net_plastic, bone_per_blow_time,
+            water_out_count, water_out_gross_weight, water_out_net_weight, water_out_material_weight,
+            water_out_time, assem_per_branch_usage, assem_insertion_count_output,
+            assem_hands_production_time, assem_large_order_production_time,
+            assem_real_hands_production_time, assem_glue_amount,
+            assem_insertion_category, assem_opt_sequence, assem_parts_name,
+            loss, remarks, document_status, approver, creator, creation_date, modifier,
+            modification_date,iron_hands_production_time,iron_large_order_production_time,
+            iron_real_hands_production_time, iron_insertion_count_output, punching_new_tooling_number,
+            old_tooling_number, top_temperature, down_temperature, outer_box_branches, inner_box_branches,
+            iron_weight, iron_quantity, process_encode
+        ) values
+        <foreach item="item" index="index" collection="list" separator=",">
+            (
+            #{item.id}, #{item.materialId}, #{item.materialCode}, #{item.materialType}, #{item.materialDescription},
+            #{item.processCode}, #{item.materialProcessCode}, #{item.materialName},
+            #{item.workCenter}, #{item.nextDepartment}, #{item.moldCode}, #{item.moldName},
+            #{item.colorNumber}, #{item.processName}, #{item.routeDetail}, #{item.isFinishedProduct},
+            #{item.colorFormula}, #{item.unit},
+            #{item.perBranchNum}, #{item.partsNum}, #{item.partsUnit}, #{item.optOperation},
+            #{item.blowoutPerOutputCount},
+            #{item.blowoutGrossWeight}, #{item.blowoutNetWeight}, #{item.blowoutNetPlastic},
+            #{item.blowoutPerBlowTime}, #{item.shapingPerShapingPieceCount},
+            #{item.shapingMoldHoleCount}, #{item.shapingPerHolePieceCount},
+            #{item.shapingLargeOrderTime}, #{item.shapingPerOrderTime},
+            #{item.effectPerBranchUsage}, #{item.effectInsertionCountOutput},
+            #{item.effectHandsProductionTime}, #{item.effectLargeOrderProductionTime},
+            #{item.effectRealHandsProductionTime}, #{item.effectGlueAmount},
+            #{item.effectInsertionCategory}, #{item.silkScreenPerSquareInch},
+            #{item.silkScreenPerPieceCount}, #{item.silkScreenPerPieceMaterial},
+            #{item.silkScreenPerPieceTime}, #{item.silkScreenLargeOrderTime},
+            #{item.silkScreenRealTimePerBoard}, #{item.silkScreenBoardSize},
+            #{item.silkScreenPrice}, #{item.silkScreenCount}, #{item.punchingMoldHoleCount},
+            #{item.punchingPerHolePieceCount}, #{item.punchDieBladeCount},
+            #{item.punchingPerHoleWeight}, #{item.punchDiePiecesPerBatch},
+            #{item.punchingPerMeterPieceCount}, #{item.punchingColorNumber},
+            #{item.punchingPerCutTime}, #{item.dyeingPerBalePieceCount},
+            #{item.dyeingColorNumberCode}, #{item.dyeingColorNumber},
+            #{item.packagingPerBoxUsage}, #{item.packagingManipulation},
+            #{item.bonePerOutputCount}, #{item.boneGrossWeight}, #{item.boneNetWeight},
+            #{item.boneNetPlastic}, #{item.bonePerBlowTime}, #{item.waterOutCount},
+            #{item.waterOutGrossWeight}, #{item.waterOutNetWeight},
+            #{item.waterOutMaterialWeight}, #{item.waterOutTime},
+            #{item.assemPerBranchUsage}, #{item.assemInsertionCountOutput},
+            #{item.assemHandsProductionTime}, #{item.assemLargeOrderProductionTime},
+            #{item.assemRealHandsProductionTime}, #{item.assemGlueAmount},
+            #{item.assemInsertionCategory},#{item.assemOptSequence},#{item.assemPartsName},
+            #{item.loss}, #{item.remarks},
+            #{item.documentStatus}, #{item.approver}, #{item.creator}, #{item.creationDate},
+            #{item.modifier}, #{item.modificationDate},#{item.ironHandsProductionTime}, #{item.ironLargeOrderProductionTime},
+            #{item.ironRealHandsProductionTime}, #{item.ironInsertionCountOutput}, #{item.punchingNewToolingNumber}, #{item.oldToolingNumber},
+            #{item.topTemperature}, #{item.downTemperature}, #{item.outerBoxBranches},#{item.innerBoxBranches},#{item.ironWeight},#{item.ironQuantity}, #{item.processEncode}
+            )
+        </foreach>
+    </insert>
+
+
+</mapper>

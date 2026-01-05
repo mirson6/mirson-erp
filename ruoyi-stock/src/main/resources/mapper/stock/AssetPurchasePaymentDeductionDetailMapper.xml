@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.stock.mapper.AssetPurchasePaymentDeductionDetailMapper">
+    
+    <resultMap type="AssetPurchasePaymentDeductionDetail" id="AssetPurchasePaymentDeductionDetailResult">
+        <result property="id"    column="id"    />
+        <result property="assetPurchasePaymentBillId"    column="asset_purchase_payment_bill_id"    />
+        <result property="assetPurchasePaymentDetailId"    column="asset_purchase_payment_detail_id"    />
+        <result property="assetPurchaseOrdersId"    column="asset_purchase_orders_id"    />
+        <result property="purchaseOrderNumber"    column="purchase_order_number"    />
+        <result property="purchaseTaskNumber"    column="purchase_task_number"    />
+        <result property="deductionType"    column="deduction_type"    />
+        <result property="deductionAmount"    column="deduction_amount"    />
+        <result property="deductionDescription"    column="deduction_description"    />
+        <result property="formStatus"    column="form_status"    />
+        <result property="creator"    column="creator"    />
+        <result property="creationTime"    column="creation_time"    />
+        <result property="modifier"    column="modifier"    />
+        <result property="modificationTime"    column="modification_time"    />
+    </resultMap>
+
+    <sql id="selectAssetPurchasePaymentDeductionDetailVo">
+         select a.id, a.asset_purchase_payment_bill_id, a.asset_purchase_payment_detail_id, a.asset_purchase_orders_id, a.purchase_order_number, a.purchase_task_number, a.deduction_type, a.deduction_amount, a.deduction_description, a.form_status, a.creator, a.creation_time, a.modifier, a.modification_time from asset_purchase_payment_deduction_detail a
+    </sql>
+
+    <select id="selectAssetPurchasePaymentDeductionDetailList" parameterType="AssetPurchasePaymentDeductionDetail"  resultMap="AssetPurchasePaymentDeductionDetailResult" >
+        <include refid="selectAssetPurchasePaymentDeductionDetailVo"/>
+        <where>  
+            <if test="assetPurchasePaymentBillId != null "> and a.asset_purchase_payment_bill_id = #{assetPurchasePaymentBillId}</if>
+            <if test="assetPurchasePaymentDetailId != null "> and a.asset_purchase_payment_detail_id = #{assetPurchasePaymentDetailId}</if>
+            <if test="assetPurchaseOrdersId != null "> and a.asset_purchase_orders_id = #{assetPurchaseOrdersId}</if>
+            <if test="purchaseOrderNumber != null  and purchaseOrderNumber != ''"> and a.purchase_order_number = #{purchaseOrderNumber}</if>
+            <if test="purchaseTaskNumber != null  and purchaseTaskNumber != ''"> and a.purchase_task_number = #{purchaseTaskNumber}</if>
+            <if test="deductionType != null  and deductionType != ''"> and a.deduction_type = #{deductionType}</if>
+            <if test="deductionAmount != null "> and a.deduction_amount = #{deductionAmount}</if>
+            <if test="deductionDescription != null  and deductionDescription != ''"> and a.deduction_description = #{deductionDescription}</if>
+            <if test="formStatus != null  and formStatus != ''"> and a.form_status = #{formStatus}</if>
+            <if test="creator != null  and creator != ''"> and a.creator = #{creator}</if>
+            <if test="creationTime != null "> and a.creation_time = #{creationTime}</if>
+            <if test="modifier != null  and modifier != ''"> and a.modifier = #{modifier}</if>
+            <if test="modificationTime != null "> and a.modification_time = #{modificationTime}</if>
+        </where>
+        order by a.id desc
+    </select>
+    
+    <select id="selectAssetPurchasePaymentDeductionDetailById" parameterType="Long" resultMap="AssetPurchasePaymentDeductionDetailResult">
+        <include refid="selectAssetPurchasePaymentDeductionDetailVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertAssetPurchasePaymentDeductionDetail" parameterType="AssetPurchasePaymentDeductionDetail" useGeneratedKeys="true" keyProperty="id">
+        insert into asset_purchase_payment_deduction_detail
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="assetPurchasePaymentBillId != null">asset_purchase_payment_bill_id,</if>
+            <if test="assetPurchasePaymentDetailId != null">asset_purchase_payment_detail_id,</if>
+            <if test="assetPurchaseOrdersId != null">asset_purchase_orders_id,</if>
+            <if test="purchaseOrderNumber != null">purchase_order_number,</if>
+            <if test="purchaseTaskNumber != null">purchase_task_number,</if>
+            <if test="deductionType != null">deduction_type,</if>
+            <if test="deductionAmount != null">deduction_amount,</if>
+            <if test="deductionDescription != null">deduction_description,</if>
+            <if test="formStatus != null">form_status,</if>
+            <if test="creator != null">creator,</if>
+            <if test="creationTime != null">creation_time,</if>
+            <if test="modifier != null">modifier,</if>
+            <if test="modificationTime != null">modification_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="assetPurchasePaymentBillId != null">#{assetPurchasePaymentBillId},</if>
+            <if test="assetPurchasePaymentDetailId != null">#{assetPurchasePaymentDetailId},</if>
+            <if test="assetPurchaseOrdersId != null">#{assetPurchaseOrdersId},</if>
+            <if test="purchaseOrderNumber != null">#{purchaseOrderNumber},</if>
+            <if test="purchaseTaskNumber != null">#{purchaseTaskNumber},</if>
+            <if test="deductionType != null">#{deductionType},</if>
+            <if test="deductionAmount != null">#{deductionAmount},</if>
+            <if test="deductionDescription != null">#{deductionDescription},</if>
+            <if test="formStatus != null">#{formStatus},</if>
+            <if test="creator != null">#{creator},</if>
+            <if test="creationTime != null">#{creationTime},</if>
+            <if test="modifier != null">#{modifier},</if>
+            <if test="modificationTime != null">#{modificationTime},</if>
+         </trim>
+    </insert>
+
+
+    <update id="updateAssetPurchasePaymentDeductionDetailWithoutNullCheck" parameterType="AssetPurchasePaymentDeductionDetail">
+        update asset_purchase_payment_deduction_detail
+        <trim prefix="SET" suffixOverrides=",">
+                asset_purchase_payment_bill_id = #{assetPurchasePaymentBillId},
+                asset_purchase_payment_detail_id = #{assetPurchasePaymentDetailId},
+                asset_purchase_orders_id = #{assetPurchaseOrdersId},
+                purchase_order_number = #{purchaseOrderNumber},
+                purchase_task_number = #{purchaseTaskNumber},
+                deduction_type = #{deductionType},
+                deduction_amount = #{deductionAmount},
+                deduction_description = #{deductionDescription},
+                form_status = #{formStatus},
+                modifier = #{modifier},
+                modification_time = #{modificationTime},
+        </trim>
+        where id = #{id}
+    </update>
+
+    <update id="updateAssetPurchasePaymentDeductionDetail" parameterType="AssetPurchasePaymentDeductionDetail">
+        update asset_purchase_payment_deduction_detail
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="assetPurchasePaymentBillId != null">asset_purchase_payment_bill_id = #{assetPurchasePaymentBillId},</if>
+            <if test="assetPurchasePaymentDetailId != null">asset_purchase_payment_detail_id = #{assetPurchasePaymentDetailId},</if>
+            <if test="assetPurchaseOrdersId != null">asset_purchase_orders_id = #{assetPurchaseOrdersId},</if>
+            <if test="purchaseOrderNumber != null">purchase_order_number = #{purchaseOrderNumber},</if>
+            <if test="purchaseTaskNumber != null">purchase_task_number = #{purchaseTaskNumber},</if>
+            <if test="deductionType != null">deduction_type = #{deductionType},</if>
+            <if test="deductionAmount != null">deduction_amount = #{deductionAmount},</if>
+            <if test="deductionDescription != null">deduction_description = #{deductionDescription},</if>
+            <if test="formStatus != null">form_status = #{formStatus},</if>
+            <if test="creator != null">creator = #{creator},</if>
+            <if test="creationTime != null">creation_time = #{creationTime},</if>
+            <if test="modifier != null">modifier = #{modifier},</if>
+            <if test="modificationTime != null">modification_time = #{modificationTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteAssetPurchasePaymentDeductionDetailById" parameterType="Long">
+        delete from asset_purchase_payment_deduction_detail where id = #{id}
+    </delete>
+
+    <delete id="deleteAssetPurchasePaymentDeductionDetailByIds" parameterType="String">
+        delete from asset_purchase_payment_deduction_detail where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

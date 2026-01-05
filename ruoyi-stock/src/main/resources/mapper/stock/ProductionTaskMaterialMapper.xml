@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.stock.mapper.ProductionTaskMaterialMapper">
+
+    <resultMap type="ProductionTaskMaterial" id="ProductionTaskMaterialResult">
+        <result property="id"    column="id"    />
+        <result property="productionTaskAddedId"    column="production_task_added_id"    />
+        <result property="productionTaskDetailId"    column="production_task_detail_id"    />
+        <result property="materialId"    column="material_id"    />
+        <result property="materialCode"    column="material_code"    />
+        <result property="materialType"    column="material_type"    />
+        <result property="materialCategory"    column="material_category"    />
+        <result property="bomTableType"    column="bom_table_type"    />
+        <result property="componentCode"    column="component_code"    />
+        <result property="componentName"    column="component_name"    />
+        <result property="basicUnitId"    column="basic_unit_id"    />
+        <result property="basicUnit"    column="basic_unit"    />
+        <result property="productColorNumber"    column="product_color_number"    />
+        <result property="productionUnitId"    column="production_unit_id"    />
+        <result property="productionUnit"    column="production_unit"    />
+        <result property="weightUnitId"    column="weight_unit_id"    />
+        <result property="weightUnit"    column="weight_unit"    />
+        <result property="componentUnitId"    column="component_unit_id"    />
+        <result property="componentUnit"    column="component_unit"    />
+        <result property="componentQuantity"    column="component_quantity"    />
+        <result property="basicQuantity"    column="basic_quantity"    />
+        <result property="basicUseQuantity"    column="basic_use_quantity"    />
+        <result property="componentLoss"    column="component_loss"    />
+        <result property="componentRemark"    column="component_remark"    />
+        <result property="englishDescription"    column="english_description"    />
+        <result property="billStatus"    column="bill_status"    />
+        <result property="creator"    column="creator"    />
+        <result property="creationTime"    column="creation_time"    />
+        <result property="modifier"    column="modifier"    />
+        <result property="modificationTime"    column="modification_time"    />
+    </resultMap>
+
+    <sql id="selectProductionTaskMaterialVo">
+        select a.id, a.production_task_added_id, a.production_task_detail_id, a.material_id, a.material_code, a.material_type, a.material_category, a.bom_table_type, a.component_code, a.component_name, a.basic_unit_id, a.basic_unit, a.product_color_number, a.production_unit_id, a.production_unit, a.weight_unit_id, a.weight_unit, a.component_unit_id, a.component_unit, a.component_quantity, a.basic_quantity, a.basic_use_quantity, a.component_loss, a.component_remark, a.english_description, a.bill_status, a.creator, a.creation_time, a.modifier, a.modification_time from production_task_material a
+    </sql>
+
+    <select id="selectProductionTaskMaterialList" parameterType="ProductionTaskMaterial"  resultMap="ProductionTaskMaterialResult" >
+        <include refid="selectProductionTaskMaterialVo"/>
+        <where>
+            <if test="productionTaskAddedId != null "> and a.production_task_added_id = #{productionTaskAddedId}</if>
+            <if test="productionTaskDetailId != null "> and a.production_task_detail_id = #{productionTaskDetailId}</if>
+            <if test="materialId != null "> and a.material_id = #{materialId}</if>
+            <if test="materialCode != null  and materialCode != ''"> and a.material_code = #{materialCode}</if>
+            <if test="materialType != null  and materialType != ''"> and a.material_type = #{materialType}</if>
+            <if test="materialCategory != null  and materialCategory != ''"> and a.material_category = #{materialCategory}</if>
+            <if test="bomTableType != null  and bomTableType != ''"> and a.bom_table_type = #{bomTableType}</if>
+            <if test="componentCode != null  and componentCode != ''"> and a.component_code = #{componentCode}</if>
+            <if test="componentName != null  and componentName != ''"> and a.component_name like concat('%', #{componentName}, '%')</if>
+            <if test="basicUnitId != null "> and a.basic_unit_id = #{basicUnitId}</if>
+            <if test="basicUnit != null  and basicUnit != ''"> and a.basic_unit = #{basicUnit}</if>
+            <if test="productColorNumber != null  and productColorNumber != ''"> and a.product_color_number = #{productColorNumber}</if>
+            <if test="productionUnitId != null "> and a.production_unit_id = #{productionUnitId}</if>
+            <if test="productionUnit != null  and productionUnit != ''"> and a.production_unit = #{productionUnit}</if>
+            <if test="weightUnitId != null "> and a.weight_unit_id = #{weightUnitId}</if>
+            <if test="weightUnit != null  and weightUnit != ''"> and a.weight_unit = #{weightUnit}</if>
+            <if test="componentUnitId != null "> and a.component_unit_id = #{componentUnitId}</if>
+            <if test="componentUnit != null  and componentUnit != ''"> and a.component_unit = #{componentUnit}</if>
+            <if test="componentQuantity != null "> and a.component_quantity = #{componentQuantity}</if>
+            <if test="basicQuantity != null "> and a.basic_quantity = #{basicQuantity}</if>
+            <if test="basicUseQuantity != null "> and a.basic_use_quantity = #{basicUseQuantity}</if>
+            <if test="componentLoss != null "> and a.component_loss = #{componentLoss}</if>
+            <if test="componentRemark != null  and componentRemark != ''"> and a.component_remark = #{componentRemark}</if>
+            <if test="englishDescription != null  and englishDescription != ''"> and a.english_description = #{englishDescription}</if>
+            <if test="billStatus != null "> and a.bill_status = #{billStatus}</if>
+            <if test="creator != null  and creator != ''"> and a.creator = #{creator}</if>
+            <if test="creationTime != null "> and a.creation_time = #{creationTime}</if>
+            <if test="modifier != null  and modifier != ''"> and a.modifier = #{modifier}</if>
+            <if test="modificationTime != null "> and a.modification_time = #{modificationTime}</if>
+        </where>
+        order by a.id desc
+    </select>
+
+    <select id="selectProductionTaskMaterialById" parameterType="Long" resultMap="ProductionTaskMaterialResult">
+        <include refid="selectProductionTaskMaterialVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertProductionTaskMaterial" parameterType="ProductionTaskMaterial" useGeneratedKeys="true" keyProperty="id">
+        insert into production_task_material
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="productionTaskAddedId != null">production_task_added_id,</if>
+            <if test="productionTaskDetailId != null">production_task_detail_id,</if>
+            <if test="materialId != null">material_id,</if>
+            <if test="materialCode != null and materialCode != ''">material_code,</if>
+            <if test="materialType != null">material_type,</if>
+            <if test="materialCategory != null">material_category,</if>
+            <if test="bomTableType != null">bom_table_type,</if>
+            <if test="componentCode != null">component_code,</if>
+            <if test="componentName != null">component_name,</if>
+            <if test="basicUnitId != null">basic_unit_id,</if>
+            <if test="basicUnit != null">basic_unit,</if>
+            <if test="productColorNumber != null">product_color_number,</if>
+            <if test="productionUnitId != null">production_unit_id,</if>
+            <if test="productionUnit != null">production_unit,</if>
+            <if test="weightUnitId != null">weight_unit_id,</if>
+            <if test="weightUnit != null">weight_unit,</if>
+            <if test="componentUnitId != null">component_unit_id,</if>
+            <if test="componentUnit != null">component_unit,</if>
+            <if test="componentQuantity != null">component_quantity,</if>
+            <if test="basicQuantity != null">basic_quantity,</if>
+            <if test="basicUseQuantity != null">basic_use_quantity,</if>
+            <if test="componentLoss != null">component_loss,</if>
+            <if test="componentRemark != null">component_remark,</if>
+            <if test="englishDescription != null">english_description,</if>
+            <if test="billStatus != null">bill_status,</if>
+            <if test="creator != null">creator,</if>
+            <if test="creationTime != null">creation_time,</if>
+            <if test="modifier != null">modifier,</if>
+            <if test="modificationTime != null">modification_time,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="productionTaskAddedId != null">#{productionTaskAddedId},</if>
+            <if test="productionTaskDetailId != null">#{productionTaskDetailId},</if>
+            <if test="materialId != null">#{materialId},</if>
+            <if test="materialCode != null and materialCode != ''">#{materialCode},</if>
+            <if test="materialType != null">#{materialType},</if>
+            <if test="materialCategory != null">#{materialCategory},</if>
+            <if test="bomTableType != null">#{bomTableType},</if>
+            <if test="componentCode != null">#{componentCode},</if>
+            <if test="componentName != null">#{componentName},</if>
+            <if test="basicUnitId != null">#{basicUnitId},</if>
+            <if test="basicUnit != null">#{basicUnit},</if>
+            <if test="productColorNumber != null">#{productColorNumber},</if>
+            <if test="productionUnitId != null">#{productionUnitId},</if>
+            <if test="productionUnit != null">#{productionUnit},</if>
+            <if test="weightUnitId != null">#{weightUnitId},</if>
+            <if test="weightUnit != null">#{weightUnit},</if>
+            <if test="componentUnitId != null">#{componentUnitId},</if>
+            <if test="componentUnit != null">#{componentUnit},</if>
+            <if test="componentQuantity != null">#{componentQuantity},</if>
+            <if test="basicQuantity != null">#{basicQuantity},</if>
+            <if test="basicUseQuantity != null">#{basicUseQuantity},</if>
+            <if test="componentLoss != null">#{componentLoss},</if>
+            <if test="componentRemark != null">#{componentRemark},</if>
+            <if test="englishDescription != null">#{englishDescription},</if>
+            <if test="billStatus != null">#{billStatus},</if>
+            <if test="creator != null">#{creator},</if>
+            <if test="creationTime != null">#{creationTime},</if>
+            <if test="modifier != null">#{modifier},</if>
+            <if test="modificationTime != null">#{modificationTime},</if>
+        </trim>
+    </insert>
+
+
+    <update id="updateProductionTaskMaterialWithoutNullCheck" parameterType="ProductionTaskMaterial">
+        update production_task_material
+        <trim prefix="SET" suffixOverrides=",">
+            production_task_added_id = #{productionTaskAddedId},
+            production_task_detail_id = #{productionTaskDetailId},
+            material_id = #{materialId},
+            material_code = #{materialCode},
+            material_type = #{materialType},
+            material_category = #{materialCategory},
+            bom_table_type = #{bomTableType},
+            component_code = #{componentCode},
+            component_name = #{componentName},
+            basic_unit_id = #{basicUnitId},
+            basic_unit = #{basicUnit},
+            product_color_number = #{productColorNumber},
+            production_unit_id = #{productionUnitId},
+            production_unit = #{productionUnit},
+            weight_unit_id = #{weightUnitId},
+            weight_unit = #{weightUnit},
+            component_unit_id = #{componentUnitId},
+            component_unit = #{componentUnit},
+            component_quantity = #{componentQuantity},
+            basic_quantity = #{basicQuantity},
+            basic_use_quantity = #{basicUseQuantity},
+            component_loss = #{componentLoss},
+            component_remark = #{componentRemark},
+            english_description = #{englishDescription},
+            bill_status = #{billStatus},
+            modifier = #{modifier},
+            modification_time = #{modificationTime},
+        </trim>
+        where id = #{id}
+    </update>
+
+    <update id="updateProductionTaskMaterial" parameterType="ProductionTaskMaterial">
+        update production_task_material
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="productionTaskAddedId != null">production_task_added_id = #{productionTaskAddedId},</if>
+            <if test="productionTaskDetailId != null">production_task_detail_id = #{productionTaskDetailId},</if>
+            <if test="materialId != null">material_id = #{materialId},</if>
+            <if test="materialCode != null and materialCode != ''">material_code = #{materialCode},</if>
+            <if test="materialType != null">material_type = #{materialType},</if>
+            <if test="materialCategory != null">material_category = #{materialCategory},</if>
+            <if test="bomTableType != null">bom_table_type = #{bomTableType},</if>
+            <if test="componentCode != null">component_code = #{componentCode},</if>
+            <if test="componentName != null">component_name = #{componentName},</if>
+            <if test="basicUnitId != null">basic_unit_id = #{basicUnitId},</if>
+            <if test="basicUnit != null">basic_unit = #{basicUnit},</if>
+            <if test="productColorNumber != null">product_color_number = #{productColorNumber},</if>
+            <if test="productionUnitId != null">production_unit_id = #{productionUnitId},</if>
+            <if test="productionUnit != null">production_unit = #{productionUnit},</if>
+            <if test="weightUnitId != null">weight_unit_id = #{weightUnitId},</if>
+            <if test="weightUnit != null">weight_unit = #{weightUnit},</if>
+            <if test="componentUnitId != null">component_unit_id = #{componentUnitId},</if>
+            <if test="componentUnit != null">component_unit = #{componentUnit},</if>
+            <if test="componentQuantity != null">component_quantity = #{componentQuantity},</if>
+            <if test="basicQuantity != null">basic_quantity = #{basicQuantity},</if>
+            <if test="basicUseQuantity != null">basic_use_quantity = #{basicUseQuantity},</if>
+            <if test="componentLoss != null">component_loss = #{componentLoss},</if>
+            <if test="componentRemark != null">component_remark = #{componentRemark},</if>
+            <if test="englishDescription != null">english_description = #{englishDescription},</if>
+            <if test="billStatus != null">bill_status = #{billStatus},</if>
+            <if test="creator != null">creator = #{creator},</if>
+            <if test="creationTime != null">creation_time = #{creationTime},</if>
+            <if test="modifier != null">modifier = #{modifier},</if>
+            <if test="modificationTime != null">modification_time = #{modificationTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteProductionTaskMaterialById" parameterType="Long">
+        delete from production_task_material where id = #{id}
+    </delete>
+
+    <delete id="deleteProductionTaskMaterialByIds" parameterType="String">
+        delete from production_task_material where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

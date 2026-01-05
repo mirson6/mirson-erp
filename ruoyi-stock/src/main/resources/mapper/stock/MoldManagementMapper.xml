@@ -1,0 +1,263 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.stock.mapper.MoldManagementMapper">
+    
+    <resultMap type="MoldManagement" id="MoldManagementResult">
+        <result property="id"    column="id"    />
+        <result property="moldCode"    column="mold_code"    />
+        <result property="moldName"    column="mold_name"    />
+        <result property="oldMoldCode"    column="old_mold_code"    />
+        <result property="workCenter"    column="work_center"    />
+        <result property="factoryOfMold"    column="factory_of_mold"    />
+        <result property="usageStatus"    column="usage_status"    />
+        <result property="moldBaseFactory"    column="mold_base_factory"    />
+        <result property="moldType"    column="mold_type"    />
+        <result property="moldFrame"    column="mold_frame"    />
+        <result property="piecesPerMeter60inch"    column="pieces_per_meter_60inch"    />
+        <result property="destinationShelf"    column="destination_shelf"    />
+        <result property="totalUsageCount"    column="total_usage_count"    />
+        <result property="currentUsageCount"    column="current_usage_count"    />
+        <result property="moldCurrentFactory"    column="mold_current_factory"    />
+        <result property="machineType"    column="machine_type"    />
+        <result property="moldLocation"    column="mold_location"    />
+        <result property="repairLocation"    column="repair_location"    />
+        <result property="repairTotalCount"    column="repair_total_count"    />
+        <result property="repairDate"    column="repair_date"    />
+        <result property="moldImagePath"    column="mold_image_path"    />
+        <result property="lendFactory"    column="lend_factory"    />
+        <result property="lendMoldFrame"    column="lend_mold_frame"    />
+        <result property="remarks"    column="remarks"    />
+        <result property="documentStatus"    column="document_status"    />
+        <result property="approver"    column="approver"    />
+        <result property="approvalDate"    column="approval_date"    />
+        <result property="creator"    column="creator"    />
+        <result property="creationDate"    column="creation_date"    />
+        <result property="modifier"    column="modifier"    />
+        <result property="modificationDate"    column="modification_date"    />
+        <result property="moldOutCount"    column="mold_out_count"    />
+        <result property="moldHoldCount"    column="mold_hold_count"    />
+    </resultMap>
+
+    <sql id="selectMoldManagementVo">
+        select a.id, a.mold_code, a.mold_name, a.old_mold_code, a.work_center, a.factory_of_mold, a.mold_base_factory, a.usage_status, a.mold_type, a.mold_frame, a.pieces_per_meter_60inch, a.destination_shelf, a.total_usage_count, a.mold_current_factory, a.current_usage_count, a.machine_type, a.mold_location, a.repair_location, a.repair_total_count, a.repair_date, a.mold_image_path, a.lend_factory, a.lend_mold_frame, a.remarks, a.document_status, a.approver, a.approval_date, a.creator, a.creation_date, a.modifier, a.modification_date, a.mold_out_count, a.mold_hold_count from mold_management a
+    </sql>
+
+    <select id="selectMoldManagementList" parameterType="MoldManagement" resultMap="MoldManagementResult">
+        <include refid="selectMoldManagementVo"/>
+        <where>  
+            <if test="moldCode != null  and moldCode != ''"> and a.mold_code like concat('%', #{moldCode}, '%')</if>
+            <if test="moldName != null  and moldName != ''"> and a.mold_name like concat('%', #{moldName}, '%')</if>
+            <if test="oldMoldCode != null  and oldMoldCode != ''"> and a.old_mold_code like concat('%', #{oldMoldCode}, '%')</if>
+            <if test="workCenter != null  and workCenter != ''"> and a.work_center = #{workCenter}</if>
+            <if test="factoryOfMold != null  and factoryOfMold != ''"> and a.factory_of_mold = #{factoryOfMold}</if>
+            <if test="usageStatus != null  and usageStatus != ''"> and a.usage_status = #{usageStatus}</if>
+            <if test="moldBaseFactory != null  and moldBaseFactory != ''"> and a.mold_base_factory = #{moldBaseFactory}</if>
+            <if test="moldType != null  and moldType != ''"> and a.mold_type = #{moldType}</if>
+            <if test="moldFrame != null  and moldFrame != ''"> and a.mold_frame = #{moldFrame}</if>
+            <if test="piecesPerMeter60inch != null "> and a.pieces_per_meter_60inch = #{piecesPerMeter60inch}</if>
+            <if test="destinationShelf != null  and destinationShelf != ''"> and a.destination_shelf = #{destinationShelf}</if>
+            <if test="totalUsageCount != null "> and a.total_usage_count = #{totalUsageCount}</if>
+            <if test="currentUsageCount != null "> and a.current_usage_count = #{currentUsageCount}</if>
+            <if test="moldCurrentFactory != null  and moldCurrentFactory != ''"> and a.mold_current_factory = #{moldCurrentFactory}</if>
+            <if test="machineType != null  and machineType != ''"> and a.machine_type = #{machineType}</if>
+            <if test="moldLocation != null  and moldLocation != ''"> and a.mold_location = #{moldLocation}</if>
+            <if test="repairLocation != null  and repairLocation != ''"> and a.repair_location = #{repairLocation}</if>
+            <if test="repairTotalCount != null  and repairTotalCount != ''"> and a.repair_total_count = #{repairTotalCount}</if>
+            <if test="repairDate != null  and repairDate != ''"> and a.repair_date = #{repairDate}</if>
+            <if test="moldImagePath != null  and moldImagePath != ''"> and a.mold_image_path = #{moldImagePath}</if>
+            <if test="lendFactory != null  and lendFactory != ''"> and a.lend_factory = #{lendFactory}</if>
+            <if test="lendMoldFrame != null  and lendMoldFrame != ''"> and a.lend_mold_frame = #{lendMoldFrame}</if>
+            <if test="remarks != null  and remarks != ''"> and a.remarks = #{remarks}</if>
+            <if test="documentStatus != null  and documentStatus != ''"> and a.document_status = #{documentStatus}</if>
+            <if test="approver != null  and approver != ''"> and a.approver = #{approver}</if>
+            <if test="approvalDate != null "> and a.approval_date = #{approvalDate}</if>
+            <if test="creator != null  and creator != ''"> and a.creator = #{creator}</if>
+            <if test="creationDate != null "> and a.creation_date = #{creationDate}</if>
+            <if test="modifier != null  and modifier != ''"> and a.modifier = #{modifier}</if>
+            <if test="modificationDate != null "> and a.modification_date = #{modificationDate}</if>
+            <if test="moldOutCount != null "> and a.mold_out_count = #{moldOutCount}</if>
+            <if test="moldHoldCount != null "> and a.mold_hold_count = #{moldHoldCount}</if>
+        </where>
+        order by a.id desc
+    </select>
+    
+    <select id="selectMoldManagementById" parameterType="Long" resultMap="MoldManagementResult">
+        <include refid="selectMoldManagementVo"/>
+        where id = #{id}
+    </select>
+
+    <select id="selectMoldManagementIds"  resultType="java.util.Map">
+        select mold_code, id from mold_management
+    </select>
+
+    <select id="selectMoldManagementByMoldCode" parameterType="String" resultMap="MoldManagementResult">
+        <include refid="selectMoldManagementVo"/>
+        where mold_code = #{moldCode}
+          and document_status = '2'
+    </select>
+
+        
+    <insert id="insertMoldManagement" parameterType="MoldManagement" useGeneratedKeys="true" keyProperty="id">
+        insert into mold_management
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null" >id,</if>
+            <if test="moldCode != null and moldCode != ''">mold_code,</if>
+            <if test="moldName != null and moldName != ''">mold_name,</if>
+            <if test="oldMoldCode != null">old_mold_code,</if>
+            <if test="workCenter != null and workCenter != ''">work_center,</if>
+            <if test="factoryOfMold != null and factoryOfMold != ''">factory_of_mold,</if>
+            <if test="usageStatus != null">usage_status,</if>
+            <if test="moldBaseFactory != null">mold_base_factory,</if>
+            <if test="moldType != null and moldType != ''">mold_type,</if>
+            <if test="moldFrame != null">mold_frame,</if>
+            <if test="piecesPerMeter60inch != null">pieces_per_meter_60inch,</if>
+            <if test="destinationShelf != null">destination_shelf,</if>
+            <if test="totalUsageCount != null">total_usage_count,</if>
+            <if test="currentUsageCount != null">current_usage_count,</if>
+            <if test="moldCurrentFactory != null">mold_current_factory,</if>
+            <if test="machineType != null">machine_type,</if>
+            <if test="moldLocation != null">mold_location,</if>
+            <if test="repairLocation != null">repair_location,</if>
+            <if test="repairTotalCount != null">repair_total_count,</if>
+            <if test="repairDate != null">repair_date,</if>
+            <if test="moldImagePath != null">mold_image_path,</if>
+            <if test="lendFactory != null">lend_factory,</if>
+            <if test="lendMoldFrame != null">lend_mold_frame,</if>
+            <if test="remarks != null">remarks,</if>
+            <if test="documentStatus != null">document_status,</if>
+            <if test="approver != null">approver,</if>
+            <if test="approvalDate != null">approval_date,</if>
+            <if test="creator != null">creator,</if>
+            <if test="creationDate != null">creation_date,</if>
+            <if test="modifier != null">modifier,</if>
+            <if test="modificationDate != null">modification_date,</if>
+            <if test="moldOutCount != null">mold_out_count,</if>
+            <if test="moldHoldCount != null">mold_hold_count,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null" >#{id},</if>
+            <if test="moldCode != null and moldCode != ''">#{moldCode},</if>
+            <if test="moldName != null and moldName != ''">#{moldName},</if>
+            <if test="oldMoldCode != null">#{oldMoldCode},</if>
+            <if test="workCenter != null and workCenter != ''">#{workCenter},</if>
+            <if test="factoryOfMold != null and factoryOfMold != ''">#{factoryOfMold},</if>
+            <if test="usageStatus != null">#{usageStatus},</if>
+            <if test="moldBaseFactory != null">#{moldBaseFactory},</if>
+            <if test="moldType != null and moldType != ''">#{moldType},</if>
+            <if test="moldFrame != null">#{moldFrame},</if>
+            <if test="piecesPerMeter60inch != null">#{piecesPerMeter60inch},</if>
+            <if test="destinationShelf != null">#{destinationShelf},</if>
+            <if test="totalUsageCount != null">#{totalUsageCount},</if>
+            <if test="currentUsageCount != null">#{currentUsageCount},</if>
+            <if test="moldCurrentFactory != null">#{moldCurrentFactory},</if>
+            <if test="machineType != null">#{machineType},</if>
+            <if test="moldLocation != null">#{moldLocation},</if>
+            <if test="repairLocation != null">#{repairLocation},</if>
+            <if test="repairTotalCount != null">#{repairTotalCount},</if>
+            <if test="repairDate != null">#{repairDate},</if>
+            <if test="moldImagePath != null">#{moldImagePath},</if>
+            <if test="lendFactory != null">#{lendFactory},</if>
+            <if test="lendMoldFrame != null">#{lendMoldFrame},</if>
+            <if test="remarks != null">#{remarks},</if>
+            <if test="documentStatus != null">#{documentStatus},</if>
+            <if test="approver != null">#{approver},</if>
+            <if test="approvalDate != null">#{approvalDate},</if>
+            <if test="creator != null">#{creator},</if>
+            <if test="creationDate != null">#{creationDate},</if>
+            <if test="modifier != null">#{modifier},</if>
+            <if test="modificationDate != null">#{modificationDate},</if>
+            <if test="moldOutCount != null">#{moldOutCount},</if>
+            <if test="moldHoldCount != null">#{moldHoldCount},</if>
+        </trim>
+    </insert>
+
+
+    <update id="updateMoldManagementWithoutNullCheck" parameterType="MoldManagement">
+        update mold_management
+        <trim prefix="SET" suffixOverrides=",">
+            mold_code = #{moldCode},
+            mold_name = #{moldName},
+            old_mold_code = #{oldMoldCode},
+            work_center = #{workCenter},
+            factory_of_mold = #{factoryOfMold},
+            usage_status = #{usageStatus},
+            mold_base_factory = #{moldBaseFactory},
+            mold_type = #{moldType},
+            mold_frame = #{moldFrame},
+            pieces_per_meter_60inch = #{piecesPerMeter60inch},
+            destination_shelf = #{destinationShelf},
+            total_usage_count = #{totalUsageCount},
+            current_usage_count = #{currentUsageCount},
+            mold_current_factory = #{moldCurrentFactory},
+            machine_type = #{machineType},
+            mold_location = #{moldLocation},
+            repair_location = #{repairLocation},
+            repair_total_count = #{repairTotalCount},
+            repair_date = #{repairDate},
+            mold_image_path = #{moldImagePath},
+            lend_factory = #{lendFactory},
+            lend_mold_frame = #{lendMoldFrame},
+            remarks = #{remarks},
+            document_status = #{documentStatus},
+            approver = #{approver},
+            approval_date = #{approvalDate},
+            modifier = #{modifier},
+            modification_date = #{modificationDate},
+            mold_out_count = #{moldOutCount},
+            mold_hold_count = #{moldHoldCount},
+        </trim>
+        where id = #{id}
+    </update>
+
+    <update id="updateMoldManagement" parameterType="MoldManagement">
+        update mold_management
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="moldCode != null and moldCode != ''">mold_code = #{moldCode},</if>
+            <if test="moldName != null and moldName != ''">mold_name = #{moldName},</if>
+            <if test="oldMoldCode != null">old_mold_code = #{oldMoldCode},</if>
+            <if test="workCenter != null and workCenter != ''">work_center = #{workCenter},</if>
+            <if test="factoryOfMold != null and factoryOfMold != ''">factory_of_mold = #{factoryOfMold},</if>
+            <if test="usageStatus != null">usage_status = #{usageStatus},</if>
+            <if test="moldBaseFactory != null">mold_base_factory = #{moldBaseFactory},</if>
+            <if test="moldType != null and moldType != ''">mold_type = #{moldType},</if>
+            <if test="moldFrame != null">mold_frame = #{moldFrame},</if>
+            <if test="piecesPerMeter60inch != null">pieces_per_meter_60inch = #{piecesPerMeter60inch},</if>
+            <if test="destinationShelf != null">destination_shelf = #{destinationShelf},</if>
+            <if test="totalUsageCount != null">total_usage_count = #{totalUsageCount},</if>
+            <if test="currentUsageCount != null">current_usage_count = #{currentUsageCount},</if>
+            <if test="moldCurrentFactory != null">mold_current_factory = #{moldCurrentFactory},</if>
+            <if test="machineType != null">machine_type = #{machineType},</if>
+            <if test="moldLocation != null">mold_location = #{moldLocation},</if>
+            <if test="repairLocation != null">repair_location = #{repairLocation},</if>
+            <if test="repairTotalCount != null">repair_total_count = #{repairTotalCount},</if>
+            <if test="repairDate != null">repair_date = #{repairDate},</if>
+            <if test="moldImagePath != null">mold_image_path = #{moldImagePath},</if>
+            <if test="lendFactory != null">lend_factory = #{lendFactory},</if>
+            <if test="lendMoldFrame != null">lend_mold_frame = #{lendMoldFrame},</if>
+            <if test="remarks != null">remarks = #{remarks},</if>
+            <if test="documentStatus != null">document_status = #{documentStatus},</if>
+            <if test="approver != null">approver = #{approver},</if>
+            <if test="approvalDate != null">approval_date = #{approvalDate},</if>
+            <if test="creator != null">creator = #{creator},</if>
+            <if test="creationDate != null">creation_date = #{creationDate},</if>
+            <if test="modifier != null">modifier = #{modifier},</if>
+            <if test="modificationDate != null">modification_date = #{modificationDate},</if>
+            <if test="moldOutCount != null">mold_out_count = #{moldOutCount},</if>
+            <if test="moldHoldCount != null">mold_hold_count = #{moldHoldCount},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteMoldManagementById" parameterType="Long">
+        delete from mold_management where id = #{id}
+    </delete>
+
+    <delete id="deleteMoldManagementByIds" parameterType="String">
+        delete from mold_management where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

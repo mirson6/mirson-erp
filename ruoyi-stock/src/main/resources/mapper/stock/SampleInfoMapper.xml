@@ -1,0 +1,472 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.stock.mapper.SampleInfoMapper">
+
+    <resultMap type="SampleInfo" id="SampleInfoResult">
+        <result property="id"    column="id"    />
+        <result property="productNo"    column="product_no"    />
+        <result property="materialCode"    column="material_code"    />
+        <result property="approvalNumber"    column="approval_number"    />
+        <result property="materialDescription"    column="material_description"    />
+        <result property="englishDescription"    column="english_description"    />
+        <result property="grossWeight"    column="gross_weight"    />
+        <result property="netWeight"    column="net_weight"    />
+        <result property="weightUnitId"    column="weight_unit_id"    />
+        <result property="weightUnit"    column="weight_unit"    />
+        <result property="oldMaterialNumber"    column="old_material_number"    />
+        <result property="productColorNumber"    column="product_color_number"    />
+        <result property="additionalDescription"    column="additional_description"    />
+        <result property="basicUnitId"    column="basic_unit_id"    />
+        <result property="basicUnit"    column="basic_unit"    />
+        <result property="productionUnitId"    column="production_unit_id"    />
+        <result property="productionUnit"    column="production_unit"    />
+        <result property="productionDepartment"    column="production_department"    />
+        <result property="salesUnit"    column="sales_unit"    />
+        <result property="earlyDepartmentDataCompleteDate"    column="early_department_data_complete_date"    />
+        <result property="lateDepartmentDataCompleteDate"    column="late_department_data_complete_date"    />
+        <result property="billing"    column="billing"    />
+        <result property="transfer"    column="transfer"    />
+        <result property="defaultWarehouseId"    column="default_warehouse_id"    />
+        <result property="defaultWarehouse"    column="default_warehouse"    />
+        <result property="usageStatus"    column="usage_status"    />
+        <result property="mrmid"    column="MRMID"    />
+        <result property="billingStatus"    column="billing_status"    />
+        <result property="materialOperationMode"    column="material_operation_mode"    />
+        <result property="materialCategoryId"    column="material_category_id"    />
+        <result property="materialCategory"    column="material_category"    />
+        <result property="materialSubcategoryId"    column="material_subcategory_id"    />
+        <result property="materialSubcategory"    column="material_subcategory"    />
+        <result property="materialGroupId"    column="material_group_id"    />
+        <result property="materialGroup"    column="material_group"    />
+        <result property="mrpControl"    column="MRP_control"    />
+        <result property="batchNumber"    column="batch_number"    />
+        <result property="specialTreatment"    column="special_treatment"    />
+        <result property="selfProductionTime"    column="self_production_time"    />
+        <result property="plannedDeliveryTime"    column="planned_delivery_time"    />
+        <result property="customsMaterialClassificationId"    column="customs_material_classification_id"    />
+        <result property="customsMaterialClassification"    column="customs_material_classification"    />
+        <result property="branchFactory"    column="branch_factory"    />
+        <result property="productImagePath"    column="product_image_path"    />
+        <result property="volume"    column="volume"    />
+        <result property="volumeUnitId"    column="volume_unit_id"    />
+        <result property="volumeUnit"    column="volume_unit"    />
+        <result property="length"    column="length"    />
+        <result property="width"    column="width"    />
+        <result property="height"    column="height"    />
+        <result property="lengthUnitId"    column="length_unit_id"    />
+        <result property="lengthUnit"    column="length_unit"    />
+        <result property="radius"    column="radius"    />
+        <result property="radiusUnitId"    column="radius_unit_id"    />
+        <result property="radiusUnit"    column="radius_unit"    />
+        <result property="estimatedTotalCost"    column="estimated_total_cost"    />
+        <result property="salesPrice"    column="sales_price"    />
+        <result property="discount"    column="discount"    />
+        <result property="billStatus"    column="bill_status"    />
+        <result property="attachmentUrl"    column="attachment_url"    />
+        <result property="approval"    column="approval"    />
+        <result property="approvalDate"    column="approval_date"    />
+        <result property="approver"    column="approver"    />
+        <result property="lineNumber"    column="line_number"    />
+        <result property="creator"    column="creator"    />
+        <result property="creationDate"    column="creation_date"    />
+        <result property="modifier"    column="modifier"    />
+        <result property="modificationDate"    column="modification_date"    />
+    </resultMap>
+
+    <sql id="selectSampleInfoVo">
+        select a.id, a.product_no, a.material_code, a.approval_number, a.material_description, a.english_description, a.gross_weight, a.net_weight, a.weight_unit_id, a.weight_unit, a.old_material_number, a.product_color_number, a.additional_description, a.basic_unit_id, a.basic_unit, a.production_unit_id, a.production_unit, a.production_department, a.early_department_data_complete_date, a.sales_unit, a.late_department_data_complete_date, a.billing, a.transfer, a.default_warehouse_id, a.default_warehouse, a.usage_status, a.MRMID, a.material_operation_mode, a.material_category_id, a.billing_status, a.material_category, a.material_subcategory_id, a.material_subcategory, a.material_group_id, a.material_group, a.MRP_control, a.batch_number, a.special_treatment, a.self_production_time, a.planned_delivery_time, a.customs_material_classification_id, a.customs_material_classification, a.branch_factory, a.product_image_path, a.volume, a.volume_unit_id, a.volume_unit, a.length, a.width, a.height, a.length_unit_id, a.length_unit, a.radius, a.radius_unit_id, a.radius_unit, a.estimated_total_cost, a.sales_price, a.discount, a.bill_status, a.attachment_url, a.approval, a.approval_date, a.approver, a.line_number, a.creator, a.creation_date, a.modifier, a.modification_date from sample_info a
+    </sql>
+
+    <select id="selectSampleInfoList" parameterType="SampleInfo"  resultMap="SampleInfoResult" >
+        <include refid="selectSampleInfoVo"/>
+        <where>
+            <if test="productNo != null  and productNo != ''"> and a.product_no = #{productNo}</if>
+            <if test="materialCode != null  and materialCode != ''"> and a.material_code = #{materialCode}</if>
+            <if test="approvalNumber != null  and approvalNumber != ''"> and a.approval_number = #{approvalNumber}</if>
+            <if test="materialDescription != null  and materialDescription != ''"> and a.material_description = #{materialDescription}</if>
+            <if test="englishDescription != null  and englishDescription != ''"> and a.english_description like concat('%', #{englishDescription}, '%')</if>
+            <if test="grossWeight != null "> and a.gross_weight = #{grossWeight}</if>
+            <if test="netWeight != null "> and a.net_weight = #{netWeight}</if>
+            <if test="weightUnitId != null "> and a.weight_unit_id = #{weightUnitId}</if>
+            <if test="weightUnit != null  and weightUnit != ''"> and a.weight_unit = #{weightUnit}</if>
+            <if test="oldMaterialNumber != null  and oldMaterialNumber != ''"> and a.old_material_number like concat('%', #{oldMaterialNumber}, '%')</if>
+            <if test="productColorNumber != null  and productColorNumber != ''"> and a.product_color_number like concat('%', #{productColorNumber}, '%')</if>
+            <if test="additionalDescription != null  and additionalDescription != ''"> and a.additional_description = #{additionalDescription}</if>
+            <if test="basicUnitId != null "> and a.basic_unit_id = #{basicUnitId}</if>
+            <if test="basicUnit != null  and basicUnit != ''"> and a.basic_unit = #{basicUnit}</if>
+            <if test="productionUnitId != null "> and a.production_unit_id = #{productionUnitId}</if>
+            <if test="productionUnit != null  and productionUnit != ''"> and a.production_unit = #{productionUnit}</if>
+            <if test="productionDepartment != null  and productionDepartment != ''"> and a.production_department = #{productionDepartment}</if>
+            <if test="salesUnit != null  and salesUnit != ''"> and a.sales_unit = #{salesUnit}</if>
+            <if test="earlyDepartmentDataCompleteDate != null "> and a.early_department_data_complete_date = #{earlyDepartmentDataCompleteDate}</if>
+            <if test="lateDepartmentDataCompleteDate != null "> and a.late_department_data_complete_date = #{lateDepartmentDataCompleteDate}</if>
+            <if test="billing != null "> and a.billing = #{billing}</if>
+            <if test="transfer != null "> and a.transfer = #{transfer}</if>
+            <if test="defaultWarehouseId != null "> and a.default_warehouse_id = #{defaultWarehouseId}</if>
+            <if test="defaultWarehouse != null  and defaultWarehouse != ''"> and a.default_warehouse = #{defaultWarehouse}</if>
+            <if test="usageStatus != null  and usageStatus != ''"> and a.usage_status = #{usageStatus}</if>
+            <if test="mrmid != null "> and a.MRMID = #{mrmid}</if>
+            <if test="billingStatus != null  and billingStatus != ''"> and a.billing_status = #{billingStatus}</if>
+            <if test="materialOperationMode != null  and materialOperationMode != ''"> and a.material_operation_mode = #{materialOperationMode}</if>
+            <if test="materialCategoryId != null "> and a.material_category_id = #{materialCategoryId}</if>
+            <if test="materialCategory != null  and materialCategory != ''"> and a.material_category = #{materialCategory}</if>
+            <if test="materialSubcategoryId != null "> and a.material_subcategory_id = #{materialSubcategoryId}</if>
+            <if test="materialSubcategory != null  and materialSubcategory != ''"> and a.material_subcategory = #{materialSubcategory}</if>
+            <if test="materialGroupId != null "> and a.material_group_id = #{materialGroupId}</if>
+            <if test="materialGroup != null  and materialGroup != ''"> and a.material_group = #{materialGroup}</if>
+            <if test="mrpControl != null  and mrpControl != ''"> and a.MRP_control = #{mrpControl}</if>
+            <if test="batchNumber != null  and batchNumber != ''"> and a.batch_number = #{batchNumber}</if>
+            <if test="specialTreatment != null  and specialTreatment != ''"> and a.special_treatment = #{specialTreatment}</if>
+            <if test="selfProductionTime != null "> and a.self_production_time = #{selfProductionTime}</if>
+            <if test="plannedDeliveryTime != null "> and a.planned_delivery_time = #{plannedDeliveryTime}</if>
+            <if test="customsMaterialClassificationId != null "> and a.customs_material_classification_id = #{customsMaterialClassificationId}</if>
+            <if test="customsMaterialClassification != null  and customsMaterialClassification != ''"> and a.customs_material_classification = #{customsMaterialClassification}</if>
+            <if test="branchFactory != null  and branchFactory != ''"> and a.branch_factory = #{branchFactory}</if>
+            <if test="productImagePath != null  and productImagePath != ''"> and a.product_image_path = #{productImagePath}</if>
+            <if test="volume != null "> and a.volume = #{volume}</if>
+            <if test="volumeUnitId != null "> and a.volume_unit_id = #{volumeUnitId}</if>
+            <if test="volumeUnit != null  and volumeUnit != ''"> and a.volume_unit = #{volumeUnit}</if>
+            <if test="length != null "> and a.length = #{length}</if>
+            <if test="width != null "> and a.width = #{width}</if>
+            <if test="height != null "> and a.height = #{height}</if>
+            <if test="lengthUnitId != null "> and a.length_unit_id = #{lengthUnitId}</if>
+            <if test="lengthUnit != null  and lengthUnit != ''"> and a.length_unit = #{lengthUnit}</if>
+            <if test="radius != null "> and a.radius = #{radius}</if>
+            <if test="radiusUnitId != null "> and a.radius_unit_id = #{radiusUnitId}</if>
+            <if test="radiusUnit != null  and radiusUnit != ''"> and a.radius_unit = #{radiusUnit}</if>
+            <if test="estimatedTotalCost != null "> and a.estimated_total_cost = #{estimatedTotalCost}</if>
+            <if test="salesPrice != null "> and a.sales_price = #{salesPrice}</if>
+            <if test="discount != null "> and a.discount = #{discount}</if>
+            <if test="billStatus != null "> and a.bill_status = #{billStatus}</if>
+            <if test="attachmentUrl != null  and attachmentUrl != ''"> and a.attachment_url = #{attachmentUrl}</if>
+            <if test="approval != null "> and a.approval = #{approval}</if>
+            <if test="approvalDate != null "> and a.approval_date = #{approvalDate}</if>
+            <if test="approver != null  and approver != ''"> and a.approver = #{approver}</if>
+            <if test="lineNumber != null "> and a.line_number = #{lineNumber}</if>
+            <if test="creator != null  and creator != ''"> and a.creator = #{creator}</if>
+            <if test="creationDate != null "> and a.creation_date = #{creationDate}</if>
+            <if test="modifier != null  and modifier != ''"> and a.modifier = #{modifier}</if>
+            <if test="modificationDate != null "> and a.modification_date = #{modificationDate}</if>
+            <if test="params.beginApprovalDate != null" >
+                and a.approval_date >= #{params.beginApprovalDate}
+            </if>
+            <if test="params.endApprovalDate != null" >
+                and a.approval_date &lt;= #{params.endApprovalDate}
+            </if>
+            <if test="params.beginCreationDate != null ">
+                and a.creation_date >= #{params.beginCreationDate}
+            </if>
+            <if test="params.endCreationDate != null ">
+                and a.creation_date &lt;= #{params.endCreationDate}
+            </if>
+        </where>
+         order by id desc
+    </select>
+    
+    <select id="selectSampleInfoById" parameterType="Long" resultMap="SampleInfoResult">
+        <include refid="selectSampleInfoVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertSampleInfo" parameterType="SampleInfo" useGeneratedKeys="true" keyProperty="id">
+        insert into sample_info
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="productNo != null and productNo != ''">product_no,</if>
+            <if test="materialCode != null and materialCode != ''">material_code,</if>
+            <if test="approvalNumber != null">approval_number,</if>
+            <if test="materialDescription != null and materialDescription != ''">material_description,</if>
+            <if test="englishDescription != null">english_description,</if>
+            <if test="grossWeight != null">gross_weight,</if>
+            <if test="netWeight != null">net_weight,</if>
+            <if test="weightUnitId != null">weight_unit_id,</if>
+            <if test="weightUnit != null">weight_unit,</if>
+            <if test="oldMaterialNumber != null">old_material_number,</if>
+            <if test="productColorNumber != null">product_color_number,</if>
+            <if test="additionalDescription != null">additional_description,</if>
+            <if test="basicUnitId != null">basic_unit_id,</if>
+            <if test="basicUnit != null">basic_unit,</if>
+            <if test="productionUnitId != null">production_unit_id,</if>
+            <if test="productionUnit != null">production_unit,</if>
+            <if test="productionDepartment != null">production_department,</if>
+            <if test="salesUnit != null">sales_unit,</if>
+            <if test="earlyDepartmentDataCompleteDate != null">early_department_data_complete_date,</if>
+            <if test="lateDepartmentDataCompleteDate != null">late_department_data_complete_date,</if>
+            <if test="billing != null">billing,</if>
+            <if test="transfer != null">transfer,</if>
+            <if test="defaultWarehouseId != null">default_warehouse_id,</if>
+            <if test="defaultWarehouse != null">default_warehouse,</if>
+            <if test="usageStatus != null">usage_status,</if>
+            <if test="mrmid != null">MRMID,</if>
+            <if test="billingStatus != null">billing_status,</if>
+            <if test="materialOperationMode != null">material_operation_mode,</if>
+            <if test="materialCategoryId != null">material_category_id,</if>
+            <if test="materialCategory != null">material_category,</if>
+            <if test="materialSubcategoryId != null">material_subcategory_id,</if>
+            <if test="materialSubcategory != null">material_subcategory,</if>
+            <if test="materialGroupId != null">material_group_id,</if>
+            <if test="materialGroup != null">material_group,</if>
+            <if test="mrpControl != null">MRP_control,</if>
+            <if test="batchNumber != null">batch_number,</if>
+            <if test="specialTreatment != null">special_treatment,</if>
+            <if test="selfProductionTime != null">self_production_time,</if>
+            <if test="plannedDeliveryTime != null">planned_delivery_time,</if>
+            <if test="customsMaterialClassificationId != null">customs_material_classification_id,</if>
+            <if test="customsMaterialClassification != null">customs_material_classification,</if>
+            <if test="branchFactory != null">branch_factory,</if>
+            <if test="productImagePath != null">product_image_path,</if>
+            <if test="volume != null">volume,</if>
+            <if test="volumeUnitId != null">volume_unit_id,</if>
+            <if test="volumeUnit != null">volume_unit,</if>
+            <if test="length != null">length,</if>
+            <if test="width != null">width,</if>
+            <if test="height != null">height,</if>
+            <if test="lengthUnitId != null">length_unit_id,</if>
+            <if test="lengthUnit != null">length_unit,</if>
+            <if test="radius != null">radius,</if>
+            <if test="radiusUnitId != null">radius_unit_id,</if>
+            <if test="radiusUnit != null">radius_unit,</if>
+            <if test="estimatedTotalCost != null">estimated_total_cost,</if>
+            <if test="salesPrice != null">sales_price,</if>
+            <if test="discount != null">discount,</if>
+            <if test="billStatus != null">bill_status,</if>
+            <if test="attachmentUrl != null">attachment_url,</if>
+            <if test="approval != null">approval,</if>
+            <if test="approvalDate != null">approval_date,</if>
+            <if test="approver != null">approver,</if>
+            <if test="lineNumber != null">line_number,</if>
+            <if test="creator != null">creator,</if>
+            <if test="creationDate != null">creation_date,</if>
+            <if test="modifier != null">modifier,</if>
+            <if test="modificationDate != null">modification_date,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="productNo != null and productNo != ''">#{productNo},</if>
+            <if test="materialCode != null and materialCode != ''">#{materialCode},</if>
+            <if test="approvalNumber != null">#{approvalNumber},</if>
+            <if test="materialDescription != null and materialDescription != ''">#{materialDescription},</if>
+            <if test="englishDescription != null">#{englishDescription},</if>
+            <if test="grossWeight != null">#{grossWeight},</if>
+            <if test="netWeight != null">#{netWeight},</if>
+            <if test="weightUnitId != null">#{weightUnitId},</if>
+            <if test="weightUnit != null">#{weightUnit},</if>
+            <if test="oldMaterialNumber != null">#{oldMaterialNumber},</if>
+            <if test="productColorNumber != null">#{productColorNumber},</if>
+            <if test="additionalDescription != null">#{additionalDescription},</if>
+            <if test="basicUnitId != null">#{basicUnitId},</if>
+            <if test="basicUnit != null">#{basicUnit},</if>
+            <if test="productionUnitId != null">#{productionUnitId},</if>
+            <if test="productionUnit != null">#{productionUnit},</if>
+            <if test="productionDepartment != null">#{productionDepartment},</if>
+            <if test="salesUnit != null">#{salesUnit},</if>
+            <if test="earlyDepartmentDataCompleteDate != null">#{earlyDepartmentDataCompleteDate},</if>
+            <if test="lateDepartmentDataCompleteDate != null">#{lateDepartmentDataCompleteDate},</if>
+            <if test="billing != null">#{billing},</if>
+            <if test="transfer != null">#{transfer},</if>
+            <if test="defaultWarehouseId != null">#{defaultWarehouseId},</if>
+            <if test="defaultWarehouse != null">#{defaultWarehouse},</if>
+            <if test="usageStatus != null">#{usageStatus},</if>
+            <if test="mrmid != null">#{mrmid},</if>
+            <if test="billingStatus != null">#{billingStatus},</if>
+            <if test="materialOperationMode != null">#{materialOperationMode},</if>
+            <if test="materialCategoryId != null">#{materialCategoryId},</if>
+            <if test="materialCategory != null">#{materialCategory},</if>
+            <if test="materialSubcategoryId != null">#{materialSubcategoryId},</if>
+            <if test="materialSubcategory != null">#{materialSubcategory},</if>
+            <if test="materialGroupId != null">#{materialGroupId},</if>
+            <if test="materialGroup != null">#{materialGroup},</if>
+            <if test="mrpControl != null">#{mrpControl},</if>
+            <if test="batchNumber != null">#{batchNumber},</if>
+            <if test="specialTreatment != null">#{specialTreatment},</if>
+            <if test="selfProductionTime != null">#{selfProductionTime},</if>
+            <if test="plannedDeliveryTime != null">#{plannedDeliveryTime},</if>
+            <if test="customsMaterialClassificationId != null">#{customsMaterialClassificationId},</if>
+            <if test="customsMaterialClassification != null">#{customsMaterialClassification},</if>
+            <if test="branchFactory != null">#{branchFactory},</if>
+            <if test="productImagePath != null">#{productImagePath},</if>
+            <if test="volume != null">#{volume},</if>
+            <if test="volumeUnitId != null">#{volumeUnitId},</if>
+            <if test="volumeUnit != null">#{volumeUnit},</if>
+            <if test="length != null">#{length},</if>
+            <if test="width != null">#{width},</if>
+            <if test="height != null">#{height},</if>
+            <if test="lengthUnitId != null">#{lengthUnitId},</if>
+            <if test="lengthUnit != null">#{lengthUnit},</if>
+            <if test="radius != null">#{radius},</if>
+            <if test="radiusUnitId != null">#{radiusUnitId},</if>
+            <if test="radiusUnit != null">#{radiusUnit},</if>
+            <if test="estimatedTotalCost != null">#{estimatedTotalCost},</if>
+            <if test="salesPrice != null">#{salesPrice},</if>
+            <if test="discount != null">#{discount},</if>
+            <if test="billStatus != null">#{billStatus},</if>
+            <if test="attachmentUrl != null">#{attachmentUrl},</if>
+            <if test="approval != null">#{approval},</if>
+            <if test="approvalDate != null">#{approvalDate},</if>
+            <if test="approver != null">#{approver},</if>
+            <if test="lineNumber != null">#{lineNumber},</if>
+            <if test="creator != null">#{creator},</if>
+            <if test="creationDate != null">#{creationDate},</if>
+            <if test="modifier != null">#{modifier},</if>
+            <if test="modificationDate != null">#{modificationDate},</if>
+         </trim>
+    </insert>
+
+
+    <update id="updateSampleInfoWithoutNullCheck" parameterType="SampleInfo">
+        update sample_info
+        <trim prefix="SET" suffixOverrides=",">
+            product_no = #{productNo},
+            material_code = #{materialCode},
+            approval_number = #{approvalNumber},
+            material_description = #{materialDescription},
+            english_description = #{englishDescription},
+            gross_weight = #{grossWeight},
+            net_weight = #{netWeight},
+            weight_unit_id = #{weightUnitId},
+            weight_unit = #{weightUnit},
+            old_material_number = #{oldMaterialNumber},
+            product_color_number = #{productColorNumber},
+            additional_description = #{additionalDescription},
+            basic_unit_id = #{basicUnitId},
+            basic_unit = #{basicUnit},
+            production_unit_id = #{productionUnitId},
+            production_unit = #{productionUnit},
+            production_department = #{productionDepartment},
+            sales_unit = #{salesUnit},
+            early_department_data_complete_date = #{earlyDepartmentDataCompleteDate},
+            late_department_data_complete_date = #{lateDepartmentDataCompleteDate},
+            billing = #{billing},
+            transfer = #{transfer},
+            default_warehouse_id = #{defaultWarehouseId},
+            default_warehouse = #{defaultWarehouse},
+            usage_status = #{usageStatus},
+            MRMID = #{mrmid},
+            billing_status = #{billingStatus},
+            material_operation_mode = #{materialOperationMode},
+            material_category_id = #{materialCategoryId},
+            material_category = #{materialCategory},
+            material_subcategory_id = #{materialSubcategoryId},
+            material_subcategory = #{materialSubcategory},
+            material_group_id = #{materialGroupId},
+            material_group = #{materialGroup},
+            MRP_control = #{mrpControl},
+            batch_number = #{batchNumber},
+            special_treatment = #{specialTreatment},
+            self_production_time = #{selfProductionTime},
+            planned_delivery_time = #{plannedDeliveryTime},
+            customs_material_classification_id = #{customsMaterialClassificationId},
+            customs_material_classification = #{customsMaterialClassification},
+            branch_factory = #{branchFactory},
+            product_image_path = #{productImagePath},
+            volume = #{volume},
+            volume_unit_id = #{volumeUnitId},
+            volume_unit = #{volumeUnit},
+            length = #{length},
+            width = #{width},
+            height = #{height},
+            length_unit_id = #{lengthUnitId},
+            length_unit = #{lengthUnit},
+            radius = #{radius},
+            radius_unit_id = #{radiusUnitId},
+            radius_unit = #{radiusUnit},
+            estimated_total_cost = #{estimatedTotalCost},
+            sales_price = #{salesPrice},
+            discount = #{discount},
+            bill_status = #{billStatus},
+            attachment_url = #{attachmentUrl},
+            approval = #{approval},
+            approval_date = #{approvalDate},
+            approver = #{approver},
+            line_number = #{lineNumber},
+            modifier = #{modifier},
+            modification_date = #{modificationDate},
+        </trim>
+        where id = #{id}
+    </update>
+
+    <update id="updateSampleInfo" parameterType="SampleInfo">
+        update sample_info
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="productNo != null and productNo != ''">product_no = #{productNo},</if>
+            <if test="materialCode != null and materialCode != ''">material_code = #{materialCode},</if>
+            <if test="approvalNumber != null">approval_number = #{approvalNumber},</if>
+            <if test="materialDescription != null and materialDescription != ''">material_description = #{materialDescription},</if>
+            <if test="englishDescription != null">english_description = #{englishDescription},</if>
+            <if test="grossWeight != null">gross_weight = #{grossWeight},</if>
+            <if test="netWeight != null">net_weight = #{netWeight},</if>
+            <if test="weightUnitId != null">weight_unit_id = #{weightUnitId},</if>
+            <if test="weightUnit != null">weight_unit = #{weightUnit},</if>
+            <if test="oldMaterialNumber != null">old_material_number = #{oldMaterialNumber},</if>
+            <if test="productColorNumber != null">product_color_number = #{productColorNumber},</if>
+            <if test="additionalDescription != null">additional_description = #{additionalDescription},</if>
+            <if test="basicUnitId != null">basic_unit_id = #{basicUnitId},</if>
+            <if test="basicUnit != null">basic_unit = #{basicUnit},</if>
+            <if test="productionUnitId != null">production_unit_id = #{productionUnitId},</if>
+            <if test="productionUnit != null">production_unit = #{productionUnit},</if>
+            <if test="productionDepartment != null">production_department = #{productionDepartment},</if>
+            <if test="salesUnit != null">sales_unit = #{salesUnit},</if>
+            <if test="earlyDepartmentDataCompleteDate != null">early_department_data_complete_date = #{earlyDepartmentDataCompleteDate},</if>
+            <if test="lateDepartmentDataCompleteDate != null">late_department_data_complete_date = #{lateDepartmentDataCompleteDate},</if>
+            <if test="billing != null">billing = #{billing},</if>
+            <if test="transfer != null">transfer = #{transfer},</if>
+            <if test="defaultWarehouseId != null">default_warehouse_id = #{defaultWarehouseId},</if>
+            <if test="defaultWarehouse != null">default_warehouse = #{defaultWarehouse},</if>
+            <if test="usageStatus != null">usage_status = #{usageStatus},</if>
+            <if test="mrmid != null">MRMID = #{mrmid},</if>
+            <if test="billingStatus != null">billing_status = #{billingStatus},</if>
+            <if test="materialOperationMode != null">material_operation_mode = #{materialOperationMode},</if>
+            <if test="materialCategoryId != null">material_category_id = #{materialCategoryId},</if>
+            <if test="materialCategory != null">material_category = #{materialCategory},</if>
+            <if test="materialSubcategoryId != null">material_subcategory_id = #{materialSubcategoryId},</if>
+            <if test="materialSubcategory != null">material_subcategory = #{materialSubcategory},</if>
+            <if test="materialGroupId != null">material_group_id = #{materialGroupId},</if>
+            <if test="materialGroup != null">material_group = #{materialGroup},</if>
+            <if test="mrpControl != null">MRP_control = #{mrpControl},</if>
+            <if test="batchNumber != null">batch_number = #{batchNumber},</if>
+            <if test="specialTreatment != null">special_treatment = #{specialTreatment},</if>
+            <if test="selfProductionTime != null">self_production_time = #{selfProductionTime},</if>
+            <if test="plannedDeliveryTime != null">planned_delivery_time = #{plannedDeliveryTime},</if>
+            <if test="customsMaterialClassificationId != null">customs_material_classification_id = #{customsMaterialClassificationId},</if>
+            <if test="customsMaterialClassification != null">customs_material_classification = #{customsMaterialClassification},</if>
+            <if test="branchFactory != null">branch_factory = #{branchFactory},</if>
+            <if test="productImagePath != null">product_image_path = #{productImagePath},</if>
+            <if test="volume != null">volume = #{volume},</if>
+            <if test="volumeUnitId != null">volume_unit_id = #{volumeUnitId},</if>
+            <if test="volumeUnit != null">volume_unit = #{volumeUnit},</if>
+            <if test="length != null">length = #{length},</if>
+            <if test="width != null">width = #{width},</if>
+            <if test="height != null">height = #{height},</if>
+            <if test="lengthUnitId != null">length_unit_id = #{lengthUnitId},</if>
+            <if test="lengthUnit != null">length_unit = #{lengthUnit},</if>
+            <if test="radius != null">radius = #{radius},</if>
+            <if test="radiusUnitId != null">radius_unit_id = #{radiusUnitId},</if>
+            <if test="radiusUnit != null">radius_unit = #{radiusUnit},</if>
+            <if test="estimatedTotalCost != null">estimated_total_cost = #{estimatedTotalCost},</if>
+            <if test="salesPrice != null">sales_price = #{salesPrice},</if>
+            <if test="discount != null">discount = #{discount},</if>
+            <if test="billStatus != null">bill_status = #{billStatus},</if>
+            <if test="attachmentUrl != null">attachment_url = #{attachmentUrl},</if>
+            <if test="approval != null">approval = #{approval},</if>
+            <if test="approvalDate != null">approval_date = #{approvalDate},</if>
+            <if test="approver != null">approver = #{approver},</if>
+            <if test="lineNumber != null">line_number = #{lineNumber},</if>
+            <if test="creator != null">creator = #{creator},</if>
+            <if test="creationDate != null">creation_date = #{creationDate},</if>
+            <if test="modifier != null">modifier = #{modifier},</if>
+            <if test="modificationDate != null">modification_date = #{modificationDate},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteSampleInfoById" parameterType="Long">
+        delete from sample_info where id = #{id}
+    </delete>
+
+    <delete id="deleteSampleInfoByIds" parameterType="String">
+        delete from sample_info where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

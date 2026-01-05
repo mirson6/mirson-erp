@@ -1,0 +1,360 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.stock.mapper.VariationSalesMainMapper">
+
+    <resultMap type="VariationSalesMain" id="VariationSalesMainResult">
+        <result property="id"    column="id"    />
+        <result property="salesMainId"    column="sales_main_id"    />
+        <result property="variationContractNumber"    column="variation_contract_number"    />
+        <result property="contractNumber"    column="contract_number"    />
+        <result property="foreignFirmNumber"    column="foreign_firm_number"    />
+        <result property="foreignFirmName"    column="foreign_firm_name"    />
+        <result property="customerNumber"    column="customer_number"    />
+        <result property="customerName"    column="customer_name"    />
+        <result property="destinationCountry"    column="destination_country"    />
+        <result property="customerOrderNumber"    column="customer_order_number"    />
+        <result property="markName"    column="mark_name"    />
+        <result property="contractShipDate"    column="contract_ship_date"    />
+        <result property="estimatedArrivalDate"    column="estimated_arrival_date"    />
+        <result property="totalCartonNumber"    column="total_carton_number"    />
+        <result property="totalCubicFeet"    column="total_cubic_feet"    />
+        <result property="totalAmount"    column="total_amount"    />
+        <result property="shippingMark"    column="shipping_mark"    />
+        <result property="currency"    column="currency"    />
+        <result property="weightUnit"    column="weight_unit"    />
+        <result property="replicateForeignFirmDate"    column="replicate_foreign_firm_date"    />
+        <result property="customerInspectionDate"    column="customer_inspection_date"    />
+        <result property="landingDate"    column="landing_date"    />
+        <result property="portOfDischarge"    column="port_of_discharge"    />
+        <result property="dc"    column="DC"    />
+        <result property="buyerWarehouseNumber"    column="buyer_warehouse_number"    />
+        <result property="buyerWarehouseAddress"    column="buyer_warehouse_address"    />
+        <result property="attachmentPath"    column="attachment_path"    />
+        <result property="formStatus"    column="form_status"    />
+        <result property="approvalDate"    column="approval_date"    />
+        <result property="approver"    column="approver"    />
+        <result property="creator"    column="creator"    />
+        <result property="creationTime"    column="creation_time"    />
+        <result property="modifier"    column="modifier"    />
+        <result property="modificationTime"    column="modification_time"    />
+    </resultMap>
+
+    <resultMap id="VariationSalesMainVariationSalesDetailResult" type="VariationSalesMain" extends="VariationSalesMainResult">
+        <collection property="variationSalesDetailList" notNullColumn="sub_id" javaType="java.util.List" resultMap="VariationSalesDetailResult" />
+    </resultMap>
+
+    <resultMap type="VariationSalesDetail" id="VariationSalesDetailResult">
+        <result property="id"    column="sub_id"    />
+        <result property="variationSalesMainId"    column="sub_variation_sales_main_id"    />
+        <result property="salesDetailId"    column="sub_sales_detail_id"    />
+        <result property="contractNumber"    column="sub_contract_number"    />
+        <result property="standardOrder"    column="sub_standard_order"    />
+        <result property="projectNumber"    column="sub_project_number"    />
+        <result property="factory"    column="sub_factory"    />
+        <result property="materialImagePath"    column="sub_material_image_path"    />
+        <result property="materialName"    column="sub_material_name"    />
+        <result property="customerItemNumber"    column="sub_customer_item_number"    />
+        <result property="customerName"    column="sub_customer_name"    />
+        <result property="customerNumber"    column="sub_customer_number"    />
+        <result property="salesItemNumber"    column="sub_sales_item_number"    />
+        <result property="productItemNumber"    column="sub_product_item_number"    />
+        <result property="productName"    column="sub_product_name"    />
+        <result property="grossWeight"    column="sub_gross_weight"    />
+        <result property="netWeight"    column="sub_net_weight"    />
+        <result property="color"    column="sub_color"    />
+        <result property="quantity"    column="sub_quantity"    />
+        <result property="variationQuantity"    column="sub_variation_quantity"    />
+        <result property="unit"    column="sub_unit"    />
+        <result property="unitPrice"    column="sub_unit_price"    />
+        <result property="variationUnitPrice"    column="sub_variation_unit_price"    />
+        <result property="amount"    column="sub_amount"    />
+        <result property="variationAmount"    column="sub_variation_amount"    />
+        <result property="currency"    column="sub_currency"    />
+        <result property="cartonNumber"    column="sub_carton_number"    />
+        <result property="variationCartonNumber"    column="sub_variation_carton_number"    />
+        <result property="cartonRange"    column="sub_carton_range"    />
+        <result property="variationCartonRange"    column="sub_variation_carton_range"    />
+        <result property="pressNumber"    column="sub_press_number"    />
+        <result property="variationPressNumber"    column="sub_variation_press_number"    />
+        <result property="packingRate"    column="sub_packing_rate"    />
+        <result property="variationPackingRate"    column="sub_variation_packing_rate"    />
+        <result property="volumeCubicFeet"    column="sub_volume_cubic_feet"    />
+        <result property="variationVolumeCubicFeet"    column="sub_variation_volume_cubic_feet"    />
+        <result property="totalVolumeCubicFeet"    column="sub_total_volume_cubic_feet"    />
+        <result property="variationTotalVolumeCubicFeet"    column="sub_variation_total_volume_cubic_feet"    />
+        <result property="sizeSequence"    column="sub_size_sequence"    />
+        <result property="printingSilverCode"    column="sub_printing_silver_code"    />
+        <result property="labelInstructions"    column="sub_label_instructions"    />
+        <result property="deliveryDate"    column="sub_delivery_date"    />
+        <result property="ironFixedShipDate"    column="sub_iron_fixed_ship_date"    />
+        <result property="inspectionDate"    column="sub_inspection_date"    />
+        <result property="factoryDataAuditStatus"    column="sub_factory_data_audit_status"    />
+        <result property="englishDescription"    column="sub_english_description"    />
+        <result property="chineseDescription"    column="sub_chinese_description"    />
+        <result property="approvalDate"    column="sub_approval_date"    />
+        <result property="approver"    column="sub_approver"    />
+        <result property="creator"    column="sub_creator"    />
+        <result property="creationTime"    column="sub_creation_time"    />
+        <result property="modifier"    column="sub_modifier"    />
+        <result property="modificationTime"    column="sub_modification_time"    />
+    </resultMap>
+
+    <sql id="selectVariationSalesMainVo">
+        select a.id, a.variation_contract_number, a.contract_number, a.foreign_firm_number, a.foreign_firm_name, a.customer_number, a.customer_name, a.destination_country, a.customer_order_number, a.mark_name, a.contract_ship_date, a.estimated_arrival_date, a.total_carton_number, a.total_cubic_feet, a.total_amount, a.shipping_mark, a.currency, a.weight_unit, a.replicate_foreign_firm_date, a.customer_inspection_date, a.landing_date, a.port_of_discharge, a.DC, a.buyer_warehouse_number, a.buyer_warehouse_address, a.attachment_path, a.form_status, a.approval_date, a.approver, a.creator, a.creation_time, a.modifier, a.modification_time  from variation_sales_main a
+    </sql>
+
+    <select id="selectVariationSalesMainList" parameterType="VariationSalesMain"  resultMap="VariationSalesMainResult" >
+        <include refid="selectVariationSalesMainVo"/>
+        <where>
+            <if test="salesMainId != null "> and a.sales_main_id = #{salesMainId}</if>
+            <if test="variationContractNumber != null  and variationContractNumber != ''"> and a.variation_contract_number like concat('%', #{variationContractNumber}, '%')</if>
+            <if test="contractNumber != null  and contractNumber != ''"> and a.contract_number like concat('%', #{contractNumber}, '%')</if>
+            <if test="foreignFirmNumber != null  and foreignFirmNumber != ''"> and a.foreign_firm_number like concat('%', #{foreignFirmNumber}, '%')</if>
+            <if test="foreignFirmName != null  and foreignFirmName != ''"> and a.foreign_firm_name like concat('%', #{foreignFirmName}, '%')</if>
+            <if test="customerNumber != null  and customerNumber != ''"> and a.customer_number like concat('%', #{customerNumber}, '%')</if>
+            <if test="customerName != null  and customerName != ''"> and a.customer_name like concat('%', #{customerName}, '%')</if>
+            <if test="destinationCountry != null  and destinationCountry != ''"> and a.destination_country like concat('%', #{destinationCountry}, '%')</if>
+            <if test="customerOrderNumber != null  and customerOrderNumber != ''"> and a.customer_order_number like concat('%', #{customerOrderNumber}, '%')</if>
+            <if test="markName != null  and markName != ''"> and a.mark_name like concat('%', #{markName}, '%')</if>
+            <if test="contractShipDate != null "> and a.contract_ship_date = #{contractShipDate}</if>
+            <if test="estimatedArrivalDate != null "> and a.estimated_arrival_date = #{estimatedArrivalDate}</if>
+            <if test="totalCartonNumber != null "> and a.total_carton_number = #{totalCartonNumber}</if>
+            <if test="totalCubicFeet != null "> and a.total_cubic_feet = #{totalCubicFeet}</if>
+            <if test="totalAmount != null "> and a.total_amount = #{totalAmount}</if>
+            <if test="shippingMark != null  and shippingMark != ''"> and a.shipping_mark = #{shippingMark}</if>
+            <if test="currency != null  and currency != ''"> and a.currency = #{currency}</if>
+            <if test="weightUnit != null  and weightUnit != ''"> and a.weight_unit = #{weightUnit}</if>
+            <if test="replicateForeignFirmDate != null "> and a.replicate_foreign_firm_date = #{replicateForeignFirmDate}</if>
+            <if test="customerInspectionDate != null "> and a.customer_inspection_date = #{customerInspectionDate}</if>
+            <if test="landingDate != null "> and a.landing_date = #{landingDate}</if>
+            <if test="portOfDischarge != null  and portOfDischarge != ''"> and a.port_of_discharge = #{portOfDischarge}</if>
+            <if test="dc != null  and dc != ''"> and a.DC = #{dc}</if>
+            <if test="buyerWarehouseNumber != null  and buyerWarehouseNumber != ''"> and a.buyer_warehouse_number = #{buyerWarehouseNumber}</if>
+            <if test="buyerWarehouseAddress != null  and buyerWarehouseAddress != ''"> and a.buyer_warehouse_address = #{buyerWarehouseAddress}</if>
+            <if test="attachmentPath != null  and attachmentPath != ''"> and a.attachment_path = #{attachmentPath}</if>
+            <if test="formStatus != null  and formStatus != ''"> and a.form_status = #{formStatus}</if>
+            <if test="approvalDate != null "> and a.approval_date = #{approvalDate}</if>
+            <if test="approver != null  and approver != ''"> and a.approver = #{approver}</if>
+            <if test="creator != null  and creator != ''"> and a.creator = #{creator}</if>
+            <if test="creationTime != null "> and a.creation_time = #{creationTime}</if>
+            <if test="modifier != null  and modifier != ''"> and a.modifier = #{modifier}</if>
+            <if test="modificationTime != null "> and a.modification_time = #{modificationTime}</if>
+            <if test="params.productName != null ">
+                and exists (select 1 from variation_sales_detail b where b.variation_sales_main_id = a.id and b.product_name like concat('%', #{params.productName}, '%') )
+            </if>
+            <if test="params.salesItemNumber != null ">
+                and exists (select 1 from variation_sales_detail b where b.variation_sales_main_id = a.id and b.sales_item_number like concat('%', #{params.salesItemNumber}, '%') )
+            </if>
+            <if test="params.projectNumber != null ">
+                and exists (select 1 from variation_sales_detail b where b.variation_sales_main_id = a.id and b.project_number like concat('%', #{params.projectNumber}, '%')  )
+            </if>
+            <if test="params.productItemNumber != null ">
+                and exists (select 1 from variation_sales_detail b where b.variation_sales_main_id = a.id and b.product_item_number like concat('%', #{params.productItemNumber}, '%')  )
+            </if>
+            <if test="params.customerItemNumber != null ">
+                and exists (select 1 from variation_sales_detail b where b.variation_sales_main_id = a.id and b.customer_item_number like concat('%', #{params.customerItemNumber}, '%')  )
+            </if>
+            <if test="params.beginContractShipDate != null and params.beginContractShipDate != '' and params.endContractShipDate != null and params.endContractShipDate != ''"> and a.contract_ship_date between #{params.beginContractShipDate} and #{params.endContractShipDate}</if>
+            <if test="params.beginApprovalDate != null and params.beginApprovalDate != '' and params.endApprovalDate != null and params.endApprovalDate != ''"> and a.approval_date between #{params.beginApprovalDate} and #{params.endApprovalDate}</if>
+        </where>
+        order by a.id desc
+    </select>
+
+    <select id="selectVariationSalesMainById" parameterType="Long" resultMap="VariationSalesMainVariationSalesDetailResult">
+        select a.id, a.sales_main_id, a.variation_contract_number, a.contract_number, a.foreign_firm_number, a.foreign_firm_name, a.customer_number, a.customer_name, a.destination_country, a.customer_order_number, a.mark_name, a.contract_ship_date, a.estimated_arrival_date, a.total_carton_number, a.total_cubic_feet, a.total_amount, a.shipping_mark, a.currency, a.weight_unit, a.replicate_foreign_firm_date, a.customer_inspection_date, a.landing_date, a.port_of_discharge, a.DC, a.buyer_warehouse_number, a.buyer_warehouse_address, a.attachment_path, a.form_status, a.approval_date, a.approver, a.creator, a.creation_time, a.modifier, a.modification_time,
+               b.id as sub_id, b.sales_detail_id as sub_sales_detail_id, b.variation_sales_main_id as sub_variation_sales_main_id, b.contract_number as sub_contract_number, b.standard_order as sub_standard_order, b.project_number as sub_project_number, b.factory as sub_factory, b.material_image_path as sub_material_image_path, b.material_name as sub_material_name, b.customer_item_number as sub_customer_item_number, b.customer_name as sub_customer_name, b.customer_number as sub_customer_number, b.sales_item_number as sub_sales_item_number, b.product_item_number as sub_product_item_number, b.product_name as sub_product_name, b.gross_weight as sub_gross_weight, b.net_weight as sub_net_weight, b.color as sub_color, b.quantity as sub_quantity, b.variation_quantity as sub_variation_quantity, b.unit as sub_unit, b.unit_price as sub_unit_price, b.variation_unit_price as sub_variation_unit_price, b.amount as sub_amount, b.variation_amount as sub_variation_amount, b.currency as sub_currency, b.carton_number as sub_carton_number, b.variation_carton_number as sub_variation_carton_number, b.carton_range as sub_carton_range, b.variation_carton_range as sub_variation_carton_range, b.press_number as sub_press_number, b.variation_press_number as sub_variation_press_number, b.packing_rate as sub_packing_rate, b.variation_packing_rate as sub_variation_packing_rate, b.volume_cubic_feet as sub_volume_cubic_feet, b.variation_volume_cubic_feet as sub_variation_volume_cubic_feet, b.total_volume_cubic_feet as sub_total_volume_cubic_feet, b.variation_total_volume_cubic_feet as sub_variation_total_volume_cubic_feet, b.size_sequence as sub_size_sequence, b.printing_silver_code as sub_printing_silver_code, b.label_instructions as sub_label_instructions, b.delivery_date as sub_delivery_date, b.iron_fixed_ship_date as sub_iron_fixed_ship_date, b.inspection_date as sub_inspection_date, b.factory_data_audit_status as sub_factory_data_audit_status, b.english_description as sub_english_description, b.chinese_description as sub_chinese_description, b.approval_date as sub_approval_date, b.approver as sub_approver, b.creator as sub_creator, b.creation_time as sub_creation_time, b.modifier as sub_modifier, b.modification_time as sub_modification_time
+        from variation_sales_main a
+                 left join variation_sales_detail b on b.variation_sales_main_id = a.id
+        where a.id = #{id}
+    </select>
+
+    <select id="selectVariationSalesBySalesMainId"  resultMap="VariationSalesMainResult" >
+        <include refid="selectVariationSalesMainVo"/>
+        where a.sales_main_id = #{salesMainId}
+        order by variation_contract_number desc limit 1
+    </select>
+
+    <insert id="insertVariationSalesMain" parameterType="VariationSalesMain" useGeneratedKeys="true" keyProperty="id">
+        insert into variation_sales_main
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="salesMainId != null">sales_main_id,</if>
+            <if test="variationContractNumber != null and variationContractNumber != ''">variation_contract_number,</if>
+            <if test="contractNumber != null and contractNumber != ''">contract_number,</if>
+            <if test="foreignFirmNumber != null">foreign_firm_number,</if>
+            <if test="foreignFirmName != null">foreign_firm_name,</if>
+            <if test="customerNumber != null">customer_number,</if>
+            <if test="customerName != null">customer_name,</if>
+            <if test="destinationCountry != null">destination_country,</if>
+            <if test="customerOrderNumber != null">customer_order_number,</if>
+            <if test="markName != null">mark_name,</if>
+            <if test="contractShipDate != null">contract_ship_date,</if>
+            <if test="estimatedArrivalDate != null">estimated_arrival_date,</if>
+            <if test="totalCartonNumber != null">total_carton_number,</if>
+            <if test="totalCubicFeet != null">total_cubic_feet,</if>
+            <if test="totalAmount != null">total_amount,</if>
+            <if test="shippingMark != null">shipping_mark,</if>
+            <if test="currency != null">currency,</if>
+            <if test="weightUnit != null">weight_unit,</if>
+            <if test="replicateForeignFirmDate != null">replicate_foreign_firm_date,</if>
+            <if test="customerInspectionDate != null">customer_inspection_date,</if>
+            <if test="landingDate != null">landing_date,</if>
+            <if test="portOfDischarge != null">port_of_discharge,</if>
+            <if test="dc != null">DC,</if>
+            <if test="buyerWarehouseNumber != null">buyer_warehouse_number,</if>
+            <if test="buyerWarehouseAddress != null">buyer_warehouse_address,</if>
+            <if test="attachmentPath != null">attachment_path,</if>
+            <if test="formStatus != null">form_status,</if>
+            <if test="approvalDate != null">approval_date,</if>
+            <if test="approver != null">approver,</if>
+            <if test="creator != null">creator,</if>
+            <if test="creationTime != null">creation_time,</if>
+            <if test="modifier != null">modifier,</if>
+            <if test="modificationTime != null">modification_time,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="salesMainId != null">#{salesMainId},</if>
+            <if test="variationContractNumber != null and variationContractNumber != ''">#{variationContractNumber},</if>
+            <if test="contractNumber != null and contractNumber != ''">#{contractNumber},</if>
+            <if test="foreignFirmNumber != null">#{foreignFirmNumber},</if>
+            <if test="foreignFirmName != null">#{foreignFirmName},</if>
+            <if test="customerNumber != null">#{customerNumber},</if>
+            <if test="customerName != null">#{customerName},</if>
+            <if test="destinationCountry != null">#{destinationCountry},</if>
+            <if test="customerOrderNumber != null">#{customerOrderNumber},</if>
+            <if test="markName != null">#{markName},</if>
+            <if test="contractShipDate != null">#{contractShipDate},</if>
+            <if test="estimatedArrivalDate != null">#{estimatedArrivalDate},</if>
+            <if test="totalCartonNumber != null">#{totalCartonNumber},</if>
+            <if test="totalCubicFeet != null">#{totalCubicFeet},</if>
+            <if test="totalAmount != null">#{totalAmount},</if>
+            <if test="shippingMark != null">#{shippingMark},</if>
+            <if test="currency != null">#{currency},</if>
+            <if test="weightUnit != null">#{weightUnit},</if>
+            <if test="replicateForeignFirmDate != null">#{replicateForeignFirmDate},</if>
+            <if test="customerInspectionDate != null">#{customerInspectionDate},</if>
+            <if test="landingDate != null">#{landingDate},</if>
+            <if test="portOfDischarge != null">#{portOfDischarge},</if>
+            <if test="dc != null">#{dc},</if>
+            <if test="buyerWarehouseNumber != null">#{buyerWarehouseNumber},</if>
+            <if test="buyerWarehouseAddress != null">#{buyerWarehouseAddress},</if>
+            <if test="attachmentPath != null">#{attachmentPath},</if>
+            <if test="formStatus != null">#{formStatus},</if>
+            <if test="approvalDate != null">#{approvalDate},</if>
+            <if test="approver != null">#{approver},</if>
+            <if test="creator != null">#{creator},</if>
+            <if test="creationTime != null">#{creationTime},</if>
+            <if test="modifier != null">#{modifier},</if>
+            <if test="modificationTime != null">#{modificationTime},</if>
+        </trim>
+    </insert>
+
+
+    <update id="updateVariationSalesMainWithoutNullCheck" parameterType="VariationSalesMain">
+        update variation_sales_main
+        <trim prefix="SET" suffixOverrides=",">
+            sales_main_id = #{salesMainId},
+            variation_contract_number = #{variationContractNumber},
+            contract_number = #{contractNumber},
+            foreign_firm_number = #{foreignFirmNumber},
+            foreign_firm_name = #{foreignFirmName},
+            customer_number = #{customerNumber},
+            customer_name = #{customerName},
+            destination_country = #{destinationCountry},
+            customer_order_number = #{customerOrderNumber},
+            mark_name = #{markName},
+            contract_ship_date = #{contractShipDate},
+            estimated_arrival_date = #{estimatedArrivalDate},
+            total_carton_number = #{totalCartonNumber},
+            total_cubic_feet = #{totalCubicFeet},
+            total_amount = #{totalAmount},
+            shipping_mark = #{shippingMark},
+            currency = #{currency},
+            weight_unit = #{weightUnit},
+            replicate_foreign_firm_date = #{replicateForeignFirmDate},
+            customer_inspection_date = #{customerInspectionDate},
+            landing_date = #{landingDate},
+            port_of_discharge = #{portOfDischarge},
+            DC = #{dc},
+            buyer_warehouse_number = #{buyerWarehouseNumber},
+            buyer_warehouse_address = #{buyerWarehouseAddress},
+            attachment_path = #{attachmentPath},
+            form_status = #{formStatus},
+            approval_date = #{approvalDate},
+            approver = #{approver},
+            modifier = #{modifier},
+            modification_time = #{modificationTime},
+        </trim>
+        where id = #{id}
+    </update>
+
+    <update id="updateVariationSalesMain" parameterType="VariationSalesMain">
+        update variation_sales_main
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="salesMainId != null">sales_main_id = #{salesMainId},</if>
+            <if test="variationContractNumber != null and variationContractNumber != ''">variation_contract_number = #{variationContractNumber},</if>
+            <if test="contractNumber != null and contractNumber != ''">contract_number = #{contractNumber},</if>
+            <if test="foreignFirmNumber != null">foreign_firm_number = #{foreignFirmNumber},</if>
+            <if test="foreignFirmName != null">foreign_firm_name = #{foreignFirmName},</if>
+            <if test="customerNumber != null">customer_number = #{customerNumber},</if>
+            <if test="customerName != null">customer_name = #{customerName},</if>
+            <if test="destinationCountry != null">destination_country = #{destinationCountry},</if>
+            <if test="customerOrderNumber != null">customer_order_number = #{customerOrderNumber},</if>
+            <if test="markName != null">mark_name = #{markName},</if>
+            <if test="contractShipDate != null">contract_ship_date = #{contractShipDate},</if>
+            <if test="estimatedArrivalDate != null">estimated_arrival_date = #{estimatedArrivalDate},</if>
+            <if test="totalCartonNumber != null">total_carton_number = #{totalCartonNumber},</if>
+            <if test="totalCubicFeet != null">total_cubic_feet = #{totalCubicFeet},</if>
+            <if test="totalAmount != null">total_amount = #{totalAmount},</if>
+            <if test="shippingMark != null">shipping_mark = #{shippingMark},</if>
+            <if test="currency != null">currency = #{currency},</if>
+            <if test="weightUnit != null">weight_unit = #{weightUnit},</if>
+            <if test="replicateForeignFirmDate != null">replicate_foreign_firm_date = #{replicateForeignFirmDate},</if>
+            <if test="customerInspectionDate != null">customer_inspection_date = #{customerInspectionDate},</if>
+            <if test="landingDate != null">landing_date = #{landingDate},</if>
+            <if test="portOfDischarge != null">port_of_discharge = #{portOfDischarge},</if>
+            <if test="dc != null">DC = #{dc},</if>
+            <if test="buyerWarehouseNumber != null">buyer_warehouse_number = #{buyerWarehouseNumber},</if>
+            <if test="buyerWarehouseAddress != null">buyer_warehouse_address = #{buyerWarehouseAddress},</if>
+            <if test="attachmentPath != null">attachment_path = #{attachmentPath},</if>
+            <if test="formStatus != null">form_status = #{formStatus},</if>
+            <if test="approvalDate != null">approval_date = #{approvalDate},</if>
+            <if test="approver != null">approver = #{approver},</if>
+            <if test="creator != null">creator = #{creator},</if>
+            <if test="creationTime != null">creation_time = #{creationTime},</if>
+            <if test="modifier != null">modifier = #{modifier},</if>
+            <if test="modificationTime != null">modification_time = #{modificationTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteVariationSalesMainById" parameterType="Long">
+        delete from variation_sales_main where id = #{id}
+    </delete>
+
+    <delete id="deleteVariationSalesMainByIds" parameterType="String">
+        delete from variation_sales_main where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <delete id="deleteVariationSalesDetailByVariationSalesMainIds" parameterType="String">
+        delete from variation_sales_detail where variation_sales_main_id in
+        <foreach item="variationSalesMainId" collection="array" open="(" separator="," close=")">
+            #{variationSalesMainId}
+        </foreach>
+    </delete>
+
+    <delete id="deleteVariationSalesDetailByVariationSalesMainId" parameterType="Long">
+        delete from variation_sales_detail where variation_sales_main_id = #{variationSalesMainId}
+    </delete>
+
+    <insert id="batchVariationSalesDetail">
+        insert into variation_sales_detail( id, variation_sales_main_id, sales_detail_id, contract_number, standard_order, project_number, factory, material_image_path, material_name, customer_item_number, customer_name, customer_number, sales_item_number, product_item_number, product_name, gross_weight, net_weight, color, quantity, variation_quantity, unit, unit_price, variation_unit_price, amount, variation_amount, currency, carton_number, variation_carton_number, carton_range, variation_carton_range, press_number, variation_press_number, packing_rate, variation_packing_rate, volume_cubic_feet, variation_volume_cubic_feet, total_volume_cubic_feet, variation_total_volume_cubic_feet, size_sequence, printing_silver_code, label_instructions, delivery_date, iron_fixed_ship_date, inspection_date, factory_data_audit_status, english_description, chinese_description, approval_date, approver, creator, creation_time, modifier, modification_time) values
+        <foreach item="item" index="index" collection="list" separator=",">
+            ( #{item.id}, #{item.variationSalesMainId}, #{item.salesDetailId}, #{item.contractNumber}, #{item.standardOrder}, #{item.projectNumber}, #{item.factory}, #{item.materialImagePath}, #{item.materialName}, #{item.customerItemNumber}, #{item.customerName}, #{item.customerNumber}, #{item.salesItemNumber}, #{item.productItemNumber}, #{item.productName}, #{item.grossWeight}, #{item.netWeight}, #{item.color}, #{item.quantity}, #{item.variationQuantity}, #{item.unit}, #{item.unitPrice}, #{item.variationUnitPrice}, #{item.amount}, #{item.variationAmount}, #{item.currency}, #{item.cartonNumber}, #{item.variationCartonNumber}, #{item.cartonRange}, #{item.variationCartonRange}, #{item.pressNumber}, #{item.variationPressNumber}, #{item.packingRate}, #{item.variationPackingRate}, #{item.volumeCubicFeet}, #{item.variationVolumeCubicFeet}, #{item.totalVolumeCubicFeet}, #{item.variationTotalVolumeCubicFeet}, #{item.sizeSequence}, #{item.printingSilverCode}, #{item.labelInstructions}, #{item.deliveryDate}, #{item.ironFixedShipDate}, #{item.inspectionDate}, #{item.factoryDataAuditStatus}, #{item.englishDescription}, #{item.chineseDescription}, #{item.approvalDate}, #{item.approver}, #{item.creator}, #{item.creationTime}, #{item.modifier}, #{item.modificationTime})
+        </foreach>
+    </insert>
+</mapper>

@@ -1,0 +1,337 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.stock.mapper.PurchasePaymentBillMapper">
+
+    <resultMap type="PurchasePaymentBill" id="PurchasePaymentBillResult">
+        <result property="id"    column="id"    />
+        <result property="paymentNumber"    column="payment_number"    />
+        <result property="paymentType"    column="payment_type"    />
+        <result property="paymentPurpose"    column="payment_purpose"    />
+        <result property="supplierCode"    column="supplier_code"    />
+        <result property="supplierName"    column="supplier_name"    />
+        <result property="bankOfDeposit"    column="bank_of_deposit"    />
+        <result property="accountName"    column="account_name"    />
+        <result property="accountNumber"    column="account_number"    />
+        <result property="requestedPaymentAmount"    column="requested_payment_amount"    />
+        <result property="deductionAmount"    column="deduction_amount"    />
+        <result property="actualPaymentAmount"    column="actual_payment_amount"    />
+        <result property="amountInWords"    column="amount_in_words"    />
+        <result property="personalExpense"    column="personal_expense"    />
+        <result property="paymentDate"    column="payment_date"    />
+        <result property="paymentRecord"    column="payment_record"    />
+        <result property="documentDate"    column="document_date"    />
+        <result property="paymentDescription"    column="payment_description"    />
+        <result property="remarks"    column="remarks"    />
+        <result property="applicant"    column="applicant"    />
+        <result property="factory"    column="factory"    />
+        <result property="attachment"    column="attachment"    />
+        <result property="paymentStatus"    column="payment_status"    />
+        <result property="settlementDate"    column="settlement_date"    />
+        <result property="formStatus"    column="form_status"    />
+        <result property="settlementStatus"    column="settlement_status"    />
+        <result property="approver"    column="approver"    />
+        <result property="approvalDate"    column="approval_date"    />
+        <result property="creator"    column="creator"    />
+        <result property="creationTime"    column="creation_time"    />
+        <result property="modifier"    column="modifier"    />
+        <result property="modificationTime"    column="modification_time"    />
+    </resultMap>
+
+    <resultMap id="PurchasePaymentBillPurchasePaymentDetailResult" type="PurchasePaymentBill" extends="PurchasePaymentBillResult">
+        <collection property="purchasePaymentDetailList" notNullColumn="sub_id" javaType="java.util.List" resultMap="PurchasePaymentDetailResult" />
+    </resultMap>
+
+    <resultMap type="PurchasePaymentDetail" id="PurchasePaymentDetailResult">
+        <result property="id"    column="sub_id"    />
+        <result property="purchasePaymentBillId"    column="sub_purchase_payment_bill_id"    />
+        <result property="purchaseOrderId"    column="sub_purchase_order_id"    />
+        <result property="purchaseOrderNumber"    column="sub_purchase_order_number"    />
+        <result property="purchaseOrderDetailsId"    column="sub_purchase_order_details_id"    />
+        <result property="purchaseTaskNumber"    column="sub_purchase_task_number"    />
+        <result property="standardOrder"    column="sub_standard_order"    />
+        <result property="materialId"    column="sub_material_id"    />
+        <result property="materialType"    column="sub_material_type"    />
+        <result property="materialCode"    column="sub_material_code"    />
+        <result property="materialDescription"    column="sub_material_description"    />
+        <result property="unit"    column="sub_unit"    />
+        <result property="currency"    column="sub_currency"    />
+        <result property="targetUnitPrice"    column="sub_target_unit_price"    />
+        <result property="purchaseUnitPrice"    column="sub_purchase_unit_price"    />
+        <result property="taxRate"    column="sub_tax_rate"    />
+        <result property="taxInclusiveUnitPrice"    column="sub_tax_inclusive_unit_price"    />
+        <result property="receivedQuantity"    column="sub_received_quantity"    />
+        <result property="purchaseDemand"    column="sub_purchase_demand"    />
+        <result property="paymentQuantity"    column="sub_payment_quantity"    />
+        <result property="paymentAmount"    column="sub_payment_amount"    />
+        <result property="totalPurchasedDemand"    column="sub_total_purchased_demand"    />
+        <result property="currentPaymentQuantity"    column="sub_current_payment_quantity"    />
+        <result property="purchaseQuantity"    column="sub_purchase_quantity"    />
+        <result property="currentPaymentAmount"    column="sub_current_payment_amount"    />
+        <result property="purchaseAmount"    column="sub_purchase_amount"    />
+        <result property="paymentDescription"    column="sub_payment_description"    />
+        <result property="taxInclusivePurchaseAmount"    column="sub_tax_inclusive_purchase_amount"    />
+        <result property="formStatus"    column="sub_form_status"    />
+        <result property="remainingToReceiveQuantity"    column="sub_remaining_to_receive_quantity"    />
+        <result property="creator"    column="sub_creator"    />
+        <result property="creationTime"    column="sub_creation_time"    />
+        <result property="modifier"    column="sub_modifier"    />
+        <result property="modificationTime"    column="sub_modification_time"    />
+    </resultMap>
+
+    <sql id="selectPurchasePaymentBillVo">
+        select a.id, a.payment_number, a.payment_type, a.payment_purpose, a.supplier_code, a.supplier_name, a.bank_of_deposit, a.account_name, a.account_number, a.requested_payment_amount, a.deduction_amount, a.actual_payment_amount, a.amount_in_words, a.personal_expense, a.payment_date, a.payment_record, a.document_date, a.payment_description, a.remarks, a.applicant, a.factory, a.attachment, a.payment_status, a.form_status, a.approver, a.approval_date, a.creator, a.creation_time, a.modifier, a.modification_time from purchase_payment_bill a
+    </sql>
+
+    <select id="selectPurchasePaymentBillList" parameterType="PurchasePaymentBill"  resultMap="PurchasePaymentBillResult" >
+        <include refid="selectPurchasePaymentBillVo"/>
+        <where>
+            <if test="paymentNumber != null  and paymentNumber != ''"> and a.payment_number = #{paymentNumber}</if>
+            <if test="paymentType != null  and paymentType != ''"> and a.payment_type = #{paymentType}</if>
+            <if test="paymentPurpose != null  and paymentPurpose != ''"> and a.payment_purpose = #{paymentPurpose}</if>
+            <if test="supplierCode != null  and supplierCode != ''"> and a.supplier_code = #{supplierCode}</if>
+            <if test="supplierName != null  and supplierName != ''"> and a.supplier_name like concat('%', #{supplierName}, '%')</if>
+            <if test="bankOfDeposit != null  and bankOfDeposit != ''"> and a.bank_of_deposit = #{bankOfDeposit}</if>
+            <if test="accountName != null  and accountName != ''"> and a.account_name like concat('%', #{accountName}, '%')</if>
+            <if test="accountNumber != null  and accountNumber != ''"> and a.account_number = #{accountNumber}</if>
+            <if test="requestedPaymentAmount != null "> and a.requested_payment_amount = #{requestedPaymentAmount}</if>
+            <if test="deductionAmount != null "> and a.deduction_amount = #{deductionAmount}</if>
+            <if test="actualPaymentAmount != null "> and a.actual_payment_amount = #{actualPaymentAmount}</if>
+            <if test="amountInWords != null  and amountInWords != ''"> and a.amount_in_words = #{amountInWords}</if>
+            <if test="personalExpense != null  and personalExpense != ''"> and a.personal_expense = #{personalExpense}</if>
+            <if test="paymentDate != null "> and a.payment_date = #{paymentDate}</if>
+            <if test="paymentRecord != null  and paymentRecord != ''"> and a.payment_record = #{paymentRecord}</if>
+            <if test="documentDate != null "> and a.document_date = #{documentDate}</if>
+            <if test="paymentDescription != null  and paymentDescription != ''"> and a.payment_description = #{paymentDescription}</if>
+            <if test="remarks != null  and remarks != ''"> and a.remarks = #{remarks}</if>
+            <if test="applicant != null  and applicant != ''"> and a.applicant = #{applicant}</if>
+            <if test="factory != null  and factory != ''"> and a.factory = #{factory}</if>
+            <if test="attachment != null  and attachment != ''"> and a.attachment = #{attachment}</if>
+            <if test="paymentStatus != null  and paymentStatus != ''"> and a.payment_status = #{paymentStatus}</if>
+            <if test="settlementDate != null "> and a.settlement_date = #{settlementDate}</if>
+            <if test="formStatus != null  and formStatus != ''"> and a.form_status = #{formStatus}</if>
+            <if test="settlementStatus != null  and settlementStatus != ''"> and a.settlement_status = #{settlementStatus}</if>
+            <if test="approver != null  and approver != ''"> and a.approver = #{approver}</if>
+            <if test="approvalDate != null "> and a.approval_date = #{approvalDate}</if>
+            <if test="creator != null  and creator != ''"> and a.creator = #{creator}</if>
+            <if test="creationTime != null "> and a.creation_time = #{creationTime}</if>
+            <if test="modifier != null  and modifier != ''"> and a.modifier = #{modifier}</if>
+            <if test="modificationTime != null "> and a.modification_time = #{modificationTime}</if>
+            <if test="params.purchaseOrderNumber != null  and params.purchaseOrderNumber != ''">
+                and exists (select 1 from purchase_payment_detail d where d.purchase_payment_bill_id = a.id and d.purchase_order_number like concat(#{params.purchaseOrderNumber}, '%'))
+            </if>
+        </where>
+        order by a.id desc
+    </select>
+
+    <select id="selectPurchasePaymentBillById" parameterType="Long" resultMap="PurchasePaymentBillPurchasePaymentDetailResult">
+        select a.id, a.payment_number, a.payment_type, a.payment_purpose, a.supplier_code, a.supplier_name, a.bank_of_deposit, a.account_name, a.account_number, a.requested_payment_amount, a.deduction_amount, a.actual_payment_amount, a.amount_in_words, a.personal_expense, a.payment_date, a.payment_record, a.document_date, a.payment_description, a.remarks, a.applicant, a.factory, a.attachment, a.payment_status, a.form_status, a.settlement_date, a.settlement_status, a.approver, a.approval_date, a.creator, a.creation_time, a.modifier, a.modification_time,
+               b.id as sub_id, b.purchase_payment_bill_id as sub_purchase_payment_bill_id, b.purchase_order_id as sub_purchase_order_id, b.purchase_order_number as sub_purchase_order_number, b.purchase_task_number as sub_purchase_task_number, b.purchase_order_details_id as sub_purchase_order_details_id, b.standard_order as sub_standard_order, b.material_id as sub_material_id, b.material_type as sub_material_type, b.material_code as sub_material_code, b.material_description as sub_material_description, b.unit as sub_unit, b.currency as sub_currency, b.target_unit_price as sub_target_unit_price, b.purchase_unit_price as sub_purchase_unit_price, b.tax_rate as sub_tax_rate, b.tax_inclusive_unit_price as sub_tax_inclusive_unit_price, b.received_quantity as sub_received_quantity, b.purchase_demand as sub_purchase_demand, b.payment_quantity as sub_payment_quantity, b.payment_amount as sub_payment_amount, b.total_purchased_demand as sub_total_purchased_demand, b.current_payment_quantity as sub_current_payment_quantity, b.purchase_quantity as sub_purchase_quantity, b.current_payment_amount as sub_current_payment_amount, b.purchase_amount as sub_purchase_amount, b.payment_description as sub_payment_description, b.tax_inclusive_purchase_amount as sub_tax_inclusive_purchase_amount, b.form_status as sub_form_status, b.remaining_to_receive_quantity as sub_remaining_to_receive_quantity, b.creator as sub_creator, b.creation_time as sub_creation_time, b.modifier as sub_modifier, b.modification_time as sub_modification_time
+        from purchase_payment_bill a
+                 left join purchase_payment_detail b on b.purchase_payment_bill_id = a.id
+        where a.id = #{id}
+    </select>
+
+    <select id="selectPurchasePaymentBillBySettlement"  resultMap="PurchasePaymentBillResult">
+        <include refid="selectPurchasePaymentBillVo"/>
+        where a.settlement_date &gt;= #{startMonthDate} and a.settlement_date &lt;= #{endMonthDate}
+        and a.settlement_status = '1'
+        limit 1
+    </select>
+
+
+    <insert id="insertPurchasePaymentBill" parameterType="PurchasePaymentBill" useGeneratedKeys="true" keyProperty="id">
+        insert into purchase_payment_bill
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="paymentNumber != null">payment_number,</if>
+            <if test="paymentType != null">payment_type,</if>
+            <if test="paymentPurpose != null">payment_purpose,</if>
+            <if test="supplierCode != null">supplier_code,</if>
+            <if test="supplierName != null">supplier_name,</if>
+            <if test="bankOfDeposit != null">bank_of_deposit,</if>
+            <if test="accountName != null">account_name,</if>
+            <if test="accountNumber != null">account_number,</if>
+            <if test="requestedPaymentAmount != null">requested_payment_amount,</if>
+            <if test="deductionAmount != null">deduction_amount,</if>
+            <if test="actualPaymentAmount != null">actual_payment_amount,</if>
+            <if test="amountInWords != null">amount_in_words,</if>
+            <if test="personalExpense != null">personal_expense,</if>
+            <if test="paymentDate != null">payment_date,</if>
+            <if test="paymentRecord != null">payment_record,</if>
+            <if test="documentDate != null">document_date,</if>
+            <if test="paymentDescription != null">payment_description,</if>
+            <if test="remarks != null">remarks,</if>
+            <if test="applicant != null">applicant,</if>
+            <if test="factory != null">factory,</if>
+            <if test="attachment != null">attachment,</if>
+            <if test="paymentStatus != null">payment_status,</if>
+            <if test="settlementDate != null">settlement_date,</if>
+            <if test="formStatus != null">form_status,</if>
+            <if test="settlementStatus != null">settlement_status,</if>
+            <if test="approver != null">approver,</if>
+            <if test="approvalDate != null">approval_date,</if>
+            <if test="creator != null">creator,</if>
+            <if test="creationTime != null">creation_time,</if>
+            <if test="modifier != null">modifier,</if>
+            <if test="modificationTime != null">modification_time,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="paymentNumber != null">#{paymentNumber},</if>
+            <if test="paymentType != null">#{paymentType},</if>
+            <if test="paymentPurpose != null">#{paymentPurpose},</if>
+            <if test="supplierCode != null">#{supplierCode},</if>
+            <if test="supplierName != null">#{supplierName},</if>
+            <if test="bankOfDeposit != null">#{bankOfDeposit},</if>
+            <if test="accountName != null">#{accountName},</if>
+            <if test="accountNumber != null">#{accountNumber},</if>
+            <if test="requestedPaymentAmount != null">#{requestedPaymentAmount},</if>
+            <if test="deductionAmount != null">#{deductionAmount},</if>
+            <if test="actualPaymentAmount != null">#{actualPaymentAmount},</if>
+            <if test="amountInWords != null">#{amountInWords},</if>
+            <if test="personalExpense != null">#{personalExpense},</if>
+            <if test="paymentDate != null">#{paymentDate},</if>
+            <if test="paymentRecord != null">#{paymentRecord},</if>
+            <if test="documentDate != null">#{documentDate},</if>
+            <if test="paymentDescription != null">#{paymentDescription},</if>
+            <if test="remarks != null">#{remarks},</if>
+            <if test="applicant != null">#{applicant},</if>
+            <if test="factory != null">#{factory},</if>
+            <if test="attachment != null">#{attachment},</if>
+            <if test="paymentStatus != null">#{paymentStatus},</if>
+            <if test="settlementDate != null">#{settlementDate},</if>
+            <if test="formStatus != null">#{formStatus},</if>
+            <if test="settlementStatus != null">#{settlementStatus},</if>
+            <if test="approver != null">#{approver},</if>
+            <if test="approvalDate != null">#{approvalDate},</if>
+            <if test="creator != null">#{creator},</if>
+            <if test="creationTime != null">#{creationTime},</if>
+            <if test="modifier != null">#{modifier},</if>
+            <if test="modificationTime != null">#{modificationTime},</if>
+        </trim>
+    </insert>
+
+
+    <update id="updatePurchasePaymentBillWithoutNullCheck" parameterType="PurchasePaymentBill">
+        update purchase_payment_bill
+        <trim prefix="SET" suffixOverrides=",">
+            payment_number = #{paymentNumber},
+            payment_type = #{paymentType},
+            payment_purpose = #{paymentPurpose},
+            supplier_code = #{supplierCode},
+            supplier_name = #{supplierName},
+            bank_of_deposit = #{bankOfDeposit},
+            account_name = #{accountName},
+            account_number = #{accountNumber},
+            requested_payment_amount = #{requestedPaymentAmount},
+            deduction_amount = #{deductionAmount},
+            actual_payment_amount = #{actualPaymentAmount},
+            amount_in_words = #{amountInWords},
+            personal_expense = #{personalExpense},
+            payment_date = #{paymentDate},
+            payment_record = #{paymentRecord},
+            document_date = #{documentDate},
+            payment_description = #{paymentDescription},
+            remarks = #{remarks},
+            applicant = #{applicant},
+            factory = #{factory},
+            attachment = #{attachment},
+            payment_status = #{paymentStatus},
+            settlement_date = #{settlementDate},
+            form_status = #{formStatus},
+            settlement_status = #{settlementStatus},
+            approver = #{approver},
+            approval_date = #{approvalDate},
+            modifier = #{modifier},
+            modification_time = #{modificationTime},
+        </trim>
+        where id = #{id}
+    </update>
+
+    <update id="updatePurchasePaymentBill" parameterType="PurchasePaymentBill">
+        update purchase_payment_bill
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="paymentNumber != null">payment_number = #{paymentNumber},</if>
+            <if test="paymentType != null">payment_type = #{paymentType},</if>
+            <if test="paymentPurpose != null">payment_purpose = #{paymentPurpose},</if>
+            <if test="supplierCode != null">supplier_code = #{supplierCode},</if>
+            <if test="supplierName != null">supplier_name = #{supplierName},</if>
+            <if test="bankOfDeposit != null">bank_of_deposit = #{bankOfDeposit},</if>
+            <if test="accountName != null">account_name = #{accountName},</if>
+            <if test="accountNumber != null">account_number = #{accountNumber},</if>
+            <if test="requestedPaymentAmount != null">requested_payment_amount = #{requestedPaymentAmount},</if>
+            <if test="deductionAmount != null">deduction_amount = #{deductionAmount},</if>
+            <if test="actualPaymentAmount != null">actual_payment_amount = #{actualPaymentAmount},</if>
+            <if test="amountInWords != null">amount_in_words = #{amountInWords},</if>
+            <if test="personalExpense != null">personal_expense = #{personalExpense},</if>
+            <if test="paymentDate != null">payment_date = #{paymentDate},</if>
+            <if test="paymentRecord != null">payment_record = #{paymentRecord},</if>
+            <if test="documentDate != null">document_date = #{documentDate},</if>
+            <if test="paymentDescription != null">payment_description = #{paymentDescription},</if>
+            <if test="remarks != null">remarks = #{remarks},</if>
+            <if test="applicant != null">applicant = #{applicant},</if>
+            <if test="factory != null">factory = #{factory},</if>
+            <if test="attachment != null">attachment = #{attachment},</if>
+            <if test="paymentStatus != null">payment_status = #{paymentStatus},</if>
+            <if test="settlementDate != null">settlement_date = #{settlementDate},</if>
+            <if test="formStatus != null">form_status = #{formStatus},</if>
+            <if test="settlementStatus != null">settlement_status = #{settlementStatus},</if>
+            <if test="approver != null">approver = #{approver},</if>
+            <if test="approvalDate != null">approval_date = #{approvalDate},</if>
+            <if test="creator != null">creator = #{creator},</if>
+            <if test="creationTime != null">creation_time = #{creationTime},</if>
+            <if test="modifier != null">modifier = #{modifier},</if>
+            <if test="modificationTime != null">modification_time = #{modificationTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deletePurchasePaymentBillById" parameterType="Long">
+        delete from purchase_payment_bill where id = #{id}
+    </delete>
+
+    <delete id="deletePurchasePaymentBillByIds" parameterType="String">
+        delete from purchase_payment_bill where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <delete id="deletePurchasePaymentDetailByPurchasePaymentBillIds" parameterType="String">
+        delete from purchase_payment_detail where purchase_payment_bill_id in
+        <foreach item="purchasePaymentBillId" collection="array" open="(" separator="," close=")">
+            #{purchasePaymentBillId}
+        </foreach>
+    </delete>
+
+    <delete id="deletePurchasePaymentDetailByPurchasePaymentBillId" parameterType="Long">
+        delete from purchase_payment_detail where purchase_payment_bill_id = #{purchasePaymentBillId}
+    </delete>
+
+    <delete id="deletePurchasePaymentDeductionDetailByPurchasePaymentBillId" parameterType="Long">
+        delete from purchase_payment_deduction_detail where purchase_payment_bill_id = #{purchasePaymentBillId}
+    </delete>
+
+    <delete id="deletePurchasePaymentDeductionDetailByPurchasePaymentBillIds" parameterType="String">
+        delete from purchase_payment_deduction_detail where purchase_payment_bill_id in
+        <foreach item="purchasePaymentBillId" collection="array" open="(" separator="," close=")">
+            #{purchasePaymentBillId}
+        </foreach>
+    </delete>
+
+    <update id="updatePurchasePaymentDetailPaymentInfoByOrderDetailId" parameterType="Long">
+        UPDATE purchase_payment_detail d
+            LEFT JOIN purchase_order_details o ON d.purchase_order_details_id = o.id
+            SET d.payment_quantity = o.paymented_quantity,
+                d.payment_amount = o.paymented_amount
+        WHERE
+            d.purchase_order_details_id = #{purchaseOrderDetailsId}
+    </update>
+
+    <insert id="batchPurchasePaymentDetail">
+        insert into purchase_payment_detail( id, purchase_payment_bill_id, purchase_order_id, purchase_order_number, purchase_order_details_id, purchase_task_number, standard_order, material_id, material_type, material_code, material_description, unit, currency, target_unit_price, purchase_unit_price, tax_rate, received_quantity, tax_inclusive_unit_price, payment_quantity, purchase_demand, payment_amount, total_purchased_demand, purchase_quantity, current_payment_quantity, purchase_amount, current_payment_amount, tax_inclusive_purchase_amount, payment_description, form_status, remaining_to_receive_quantity, creator, creation_time, modifier, modification_time) values
+        <foreach item="item" index="index" collection="list" separator=",">
+            ( #{item.id}, #{item.purchasePaymentBillId}, #{item.purchaseOrderId}, #{item.purchaseOrderNumber}, #{item.purchaseOrderDetailsId}, #{item.purchaseTaskNumber}, #{item.standardOrder}, #{item.materialId}, #{item.materialType}, #{item.materialCode}, #{item.materialDescription}, #{item.unit}, #{item.currency}, #{item.targetUnitPrice}, #{item.purchaseUnitPrice}, #{item.taxRate}, #{item.receivedQuantity}, #{item.taxInclusiveUnitPrice}, #{item.paymentQuantity}, #{item.purchaseDemand}, #{item.paymentAmount}, #{item.totalPurchasedDemand}, #{item.purchaseQuantity}, #{item.currentPaymentQuantity}, #{item.purchaseAmount}, #{item.currentPaymentAmount}, #{item.taxInclusivePurchaseAmount}, #{item.paymentDescription}, #{item.formStatus}, #{item.remainingToReceiveQuantity}, #{item.creator}, #{item.creationTime}, #{item.modifier}, #{item.modificationTime})
+        </foreach>
+    </insert>
+</mapper>

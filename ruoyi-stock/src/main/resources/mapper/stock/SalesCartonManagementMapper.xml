@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.stock.mapper.SalesCartonManagementMapper">
+
+    <resultMap type="SalesCartonManagement" id="SalesCartonManagementResult">
+        <result property="id"    column="id"    />
+        <result property="salesMainId"    column="sales_main_id"    />
+        <result property="salesDetailId"    column="sales_detail_id"    />
+        <result property="layoutStyle"    column="layout_style"    />
+        <result property="customerNumber"    column="customer_number"    />
+        <result property="contractNumber"    column="contract_number"    />
+        <result property="customerItemNumber"    column="customer_item_number"    />
+        <result property="productItemNumber"    column="product_item_number"    />
+        <result property="jsonParameters"    column="json_parameters"    />
+        <result property="creator"    column="creator"    />
+        <result property="customerOrderNumber"    column="customer_order_number"    />
+        <result property="creationTime"    column="creation_time"    />
+        <result property="salesNumber"    column="sales_number"    />
+        <result property="modifier"    column="modifier"    />
+        <result property="modificationTime"    column="modification_time"    />
+        <result property="formStatus"    column="form_status"    />
+        <result property="approvalDate"    column="approval_date"    />
+        <result property="approver"    column="approver"    />
+    </resultMap>
+
+    <sql id="selectSalesCartonManagementVo">
+        select a.id, a.sales_main_id, a.sales_detail_id, a.layout_style, a.customer_number, a.contract_number, a.customer_item_number, a.product_item_number, a.json_parameters, a.creator, a.customer_order_number, a.creation_time, a.sales_number, a.modifier, a.modification_time, a.form_status, a.approval_date, a.approver from sales_carton_management a
+    </sql>
+
+    <select id="selectSalesCartonManagementList" parameterType="SalesCartonManagement" resultMap="SalesCartonManagementResult">
+        <include refid="selectSalesCartonManagementVo"/>
+        <where>
+            <if test="customerItemNumber != null  and customerItemNumber != ''"> and a.customer_item_number like concat('%', #{customerItemNumber}, '%')</if>
+            <if test="customerNumber != null  and customerNumber != ''"> and a.customer_number like concat('%', #{customerNumber}, '%')</if>
+            <if test="contractNumber != null  and contractNumber != ''"> and a.contract_number like concat('%', #{contractNumber}, '%')</if>
+            <if test="productItemNumber != null  and productItemNumber != ''"> and a.product_item_number like concat('%', #{productItemNumber}, '%')</if>
+            <if test="customerItemNumber != null  and customerItemNumber != ''"> and a.customer_item_number like concat('%', #{customerItemNumber}, '%')</if>
+            <if test="salesNumber != null  and salesNumber != ''"> and a.sales_number like concat('%', #{salesNumber}, '%') </if>
+        </where>
+        order by a.id desc
+    </select>
+    
+    <select id="selectSalesCartonManagementById" parameterType="Long" resultMap="SalesCartonManagementResult">
+        <include refid="selectSalesCartonManagementVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertSalesCartonManagement" parameterType="SalesCartonManagement" useGeneratedKeys="true" keyProperty="id">
+        insert into sales_carton_management
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="salesMainId != null">sales_main_id,</if>
+            <if test="salesDetailId != null">sales_detail_id,</if>
+            <if test="layoutStyle != null">layout_style,</if>
+            <if test="customerNumber != null">customer_number,</if>
+            <if test="contractNumber != null">contract_number,</if>
+            <if test="customerItemNumber != null">customer_item_number,</if>
+            <if test="productItemNumber != null">product_item_number,</if>
+            <if test="jsonParameters != null">json_parameters,</if>
+            <if test="creator != null">creator,</if>
+            <if test="customerOrderNumber != null">customer_order_number,</if>
+            <if test="creationTime != null">creation_time,</if>
+            <if test="salesNumber != null">sales_number,</if>
+            <if test="modifier != null">modifier,</if>
+            <if test="modificationTime != null">modification_time,</if>
+            <if test="formStatus != null">form_status,</if>
+            <if test="approvalDate != null">approval_date,</if>
+            <if test="approver != null">approver,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="salesMainId != null">#{salesMainId},</if>
+            <if test="salesDetailId != null">#{salesDetailId},</if>
+            <if test="layoutStyle != null">#{layoutStyle},</if>
+            <if test="customerNumber != null">#{customerNumber},</if>
+            <if test="contractNumber != null">#{contractNumber},</if>
+            <if test="customerItemNumber != null">#{customerItemNumber},</if>
+            <if test="productItemNumber != null">#{productItemNumber},</if>
+            <if test="jsonParameters != null">#{jsonParameters},</if>
+            <if test="creator != null">#{creator},</if>
+            <if test="customerOrderNumber != null">#{customerOrderNumber},</if>
+            <if test="creationTime != null">#{creationTime},</if>
+            <if test="salesNumber != null">#{salesNumber},</if>
+            <if test="modifier != null">#{modifier},</if>
+            <if test="modificationTime != null">#{modificationTime},</if>
+            <if test="formStatus != null">#{formStatus},</if>
+            <if test="approvalDate != null">#{approvalDate},</if>
+            <if test="approver != null">#{approver},</if>
+        </trim>
+    </insert>
+
+
+    <update id="updateSalesCartonManagementWithoutNullCheck" parameterType="SalesCartonManagement">
+        update sales_carton_management
+        <trim prefix="SET" suffixOverrides=",">
+            sales_main_id = #{salesMainId},
+            sales_detail_id = #{salesDetailId},
+            layout_style = #{layoutStyle},
+            customer_number = #{customerNumber},
+            contract_number = #{contractNumber},
+            customer_item_number = #{customerItemNumber},
+            product_item_number = #{productItemNumber},
+            json_parameters = #{jsonParameters},
+            customer_order_number = #{customerOrderNumber},
+            sales_number = #{salesNumber},
+            modifier = #{modifier},
+            modification_time = #{modificationTime},
+            form_status = #{formStatus},
+            approval_date = #{approvalDate},
+            approver = #{approver},
+        </trim>
+        where id = #{id}
+    </update>
+
+    <update id="updateSalesCartonManagement" parameterType="SalesCartonManagement">
+        update sales_carton_management
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="salesMainId != null">sales_main_id = #{salesMainId},</if>
+            <if test="salesDetailId != null">sales_detail_id = #{salesDetailId},</if>
+            <if test="layoutStyle != null">layout_style = #{layoutStyle},</if>
+            <if test="customerNumber != null">customer_number = #{customerNumber},</if>
+            <if test="contractNumber != null">contract_number = #{contractNumber},</if>
+            <if test="customerItemNumber != null">customer_item_number = #{customerItemNumber},</if>
+            <if test="productItemNumber != null">product_item_number = #{productItemNumber},</if>
+            <if test="jsonParameters != null">json_parameters = #{jsonParameters},</if>
+            <if test="creator != null">creator = #{creator},</if>
+            <if test="customerOrderNumber != null">customer_order_number = #{customerOrderNumber},</if>
+            <if test="creationTime != null">creation_time = #{creationTime},</if>
+            <if test="salesNumber != null">sales_number = #{salesNumber},</if>
+            <if test="modifier != null">modifier = #{modifier},</if>
+            <if test="modificationTime != null">modification_time = #{modificationTime},</if>
+            <if test="formStatus != null">form_status = #{formStatus},</if>
+            <if test="approvalDate != null">approval_date = #{approvalDate},</if>
+            <if test="approver != null">approver = #{approver},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteSalesCartonManagementById" parameterType="Long">
+        delete from sales_carton_management where id = #{id}
+    </delete>
+
+    <delete id="deleteSalesCartonManagementBySalesMainId" parameterType="Long">
+        delete from sales_carton_management where sales_main_id = #{id}
+    </delete>
+
+    <delete id="deleteSalesCartonManagementByIds" parameterType="String">
+        delete from sales_carton_management where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

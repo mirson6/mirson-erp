@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.stock.mapper.AssetWarehouseOutboundMapper">
+    
+    <resultMap type="AssetWarehouseOutbound" id="AssetWarehouseOutboundResult">
+        <result property="id"    column="id"    />
+        <result property="outboundNumber"    column="outbound_number"    />
+        <result property="workCenter"    column="work_center"    />
+        <result property="factory"    column="factory"    />
+        <result property="warehouseCode"    column="warehouse_code"    />
+        <result property="warehouseName"    column="warehouse_name"    />
+        <result property="outboundType"    column="outbound_type"    />
+        <result property="outboundQuantity"    column="outbound_quantity"    />
+        <result property="assetPurchaseOrderId"    column="asset_purchase_order_id"    />
+        <result property="assetPurchaseOrderNumber"    column="asset_purchase_order_number"    />
+        <result property="supplierCode"    column="supplier_code"    />
+        <result property="supplierName"    column="supplier_name"    />
+        <result property="assetId"    column="asset_id"    />
+        <result property="assetCode"    column="asset_code"    />
+        <result property="assetName"    column="asset_name"    />
+        <result property="outboundDate"    column="outbound_date"    />
+        <result property="documentDate"    column="document_date"    />
+        <result property="remarks"    column="remarks"    />
+        <result property="materialSpecification"    column="material_specification"    />
+        <result property="loadingQuantity"    column="loading_quantity"    />
+        <result property="formStatus"    column="form_status"    />
+        <result property="approver"    column="approver"    />
+        <result property="approvalDate"    column="approval_date"    />
+        <result property="creator"    column="creator"    />
+        <result property="creationTime"    column="creation_time"    />
+        <result property="modifier"    column="modifier"    />
+        <result property="modificationTime"    column="modification_time"    />
+    </resultMap>
+
+    <resultMap id="AssetWarehouseOutboundAssetWarehouseOutboundDetailResult" type="AssetWarehouseOutbound" extends="AssetWarehouseOutboundResult">
+        <collection property="assetWarehouseOutboundDetailList" notNullColumn="sub_id" javaType="java.util.List" resultMap="AssetWarehouseOutboundDetailResult" />
+    </resultMap>
+
+    <resultMap type="AssetWarehouseOutboundDetail" id="AssetWarehouseOutboundDetailResult">
+        <result property="id"    column="sub_id"    />
+        <result property="assetWarehouseOutboundId"    column="sub_asset_warehouse_outbound_id"    />
+        <result property="warehouseCode"    column="sub_warehouse_code"    />
+        <result property="warehouseName"    column="sub_warehouse_name"    />
+        <result property="assetId"    column="sub_asset_id"    />
+        <result property="assetCode"    column="sub_asset_code"    />
+        <result property="assetName"    column="sub_asset_name"    />
+        <result property="assetImagePath"    column="sub_asset_image_path"    />
+        <result property="inventoryQuantity"    column="sub_inventory_quantity"    />
+        <result property="oldAssetCode"    column="sub_old_asset_code"    />
+        <result property="outboundQuantity"    column="sub_outbound_quantity"    />
+        <result property="unit"    column="sub_unit"    />
+        <result property="conversionQuantity"    column="sub_conversion_quantity"    />
+        <result property="conversionUnit"    column="sub_conversion_unit"    />
+        <result property="outboundPerson"    column="sub_outbound_person"    />
+        <result property="outboundDate"    column="sub_outbound_date"    />
+        <result property="remarks"    column="sub_remarks"    />
+        <result property="formStatus"    column="sub_form_status"    />
+        <result property="creator"    column="sub_creator"    />
+        <result property="creationTime"    column="sub_creation_time"    />
+        <result property="modifier"    column="sub_modifier"    />
+        <result property="modificationTime"    column="sub_modification_time"    />
+    </resultMap>
+
+    <sql id="selectAssetWarehouseOutboundVo">
+         select a.id, a.outbound_number, a.work_center, a.factory, a.warehouse_code, a.warehouse_name, a.outbound_type, a.outbound_quantity, a.asset_purchase_order_id, a.asset_purchase_order_number, a.supplier_code, a.supplier_name, a.asset_id, a.asset_code, a.asset_name, a.outbound_date, a.document_date, a.remarks, a.material_specification, a.loading_quantity, a.form_status, a.approver, a.approval_date, a.creator, a.creation_time, a.modifier, a.modification_time  from asset_warehouse_outbound a
+    </sql>
+
+    <select id="selectAssetWarehouseOutboundList" parameterType="AssetWarehouseOutbound"  resultMap="AssetWarehouseOutboundResult" >
+        <include refid="selectAssetWarehouseOutboundVo"/>
+        <where>  
+            <if test="outboundNumber != null  and outboundNumber != ''"> and a.outbound_number = #{outboundNumber}</if>
+            <if test="workCenter != null  and workCenter != ''"> and a.work_center = #{workCenter}</if>
+            <if test="factory != null  and factory != ''"> and a.factory = #{factory}</if>
+            <if test="warehouseCode != null  and warehouseCode != ''"> and a.warehouse_code = #{warehouseCode}</if>
+            <if test="warehouseName != null  and warehouseName != ''"> and a.warehouse_name like concat('%', #{warehouseName}, '%')</if>
+            <if test="outboundType != null  and outboundType != ''"> and a.outbound_type = #{outboundType}</if>
+            <if test="outboundQuantity != null "> and a.outbound_quantity = #{outboundQuantity}</if>
+            <if test="assetPurchaseOrderId != null "> and a.asset_purchase_order_id = #{assetPurchaseOrderId}</if>
+            <if test="assetPurchaseOrderNumber != null  and assetPurchaseOrderNumber != ''"> and a.asset_purchase_order_number = #{assetPurchaseOrderNumber}</if>
+            <if test="supplierCode != null  and supplierCode != ''"> and a.supplier_code = #{supplierCode}</if>
+            <if test="supplierName != null  and supplierName != ''"> and a.supplier_name like concat('%', #{supplierName}, '%')</if>
+            <if test="assetId != null "> and a.asset_id = #{assetId}</if>
+            <if test="assetCode != null  and assetCode != ''"> and a.asset_code = #{assetCode}</if>
+            <if test="assetName != null  and assetName != ''"> and a.asset_name like concat('%', #{assetName}, '%')</if>
+            <if test="outboundDate != null "> and a.outbound_date = #{outboundDate}</if>
+            <if test="documentDate != null "> and a.document_date = #{documentDate}</if>
+            <if test="remarks != null  and remarks != ''"> and a.remarks = #{remarks}</if>
+            <if test="materialSpecification != null  and materialSpecification != ''"> and a.material_specification = #{materialSpecification}</if>
+            <if test="loadingQuantity != null "> and a.loading_quantity = #{loadingQuantity}</if>
+            <if test="formStatus != null  and formStatus != ''"> and a.form_status = #{formStatus}</if>
+            <if test="approver != null  and approver != ''"> and a.approver = #{approver}</if>
+            <if test="approvalDate != null "> and a.approval_date = #{approvalDate}</if>
+            <if test="creator != null  and creator != ''"> and a.creator = #{creator}</if>
+            <if test="creationTime != null "> and a.creation_time = #{creationTime}</if>
+            <if test="modifier != null  and modifier != ''"> and a.modifier = #{modifier}</if>
+            <if test="modificationTime != null "> and a.modification_time = #{modificationTime}</if>
+            <if test="params.assetCode != null  and params.assetCode != ''">
+                and exists (select 1 from asset_warehouse_outbound_detail d where d.asset_warehouse_outbound_id = a.id and d.asset_code like concat(#{params.assetCode}, '%'))
+            </if>
+            <if test="params.assetName != null  and params.assetName != ''">
+                and exists (select 1 from asset_warehouse_outbound_detail d where d.asset_warehouse_outbound_id = a.id and d.asset_name like concat(#{params.assetName}, '%'))
+            </if>
+            <if test="params.oldAssetCode != null  and params.oldAssetCode != ''">
+                and exists (select 1 from asset_warehouse_outbound_detail d where d.asset_warehouse_outbound_id = a.id and d.old_asset_code like concat(#{params.oldAssetCode}, '%'))
+            </if>
+        </where>
+        order by a.id desc
+    </select>
+    
+    <select id="selectAssetWarehouseOutboundById" parameterType="Long" resultMap="AssetWarehouseOutboundAssetWarehouseOutboundDetailResult">
+        select a.id, a.outbound_number, a.work_center, a.factory, a.warehouse_code, a.warehouse_name, a.outbound_type, a.outbound_quantity, a.asset_purchase_order_id, a.asset_purchase_order_number, a.supplier_code, a.supplier_name, a.asset_id, a.asset_code, a.asset_name, a.outbound_date, a.document_date, a.remarks, a.material_specification, a.loading_quantity, a.form_status, a.approver, a.approval_date, a.creator, a.creation_time, a.modifier, a.modification_time,
+ b.id as sub_id, b.asset_warehouse_outbound_id as sub_asset_warehouse_outbound_id, b.warehouse_code as sub_warehouse_code, b.warehouse_name as sub_warehouse_name, b.asset_id as sub_asset_id, b.asset_code as sub_asset_code, b.asset_name as sub_asset_name, b.asset_image_path as sub_asset_image_path, b.inventory_quantity as sub_inventory_quantity, b.old_asset_code as sub_old_asset_code, b.outbound_quantity as sub_outbound_quantity, b.unit as sub_unit, b.conversion_quantity as sub_conversion_quantity, b.conversion_unit as sub_conversion_unit, b.outbound_person as sub_outbound_person, b.outbound_date as sub_outbound_date, b.remarks as sub_remarks, b.form_status as sub_form_status, b.creator as sub_creator, b.creation_time as sub_creation_time, b.modifier as sub_modifier, b.modification_time as sub_modification_time
+        from asset_warehouse_outbound a
+        left join asset_warehouse_outbound_detail b on b.asset_warehouse_outbound_id = a.id
+        where a.id = #{id}
+    </select>
+        
+    <insert id="insertAssetWarehouseOutbound" parameterType="AssetWarehouseOutbound" useGeneratedKeys="true" keyProperty="id">
+        insert into asset_warehouse_outbound
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="outboundNumber != null">outbound_number,</if>
+            <if test="workCenter != null">work_center,</if>
+            <if test="factory != null">factory,</if>
+            <if test="warehouseCode != null">warehouse_code,</if>
+            <if test="warehouseName != null">warehouse_name,</if>
+            <if test="outboundType != null">outbound_type,</if>
+            <if test="outboundQuantity != null">outbound_quantity,</if>
+            <if test="assetPurchaseOrderId != null">asset_purchase_order_id,</if>
+            <if test="assetPurchaseOrderNumber != null">asset_purchase_order_number,</if>
+            <if test="supplierCode != null">supplier_code,</if>
+            <if test="supplierName != null">supplier_name,</if>
+            <if test="assetId != null">asset_id,</if>
+            <if test="assetCode != null">asset_code,</if>
+            <if test="assetName != null">asset_name,</if>
+            <if test="outboundDate != null">outbound_date,</if>
+            <if test="documentDate != null">document_date,</if>
+            <if test="remarks != null">remarks,</if>
+            <if test="materialSpecification != null">material_specification,</if>
+            <if test="loadingQuantity != null">loading_quantity,</if>
+            <if test="formStatus != null">form_status,</if>
+            <if test="approver != null">approver,</if>
+            <if test="approvalDate != null">approval_date,</if>
+            <if test="creator != null">creator,</if>
+            <if test="creationTime != null">creation_time,</if>
+            <if test="modifier != null">modifier,</if>
+            <if test="modificationTime != null">modification_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="outboundNumber != null">#{outboundNumber},</if>
+            <if test="workCenter != null">#{workCenter},</if>
+            <if test="factory != null">#{factory},</if>
+            <if test="warehouseCode != null">#{warehouseCode},</if>
+            <if test="warehouseName != null">#{warehouseName},</if>
+            <if test="outboundType != null">#{outboundType},</if>
+            <if test="outboundQuantity != null">#{outboundQuantity},</if>
+            <if test="assetPurchaseOrderId != null">#{assetPurchaseOrderId},</if>
+            <if test="assetPurchaseOrderNumber != null">#{assetPurchaseOrderNumber},</if>
+            <if test="supplierCode != null">#{supplierCode},</if>
+            <if test="supplierName != null">#{supplierName},</if>
+            <if test="assetId != null">#{assetId},</if>
+            <if test="assetCode != null">#{assetCode},</if>
+            <if test="assetName != null">#{assetName},</if>
+            <if test="outboundDate != null">#{outboundDate},</if>
+            <if test="documentDate != null">#{documentDate},</if>
+            <if test="remarks != null">#{remarks},</if>
+            <if test="materialSpecification != null">#{materialSpecification},</if>
+            <if test="loadingQuantity != null">#{loadingQuantity},</if>
+            <if test="formStatus != null">#{formStatus},</if>
+            <if test="approver != null">#{approver},</if>
+            <if test="approvalDate != null">#{approvalDate},</if>
+            <if test="creator != null">#{creator},</if>
+            <if test="creationTime != null">#{creationTime},</if>
+            <if test="modifier != null">#{modifier},</if>
+            <if test="modificationTime != null">#{modificationTime},</if>
+         </trim>
+    </insert>
+
+
+    <update id="updateAssetWarehouseOutboundWithoutNullCheck" parameterType="AssetWarehouseOutbound">
+        update asset_warehouse_outbound
+        <trim prefix="SET" suffixOverrides=",">
+                outbound_number = #{outboundNumber},
+                work_center = #{workCenter},
+                factory = #{factory},
+                warehouse_code = #{warehouseCode},
+                warehouse_name = #{warehouseName},
+                outbound_type = #{outboundType},
+                outbound_quantity = #{outboundQuantity},
+                asset_purchase_order_id = #{assetPurchaseOrderId},
+                asset_purchase_order_number = #{assetPurchaseOrderNumber},
+                supplier_code = #{supplierCode},
+                supplier_name = #{supplierName},
+                asset_id = #{assetId},
+                asset_code = #{assetCode},
+                asset_name = #{assetName},
+                outbound_date = #{outboundDate},
+                document_date = #{documentDate},
+                remarks = #{remarks},
+                material_specification = #{materialSpecification},
+                loading_quantity = #{loadingQuantity},
+                form_status = #{formStatus},
+                approver = #{approver},
+                approval_date = #{approvalDate},
+                modifier = #{modifier},
+                modification_time = #{modificationTime},
+        </trim>
+        where id = #{id}
+    </update>
+
+    <update id="updateAssetWarehouseOutbound" parameterType="AssetWarehouseOutbound">
+        update asset_warehouse_outbound
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="outboundNumber != null">outbound_number = #{outboundNumber},</if>
+            <if test="workCenter != null">work_center = #{workCenter},</if>
+            <if test="factory != null">factory = #{factory},</if>
+            <if test="warehouseCode != null">warehouse_code = #{warehouseCode},</if>
+            <if test="warehouseName != null">warehouse_name = #{warehouseName},</if>
+            <if test="outboundType != null">outbound_type = #{outboundType},</if>
+            <if test="outboundQuantity != null">outbound_quantity = #{outboundQuantity},</if>
+            <if test="assetPurchaseOrderId != null">asset_purchase_order_id = #{assetPurchaseOrderId},</if>
+            <if test="assetPurchaseOrderNumber != null">asset_purchase_order_number = #{assetPurchaseOrderNumber},</if>
+            <if test="supplierCode != null">supplier_code = #{supplierCode},</if>
+            <if test="supplierName != null">supplier_name = #{supplierName},</if>
+            <if test="assetId != null">asset_id = #{assetId},</if>
+            <if test="assetCode != null">asset_code = #{assetCode},</if>
+            <if test="assetName != null">asset_name = #{assetName},</if>
+            <if test="outboundDate != null">outbound_date = #{outboundDate},</if>
+            <if test="documentDate != null">document_date = #{documentDate},</if>
+            <if test="remarks != null">remarks = #{remarks},</if>
+            <if test="materialSpecification != null">material_specification = #{materialSpecification},</if>
+            <if test="loadingQuantity != null">loading_quantity = #{loadingQuantity},</if>
+            <if test="formStatus != null">form_status = #{formStatus},</if>
+            <if test="approver != null">approver = #{approver},</if>
+            <if test="approvalDate != null">approval_date = #{approvalDate},</if>
+            <if test="creator != null">creator = #{creator},</if>
+            <if test="creationTime != null">creation_time = #{creationTime},</if>
+            <if test="modifier != null">modifier = #{modifier},</if>
+            <if test="modificationTime != null">modification_time = #{modificationTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteAssetWarehouseOutboundById" parameterType="Long">
+        delete from asset_warehouse_outbound where id = #{id}
+    </delete>
+
+    <delete id="deleteAssetWarehouseOutboundByIds" parameterType="String">
+        delete from asset_warehouse_outbound where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+    
+    <delete id="deleteAssetWarehouseOutboundDetailByAssetWarehouseOutboundIds" parameterType="String">
+        delete from asset_warehouse_outbound_detail where asset_warehouse_outbound_id in 
+        <foreach item="assetWarehouseOutboundId" collection="array" open="(" separator="," close=")">
+            #{assetWarehouseOutboundId}
+        </foreach>
+    </delete>
+
+    <delete id="deleteAssetWarehouseOutboundDetailByAssetWarehouseOutboundId" parameterType="Long">
+        delete from asset_warehouse_outbound_detail where asset_warehouse_outbound_id = #{assetWarehouseOutboundId}
+    </delete>
+
+    <insert id="batchAssetWarehouseOutboundDetail">
+        insert into asset_warehouse_outbound_detail( id, asset_warehouse_outbound_id, warehouse_code, warehouse_name, asset_id, asset_code, asset_name, asset_image_path, inventory_quantity, old_asset_code, outbound_quantity, unit, conversion_quantity, conversion_unit, outbound_person, outbound_date, remarks, form_status, creator, creation_time, modifier, modification_time) values
+		<foreach item="item" index="index" collection="list" separator=",">
+            ( #{item.id}, #{item.assetWarehouseOutboundId}, #{item.warehouseCode}, #{item.warehouseName}, #{item.assetId}, #{item.assetCode}, #{item.assetName}, #{item.assetImagePath}, #{item.inventoryQuantity}, #{item.oldAssetCode}, #{item.outboundQuantity}, #{item.unit}, #{item.conversionQuantity}, #{item.conversionUnit}, #{item.outboundPerson}, #{item.outboundDate}, #{item.remarks}, #{item.formStatus}, #{item.creator}, #{item.creationTime}, #{item.modifier}, #{item.modificationTime})
+        </foreach>
+    </insert>
+</mapper>

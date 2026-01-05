@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.stock.mapper.PurchaseTaskOrderMapper">
+    
+    <resultMap type="PurchaseTaskOrder" id="PurchaseTaskOrderResult">
+        <result property="id"    column="id"    />
+        <result property="purchaseTaskId"    column="purchase_task_id"    />
+        <result property="productionPlanId"    column="production_plan_id"    />
+        <result property="productionMaterialId"    column="production_material_id"    />
+        <result property="purchaseTaskNumber"    column="purchase_task_number"    />
+        <result property="purchaseOrderId"    column="purchase_order_id"    />
+        <result property="purchaseOrderNumber"    column="purchase_order_number"    />
+        <result property="standardOrder"    column="standard_order"    />
+        <result property="productionOrder"    column="production_order"    />
+        <result property="materialId"    column="material_id"    />
+        <result property="materialType"    column="material_type"    />
+        <result property="materialCode"    column="material_code"    />
+        <result property="materialDescription"    column="material_description"    />
+        <result property="materialCategory"    column="material_category"    />
+        <result property="subMaterialCategory"    column="sub_material_category"    />
+        <result property="parentMaterialCode"    column="parent_material_code"    />
+        <result property="productNumber"    column="product_number"    />
+        <result property="oldBomCode"    column="old_bom_code"    />
+        <result property="branchFactory"    column="branch_factory"    />
+        <result property="originalDemandQuantity"    column="original_demand_quantity"    />
+        <result property="originalUnit"    column="original_unit"    />
+        <result property="productionDemandQuantity"    column="production_demand_quantity"    />
+        <result property="productionUnit"    column="production_unit"    />
+        <result property="purchaseDemand"    column="purchase_demand"    />
+        <result property="purchasedDemand"    column="purchased_demand"    />
+        <result property="nonPurchasedDemand"    column="non_purchased_demand"    />
+        <result property="inventoryQuantity"    column="inventory_quantity"    />
+        <result property="formStatus"    column="form_status"    />
+        <result property="taskDate"    column="task_date"    />
+        <result property="receivedQuantity"    column="received_quantity"    />
+        <result property="approver"    column="approver"    />
+        <result property="unreceivedQuantity"    column="unreceived_quantity"    />
+        <result property="approvalDate"    column="approval_date"    />
+        <result property="creator"    column="creator"    />
+        <result property="creationTime"    column="creation_time"    />
+        <result property="modifier"    column="modifier"    />
+        <result property="modificationTime"    column="modification_time"    />
+    </resultMap>
+
+    <sql id="selectPurchaseTaskOrderVo">
+         select a.id, a.purchase_task_id, a.production_plan_id, a.production_material_id, a.purchase_task_number, a.purchase_order_id, a.purchase_order_number, a.standard_order, a.production_order, a.material_id, a.material_type, a.material_code, a.material_description, a.material_category, a.sub_material_category, a.parent_material_code, a.product_number, a.old_bom_code, a.branch_factory, a.original_demand_quantity, a.original_unit, a.production_demand_quantity, a.production_unit, a.purchase_demand, a.purchased_demand, a.non_purchased_demand, a.inventory_quantity, a.form_status, a.task_date, a.received_quantity, a.approver, a.unreceived_quantity, a.approval_date, a.creator, a.creation_time, a.modifier, a.modification_time from purchase_task_order a
+    </sql>
+
+    <select id="selectPurchaseTaskOrderList" parameterType="PurchaseTaskOrder"  resultMap="PurchaseTaskOrderResult" >
+        select a.id, a.purchase_task_id, a.production_plan_id, a.production_material_id, a.purchase_task_number, a.purchase_order_id, a.purchase_order_number, a.standard_order, a.production_order, a.material_id, a.material_type, a.material_code, a.material_description, a.material_category, a.sub_material_category, a.parent_material_code, a.product_number, a.old_bom_code, a.branch_factory, a.original_demand_quantity, a.original_unit, a.production_demand_quantity, a.production_unit, a.purchase_demand, a.purchased_demand, a.non_purchased_demand, b.inventory_quantity, a.form_status, a.task_date, a.received_quantity, a.approver, a.unreceived_quantity, a.approval_date, a.creator, a.creation_time, a.modifier, a.modification_time from purchase_task_order a
+        left join bom_main b on a.material_id = b.id
+        <where>  
+            <if test="purchaseTaskNumber != null  and purchaseTaskNumber != ''"> and a.purchase_task_number like concat('%', #{purchaseTaskNumber}, '%')</if>
+            <if test="materialCode != null  and materialCode != ''"> and a.material_code like concat('%', #{materialCode}, '%')</if>
+            <if test="materialDescription != null  and materialDescription != ''"> and a.material_description like concat('%', #{materialDescription}, '%')</if>
+            <if test="params.beginTaskDate != null and params.beginTaskDate != '' and params.endTaskDate != null and params.endTaskDate != ''"> and a.task_date between #{params.beginTaskDate} and #{params.endTaskDate}</if>
+            <if test="receivedQuantity != null "> and a.received_quantity = #{receivedQuantity}</if>
+            <if test="standardOrder != null  and standardOrder.indexOf(',') == -1"> and a.standard_order like concat('%', #{standardOrder}, '%')</if>
+            <if test="standardOrder != null  and standardOrder.indexOf(',') != -1">
+                and a.standard_order in
+                <foreach item="id" collection="multiStandardOrder" open="(" separator="," close=")">
+                    #{id}
+                </foreach>
+            </if>
+            <if test="productNumber != null  and productNumber != ''"> and a.product_number like concat('%', #{productNumber}, '%')</if>
+            <if test="unreceivedQuantity != null "> and a.unreceived_quantity = #{unreceivedQuantity}</if>
+            <if test="productionPlanId != null "> and a.production_plan_id = #{productionPlanId}</if>
+        </where>
+        order by a.id desc
+    </select>
+
+    <select id="selectPurchaseTaskOrderListByIds" parameterType="PurchaseTask"  resultMap="PurchaseTaskOrderResult" >
+        <include refid="selectPurchaseTaskOrderVo"/>
+        where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </select>
+    
+    <select id="selectPurchaseTaskOrderById" parameterType="Long" resultMap="PurchaseTaskOrderResult">
+        <include refid="selectPurchaseTaskOrderVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertPurchaseTaskOrder" parameterType="PurchaseTaskOrder" useGeneratedKeys="true" keyProperty="id">
+        insert into purchase_task_order
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="purchaseTaskId != null">purchase_task_id,</if>
+            <if test="productionPlanId != null">production_plan_id,</if>
+            <if test="productionMaterialId != null">production_material_id,</if>
+            <if test="purchaseTaskNumber != null">purchase_task_number,</if>
+            <if test="purchaseOrderId != null">purchase_order_id,</if>
+            <if test="purchaseOrderNumber != null">purchase_order_number,</if>
+            <if test="standardOrder != null">standard_order,</if>
+            <if test="productionOrder != null">production_order,</if>
+            <if test="materialId != null">material_id,</if>
+            <if test="materialType != null">material_type,</if>
+            <if test="materialCode != null">material_code,</if>
+            <if test="materialDescription != null">material_description,</if>
+            <if test="materialCategory != null">material_category,</if>
+            <if test="subMaterialCategory != null">sub_material_category,</if>
+            <if test="parentMaterialCode != null">parent_material_code,</if>
+            <if test="productNumber != null">product_number,</if>
+            <if test="oldBomCode != null">old_bom_code,</if>
+            <if test="branchFactory != null">branch_factory,</if>
+            <if test="originalDemandQuantity != null">original_demand_quantity,</if>
+            <if test="originalUnit != null">original_unit,</if>
+            <if test="productionDemandQuantity != null">production_demand_quantity,</if>
+            <if test="productionUnit != null">production_unit,</if>
+            <if test="purchaseDemand != null">purchase_demand,</if>
+            <if test="purchasedDemand != null">purchased_demand,</if>
+            <if test="nonPurchasedDemand != null">non_purchased_demand,</if>
+            <if test="inventoryQuantity != null">inventory_quantity,</if>
+            <if test="formStatus != null">form_status,</if>
+            <if test="taskDate != null">task_date,</if>
+            <if test="receivedQuantity != null">received_quantity,</if>
+            <if test="approver != null">approver,</if>
+            <if test="unreceivedQuantity != null">unreceived_quantity,</if>
+            <if test="approvalDate != null">approval_date,</if>
+            <if test="creator != null">creator,</if>
+            <if test="creationTime != null">creation_time,</if>
+            <if test="modifier != null">modifier,</if>
+            <if test="modificationTime != null">modification_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="purchaseTaskId != null">#{purchaseTaskId},</if>
+            <if test="productionPlanId != null">#{productionPlanId},</if>
+            <if test="productionMaterialId != null">#{productionMaterialId},</if>
+            <if test="purchaseTaskNumber != null">#{purchaseTaskNumber},</if>
+            <if test="purchaseOrderId != null">#{purchaseOrderId},</if>
+            <if test="purchaseOrderNumber != null">#{purchaseOrderNumber},</if>
+            <if test="standardOrder != null">#{standardOrder},</if>
+            <if test="productionOrder != null">#{productionOrder},</if>
+            <if test="materialId != null">#{materialId},</if>
+            <if test="materialType != null">#{materialType},</if>
+            <if test="materialCode != null">#{materialCode},</if>
+            <if test="materialDescription != null">#{materialDescription},</if>
+            <if test="materialCategory != null">#{materialCategory},</if>
+            <if test="subMaterialCategory != null">#{subMaterialCategory},</if>
+            <if test="parentMaterialCode != null">#{parentMaterialCode},</if>
+            <if test="productNumber != null">#{productNumber},</if>
+            <if test="oldBomCode != null">#{oldBomCode},</if>
+            <if test="branchFactory != null">#{branchFactory},</if>
+            <if test="originalDemandQuantity != null">#{originalDemandQuantity},</if>
+            <if test="originalUnit != null">#{originalUnit},</if>
+            <if test="productionDemandQuantity != null">#{productionDemandQuantity},</if>
+            <if test="productionUnit != null">#{productionUnit},</if>
+            <if test="purchaseDemand != null">#{purchaseDemand},</if>
+            <if test="purchasedDemand != null">#{purchasedDemand},</if>
+            <if test="nonPurchasedDemand != null">#{nonPurchasedDemand},</if>
+            <if test="inventoryQuantity != null">#{inventoryQuantity},</if>
+            <if test="formStatus != null">#{formStatus},</if>
+            <if test="taskDate != null">#{taskDate},</if>
+            <if test="receivedQuantity != null">#{receivedQuantity},</if>
+            <if test="approver != null">#{approver},</if>
+            <if test="unreceivedQuantity != null">#{unreceivedQuantity},</if>
+            <if test="approvalDate != null">#{approvalDate},</if>
+            <if test="creator != null">#{creator},</if>
+            <if test="creationTime != null">#{creationTime},</if>
+            <if test="modifier != null">#{modifier},</if>
+            <if test="modificationTime != null">#{modificationTime},</if>
+         </trim>
+    </insert>
+
+
+    <update id="updatePurchaseTaskOrderWithoutNullCheck" parameterType="PurchaseTaskOrder">
+        update purchase_task_order
+        <trim prefix="SET" suffixOverrides=",">
+            purchase_task_id = #{purchaseTaskId},
+            production_plan_id = #{productionPlanId},
+            production_material_id = #{productionMaterialId},
+            purchase_task_number = #{purchaseTaskNumber},
+            purchase_order_id = #{purchaseOrderId},
+            purchase_order_number = #{purchaseOrderNumber},
+            standard_order = #{standardOrder},
+            production_order = #{productionOrder},
+            material_id = #{materialId},
+            material_type = #{materialType},
+            material_code = #{materialCode},
+            material_description = #{materialDescription},
+            material_category = #{materialCategory},
+            sub_material_category = #{subMaterialCategory},
+            parent_material_code = #{parentMaterialCode},
+            product_number = #{productNumber},
+            old_bom_code = #{oldBomCode},
+            branch_factory = #{branchFactory},
+            original_demand_quantity = #{originalDemandQuantity},
+            original_unit = #{originalUnit},
+            production_demand_quantity = #{productionDemandQuantity},
+            production_unit = #{productionUnit},
+            purchase_demand = #{purchaseDemand},
+            purchased_demand = #{purchasedDemand},
+            non_purchased_demand = #{nonPurchasedDemand},
+            inventory_quantity = #{inventoryQuantity},
+            form_status = #{formStatus},
+            task_date = #{taskDate},
+            received_quantity = #{receivedQuantity},
+            approver = #{approver},
+            unreceived_quantity = #{unreceivedQuantity},
+            approval_date = #{approvalDate},
+            modifier = #{modifier},
+            modification_time = #{modificationTime},
+        </trim>
+        where id = #{id}
+    </update>
+
+    <update id="updatePurchaseTaskOrder" parameterType="PurchaseTaskOrder">
+        update purchase_task_order
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="purchaseTaskId != null">purchase_task_id = #{purchaseTaskId},</if>
+            <if test="productionPlanId != null">production_plan_id = #{productionPlanId},</if>
+            <if test="productionMaterialId != null">production_material_id = #{productionMaterialId},</if>
+            <if test="purchaseTaskNumber != null">purchase_task_number = #{purchaseTaskNumber},</if>
+            <if test="purchaseOrderId != null">purchase_order_id = #{purchaseOrderId},</if>
+            <if test="purchaseOrderNumber != null">purchase_order_number = #{purchaseOrderNumber},</if>
+            <if test="standardOrder != null">standard_order = #{standardOrder},</if>
+            <if test="productionOrder != null">production_order = #{productionOrder},</if>
+            <if test="materialId != null">material_id = #{materialId},</if>
+            <if test="materialType != null">material_type = #{materialType},</if>
+            <if test="materialCode != null">material_code = #{materialCode},</if>
+            <if test="materialDescription != null">material_description = #{materialDescription},</if>
+            <if test="materialCategory != null">material_category = #{materialCategory},</if>
+            <if test="subMaterialCategory != null">sub_material_category = #{subMaterialCategory},</if>
+            <if test="parentMaterialCode != null">parent_material_code = #{parentMaterialCode},</if>
+            <if test="productNumber != null">product_number = #{productNumber},</if>
+            <if test="oldBomCode != null">old_bom_code = #{oldBomCode},</if>
+            <if test="branchFactory != null">branch_factory = #{branchFactory},</if>
+            <if test="originalDemandQuantity != null">original_demand_quantity = #{originalDemandQuantity},</if>
+            <if test="originalUnit != null">original_unit = #{originalUnit},</if>
+            <if test="productionDemandQuantity != null">production_demand_quantity = #{productionDemandQuantity},</if>
+            <if test="productionUnit != null">production_unit = #{productionUnit},</if>
+            <if test="purchaseDemand != null">purchase_demand = #{purchaseDemand},</if>
+            <if test="purchasedDemand != null">purchased_demand = #{purchasedDemand},</if>
+            <if test="nonPurchasedDemand != null">non_purchased_demand = #{nonPurchasedDemand},</if>
+            <if test="inventoryQuantity != null">inventory_quantity = #{inventoryQuantity},</if>
+            <if test="formStatus != null">form_status = #{formStatus},</if>
+            <if test="taskDate != null">task_date = #{taskDate},</if>
+            <if test="receivedQuantity != null">received_quantity = #{receivedQuantity},</if>
+            <if test="approver != null">approver = #{approver},</if>
+            <if test="unreceivedQuantity != null">unreceived_quantity = #{unreceivedQuantity},</if>
+            <if test="approvalDate != null">approval_date = #{approvalDate},</if>
+            <if test="creator != null">creator = #{creator},</if>
+            <if test="creationTime != null">creation_time = #{creationTime},</if>
+            <if test="modifier != null">modifier = #{modifier},</if>
+            <if test="modificationTime != null">modification_time = #{modificationTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deletePurchaseTaskOrderById" parameterType="Long">
+        delete from purchase_task_order where id = #{id}
+    </delete>
+
+    <delete id="deletePurchaseTaskOrderByProductionPlanId" parameterType="Long">
+        delete from purchase_task_order where production_plan_id = #{productionPlanId}
+    </delete>
+
+    <delete id="deletePurchaseTaskOrderByIds" parameterType="String">
+        delete from purchase_task_order where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <select id="existsByPurchaseTaskId" resultType="int">
+        SELECT COUNT(*)
+        FROM purchase_task_order
+        WHERE purchase_task_id = #{purchaseTaskId}
+    </select>
+
+</mapper>

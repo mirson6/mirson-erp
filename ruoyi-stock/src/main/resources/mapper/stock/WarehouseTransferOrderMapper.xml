@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.stock.mapper.WarehouseTransferOrderMapper">
+
+    <resultMap type="WarehouseTransferOrder" id="WarehouseTransferOrderResult">
+        <result property="id"    column="id"    />
+        <result property="warehouseTransferOrderNumber"    column="warehouse_transfer_order_number"    />
+        <result property="documentDate"    column="document_date"    />
+        <result property="outFactory"    column="out_factory"    />
+        <result property="inFactory"    column="in_factory"    />
+        <result property="outWarehouseCode"    column="out_warehouse_code"    />
+        <result property="outWarehouseName"    column="out_warehouse_name"    />
+        <result property="inWarehouseCode"    column="in_warehouse_code"    />
+        <result property="inWarehouseName"    column="in_warehouse_name"    />
+        <result property="materialSpecification"    column="material_specification"    />
+        <result property="loadingQuantity"    column="loading_quantity"    />
+        <result property="remarks"    column="remarks"    />
+        <result property="formStatus"    column="form_status"    />
+        <result property="approver"    column="approver"    />
+        <result property="approvalDate"    column="approval_date"    />
+        <result property="creator"    column="creator"    />
+        <result property="creationTime"    column="creation_time"    />
+        <result property="modifier"    column="modifier"    />
+        <result property="modificationTime"    column="modification_time"    />
+    </resultMap>
+
+    <resultMap id="WarehouseTransferOrderWarehouseTransferOrderDetailsResult" type="WarehouseTransferOrder" extends="WarehouseTransferOrderResult">
+        <collection property="warehouseTransferOrderDetailsList" notNullColumn="sub_id" javaType="java.util.List" resultMap="WarehouseTransferOrderDetailsResult" />
+    </resultMap>
+
+    <resultMap type="WarehouseTransferOrderDetails" id="WarehouseTransferOrderDetailsResult">
+        <result property="id"    column="sub_id"    />
+        <result property="warehouseTransferOrderId"    column="sub_warehouse_transfer_order_id"    />
+        <result property="warehouseTransferOrderNumber"    column="sub_warehouse_transfer_order_number"    />
+        <result property="materialId"    column="sub_material_id"    />
+        <result property="materialCode"    column="sub_material_code"    />
+        <result property="materialDescription"    column="sub_material_description"    />
+        <result property="materialType"    column="sub_material_type"    />
+        <result property="materialCategory"    column="sub_material_category"    />
+        <result property="inventoryQuantity"    column="sub_inventory_quantity"    />
+        <result property="outQuantity"    column="sub_out_quantity"    />
+        <result property="inQuantity"    column="sub_in_quantity"    />
+        <result property="unit"    column="sub_unit"    />
+        <result property="conversionQuantity"    column="sub_conversion_quantity"    />
+        <result property="conversionUnit"    column="sub_conversion_unit"    />
+        <result property="outboundPerson"    column="sub_outbound_person"    />
+        <result property="outboundDate"    column="sub_outbound_date"    />
+        <result property="conversionDescription"    column="sub_conversion_description"    />
+        <result property="formStatus"    column="sub_form_status"    />
+        <result property="remarks"    column="sub_remarks"    />
+        <result property="transferUnitPrice"    column="sub_transfer_unit_price"    />
+        <result property="transferAmount"    column="sub_transfer_amount"    />
+        <result property="creator"    column="sub_creator"    />
+        <result property="creationTime"    column="sub_creation_time"    />
+        <result property="modifier"    column="sub_modifier"    />
+        <result property="modificationTime"    column="sub_modification_time"    />
+    </resultMap>
+
+    <sql id="selectWarehouseTransferOrderVo">
+        select a.id, a.warehouse_transfer_order_number, a.document_date, a.out_factory, a.in_factory, a.out_warehouse_code, a.out_warehouse_name, a.in_warehouse_code, a.in_warehouse_name, a.material_specification, a.loading_quantity, a.remarks, a.form_status, a.approver, a.approval_date, a.creator, a.creation_time, a.modifier, a.modification_time , b.id as sub_id from warehouse_transfer_order a left join warehouse_transfer_order_details b on b.warehouse_transfer_order_id = a.id
+    </sql>
+
+    <select id="selectWarehouseTransferOrderList" parameterType="WarehouseTransferOrder"  resultMap="WarehouseTransferOrderWarehouseTransferOrderDetailsResult" >
+        <include refid="selectWarehouseTransferOrderVo"/>
+        <where>
+            <if test="warehouseTransferOrderNumber != null  and warehouseTransferOrderNumber != ''"> and a.warehouse_transfer_order_number like concat('%', #{warehouseTransferOrderNumber}, '%')</if>
+            <if test="params.beginDocumentDate != null and params.beginDocumentDate != '' and params.endDocumentDate != null and params.endDocumentDate != ''"> and a.document_date between #{params.beginDocumentDate} and #{params.endDocumentDate}</if>
+            <if test="outFactory != null  and outFactory != ''"> and a.out_factory = #{outFactory}</if>
+            <if test="inFactory != null  and inFactory != ''"> and a.in_factory = #{inFactory}</if>
+            <if test="outWarehouseCode != null  and outWarehouseCode != ''"> and a.out_warehouse_code = #{outWarehouseCode}</if>
+            <if test="outWarehouseName != null  and outWarehouseName != ''"> and a.out_warehouse_name = #{outWarehouseName}</if>
+            <if test="formStatus != null  and formStatus != ''"> and a.form_status = #{formStatus}</if>
+        </where>
+        order by a.id desc
+    </select>
+
+    <select id="selectWarehouseTransferOrderById" parameterType="Long" resultMap="WarehouseTransferOrderWarehouseTransferOrderDetailsResult">
+        select a.id, a.warehouse_transfer_order_number, a.document_date, a.out_factory, a.in_factory, a.out_warehouse_code, a.out_warehouse_name, a.in_warehouse_code, a.in_warehouse_name, a.material_specification, a.loading_quantity, a.remarks, a.form_status, a.approver, a.approval_date, a.creator, a.creation_time, a.modifier, a.modification_time,
+               b.id as sub_id, b.warehouse_transfer_order_id as sub_warehouse_transfer_order_id, b.warehouse_transfer_order_number as sub_warehouse_transfer_order_number, b.material_id as sub_material_id, b.material_code as sub_material_code, b.material_description as sub_material_description, b.material_type as sub_material_type, b.material_category as sub_material_category, b.inventory_quantity as sub_inventory_quantity, b.out_quantity as sub_out_quantity, b.in_quantity as sub_in_quantity, b.unit as sub_unit, b.conversion_quantity as sub_conversion_quantity, b.conversion_unit as sub_conversion_unit, b.outbound_person as sub_outbound_person, b.outbound_date as sub_outbound_date, b.conversion_description as sub_conversion_description, b.form_status as sub_form_status, b.remarks as sub_remarks,
+               b.transfer_unit_price as sub_transfer_unit_price, b.transfer_amount as sub_transfer_amount, b.creator as sub_creator, b.creation_time as sub_creation_time, b.modifier as sub_modifier, b.modification_time as sub_modification_time
+        from warehouse_transfer_order a
+                 left join warehouse_transfer_order_details b on b.warehouse_transfer_order_id = a.id
+        where a.id = #{id}
+    </select>
+
+    <insert id="insertWarehouseTransferOrder" parameterType="WarehouseTransferOrder" useGeneratedKeys="true" keyProperty="id">
+        insert into warehouse_transfer_order
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="warehouseTransferOrderNumber != null">warehouse_transfer_order_number,</if>
+            <if test="documentDate != null">document_date,</if>
+            <if test="outFactory != null">out_factory,</if>
+            <if test="inFactory != null">in_factory,</if>
+            <if test="outWarehouseCode != null">out_warehouse_code,</if>
+            <if test="outWarehouseName != null">out_warehouse_name,</if>
+            <if test="inWarehouseCode != null">in_warehouse_code,</if>
+            <if test="inWarehouseName != null">in_warehouse_name,</if>
+            <if test="materialSpecification != null">material_specification,</if>
+            <if test="loadingQuantity != null">loading_quantity,</if>
+            <if test="remarks != null">remarks,</if>
+            <if test="formStatus != null">form_status,</if>
+            <if test="approver != null">approver,</if>
+            <if test="approvalDate != null">approval_date,</if>
+            <if test="creator != null">creator,</if>
+            <if test="creationTime != null">creation_time,</if>
+            <if test="modifier != null">modifier,</if>
+            <if test="modificationTime != null">modification_time,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="warehouseTransferOrderNumber != null">#{warehouseTransferOrderNumber},</if>
+            <if test="documentDate != null">#{documentDate},</if>
+            <if test="outFactory != null">#{outFactory},</if>
+            <if test="inFactory != null">#{inFactory},</if>
+            <if test="outWarehouseCode != null">#{outWarehouseCode},</if>
+            <if test="outWarehouseName != null">#{outWarehouseName},</if>
+            <if test="inWarehouseCode != null">#{inWarehouseCode},</if>
+            <if test="inWarehouseName != null">#{inWarehouseName},</if>
+            <if test="materialSpecification != null">#{materialSpecification},</if>
+            <if test="loadingQuantity != null">#{loadingQuantity},</if>
+            <if test="remarks != null">#{remarks},</if>
+            <if test="formStatus != null">#{formStatus},</if>
+            <if test="approver != null">#{approver},</if>
+            <if test="approvalDate != null">#{approvalDate},</if>
+            <if test="creator != null">#{creator},</if>
+            <if test="creationTime != null">#{creationTime},</if>
+            <if test="modifier != null">#{modifier},</if>
+            <if test="modificationTime != null">#{modificationTime},</if>
+        </trim>
+    </insert>
+
+
+    <update id="updateWarehouseTransferOrderWithoutNullCheck" parameterType="WarehouseTransferOrder">
+        update warehouse_transfer_order
+        <trim prefix="SET" suffixOverrides=",">
+            warehouse_transfer_order_number = #{warehouseTransferOrderNumber},
+            document_date = #{documentDate},
+            out_factory = #{outFactory},
+            in_factory = #{inFactory},
+            out_warehouse_code = #{outWarehouseCode},
+            out_warehouse_name = #{outWarehouseName},
+            in_warehouse_code = #{inWarehouseCode},
+            in_warehouse_name = #{inWarehouseName},
+            material_specification = #{materialSpecification},
+            loading_quantity = #{loadingQuantity},
+            remarks = #{remarks},
+            form_status = #{formStatus},
+            approver = #{approver},
+            approval_date = #{approvalDate},
+            modifier = #{modifier},
+            modification_time = #{modificationTime},
+        </trim>
+        where id = #{id}
+    </update>
+
+    <update id="updateWarehouseTransferOrder" parameterType="WarehouseTransferOrder">
+        update warehouse_transfer_order
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="warehouseTransferOrderNumber != null">warehouse_transfer_order_number = #{warehouseTransferOrderNumber},</if>
+            <if test="documentDate != null">document_date = #{documentDate},</if>
+            <if test="outFactory != null">out_factory = #{outFactory},</if>
+            <if test="inFactory != null">in_factory = #{inFactory},</if>
+            <if test="outWarehouseCode != null">out_warehouse_code = #{outWarehouseCode},</if>
+            <if test="outWarehouseName != null">out_warehouse_name = #{outWarehouseName},</if>
+            <if test="inWarehouseCode != null">in_warehouse_code = #{inWarehouseCode},</if>
+            <if test="inWarehouseName != null">in_warehouse_name = #{inWarehouseName},</if>
+            <if test="materialSpecification != null">material_specification = #{materialSpecification},</if>
+            <if test="loadingQuantity != null">loading_quantity = #{loadingQuantity},</if>
+            <if test="remarks != null">remarks = #{remarks},</if>
+            <if test="formStatus != null">form_status = #{formStatus},</if>
+            <if test="approver != null">approver = #{approver},</if>
+            <if test="approvalDate != null">approval_date = #{approvalDate},</if>
+            <if test="creator != null">creator = #{creator},</if>
+            <if test="creationTime != null">creation_time = #{creationTime},</if>
+            <if test="modifier != null">modifier = #{modifier},</if>
+            <if test="modificationTime != null">modification_time = #{modificationTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteWarehouseTransferOrderById" parameterType="Long">
+        delete from warehouse_transfer_order where id = #{id}
+    </delete>
+
+    <delete id="deleteWarehouseTransferOrderByIds" parameterType="String">
+        delete from warehouse_transfer_order where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <delete id="deleteWarehouseTransferOrderDetailsByWarehouseTransferOrderIds" parameterType="String">
+        delete from warehouse_transfer_order_details where warehouse_transfer_order_id in
+        <foreach item="warehouseTransferOrderId" collection="array" open="(" separator="," close=")">
+            #{warehouseTransferOrderId}
+        </foreach>
+    </delete>
+
+    <delete id="deleteWarehouseTransferOrderDetailsByWarehouseTransferOrderId" parameterType="Long">
+        delete from warehouse_transfer_order_details where warehouse_transfer_order_id = #{warehouseTransferOrderId}
+    </delete>
+
+    <insert id="batchWarehouseTransferOrderDetails">
+        insert into warehouse_transfer_order_details( id, warehouse_transfer_order_id, warehouse_transfer_order_number, material_id, material_code, material_description, material_type, material_category, inventory_quantity, out_quantity, in_quantity, unit, conversion_quantity, conversion_unit, outbound_person, outbound_date, conversion_description, form_status, remarks, transfer_unit_price, transfer_amount,  creator, creation_time, modifier, modification_time) values
+        <foreach item="item" index="index" collection="list" separator=",">
+            ( #{item.id}, #{item.warehouseTransferOrderId}, #{item.warehouseTransferOrderNumber}, #{item.materialId}, #{item.materialCode}, #{item.materialDescription}, #{item.materialType}, #{item.materialCategory}, #{item.inventoryQuantity}, #{item.outQuantity}, #{item.inQuantity}, #{item.unit}, #{item.conversionQuantity}, #{item.conversionUnit}, #{item.outboundPerson}, #{item.outboundDate}, #{item.conversionDescription}, #{item.formStatus}, #{item.remarks},  #{item.transferUnitPrice},  #{item.transferAmount}, #{item.creator}, #{item.creationTime}, #{item.modifier}, #{item.modificationTime})
+        </foreach>
+    </insert>
+
+    <update id="updateWarehouseTransferOrderDetails" parameterType="WarehouseTransferOrderDetails">
+        update warehouse_transfer_order_details
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="warehouseTransferOrderId != null">warehouse_transfer_order_id = #{warehouseTransferOrderId},</if>
+            <if test="warehouseTransferOrderNumber != null">warehouse_transfer_order_number = #{warehouseTransferOrderNumber},</if>
+            <if test="materialId != null">material_id = #{materialId},</if>
+            <if test="materialCode != null">material_code = #{materialCode},</if>
+            <if test="materialDescription != null">material_description = #{materialDescription},</if>
+            <if test="materialType != null">material_type = #{materialType},</if>
+            <if test="materialCategory != null">material_category = #{materialCategory},</if>
+            <if test="inventoryQuantity != null">inventory_quantity = #{inventoryQuantity},</if>
+            <if test="outQuantity != null">out_quantity = #{outQuantity},</if>
+            <if test="inQuantity != null">in_quantity = #{inQuantity},</if>
+            <if test="unit != null">unit = #{unit},</if>
+            <if test="conversionQuantity != null">conversion_quantity = #{conversionQuantity},</if>
+            <if test="conversionUnit != null">conversion_unit = #{conversionUnit},</if>
+            <if test="outboundPerson != null">outbound_person = #{outboundPerson},</if>
+            <if test="outboundDate != null">outbound_date = #{outboundDate},</if>
+            <if test="conversionDescription != null">conversion_description = #{conversionDescription},</if>
+            <if test="formStatus != null">form_status = #{formStatus},</if>
+            <if test="remarks != null">remarks = #{remarks},</if>
+            <if test="transferUnitPrice != null">transfer_unit_price = #{transferUnitPrice},</if>
+            <if test="transferAmount != null">transfer_amount = #{transferAmount},</if>
+            <if test="creator != null">creator = #{creator},</if>
+            <if test="creationTime != null">creation_time = #{creationTime},</if>
+            <if test="modifier != null">modifier = #{modifier},</if>
+            <if test="modificationTime != null">modification_time = #{modificationTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+</mapper>

@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.stock.mapper.OutsourcingPaymentDeductionDetailMapper">
+    
+    <resultMap type="OutsourcingPaymentDeductionDetail" id="OutsourcingPaymentDeductionDetailResult">
+        <result property="id"    column="id"    />
+        <result property="outsourcingPaymentBillId"    column="outsourcing_payment_bill_id"    />
+        <result property="outsourcingProcessingOrdersId"    column="outsourcing_processing_orders_id"    />
+        <result property="outsourcingOrderNumber"    column="outsourcing_order_number"    />
+        <result property="deductionType"    column="deduction_type"    />
+        <result property="deductionAmount"    column="deduction_amount"    />
+        <result property="deductionDescription"    column="deduction_description"    />
+        <result property="formStatus"    column="form_status"    />
+        <result property="creator"    column="creator"    />
+        <result property="creationTime"    column="creation_time"    />
+        <result property="modifier"    column="modifier"    />
+        <result property="modificationTime"    column="modification_time"    />
+    </resultMap>
+
+    <sql id="selectOutsourcingPaymentDeductionDetailVo">
+         select a.id, a.outsourcing_payment_bill_id, a.outsourcing_processing_orders_id, a.outsourcing_order_number, a.deduction_type, a.deduction_amount, a.deduction_description, a.form_status, a.creator, a.creation_time, a.modifier, a.modification_time from outsourcing_payment_deduction_detail a
+    </sql>
+
+    <select id="selectOutsourcingPaymentDeductionDetailList" parameterType="OutsourcingPaymentDeductionDetail"  resultMap="OutsourcingPaymentDeductionDetailResult" >
+        <include refid="selectOutsourcingPaymentDeductionDetailVo"/>
+        <where>  
+            <if test="outsourcingPaymentBillId != null "> and a.outsourcing_payment_bill_id = #{outsourcingPaymentBillId}</if>
+            <if test="outsourcingProcessingOrdersId != null "> and a.outsourcing_processing_orders_id = #{outsourcingProcessingOrdersId}</if>
+            <if test="outsourcingOrderNumber != null  and outsourcingOrderNumber != ''"> and a.outsourcing_order_number = #{outsourcingOrderNumber}</if>
+            <if test="deductionType != null  and deductionType != ''"> and a.deduction_type = #{deductionType}</if>
+            <if test="deductionAmount != null "> and a.deduction_amount = #{deductionAmount}</if>
+            <if test="deductionDescription != null  and deductionDescription != ''"> and a.deduction_description = #{deductionDescription}</if>
+            <if test="formStatus != null  and formStatus != ''"> and a.form_status = #{formStatus}</if>
+            <if test="creator != null  and creator != ''"> and a.creator = #{creator}</if>
+            <if test="creationTime != null "> and a.creation_time = #{creationTime}</if>
+            <if test="modifier != null  and modifier != ''"> and a.modifier = #{modifier}</if>
+            <if test="modificationTime != null "> and a.modification_time = #{modificationTime}</if>
+        </where>
+        order by a.id desc
+    </select>
+    
+    <select id="selectOutsourcingPaymentDeductionDetailById" parameterType="Long" resultMap="OutsourcingPaymentDeductionDetailResult">
+        <include refid="selectOutsourcingPaymentDeductionDetailVo"/>
+        where id = #{id}
+    </select>
+
+    <select id="selectOutsourcingPaymentDeductionDetailByOutsourcingPaymentBillId" parameterType="Long" resultMap="OutsourcingPaymentDeductionDetailResult">
+        <include refid="selectOutsourcingPaymentDeductionDetailVo"/>
+        where outsourcing_payment_bill_id = #{outsourcingPaymentBillId}
+    </select>
+        
+    <insert id="insertOutsourcingPaymentDeductionDetail" parameterType="OutsourcingPaymentDeductionDetail" useGeneratedKeys="true" keyProperty="id">
+        insert into outsourcing_payment_deduction_detail
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="outsourcingPaymentBillId != null">outsourcing_payment_bill_id,</if>
+            <if test="outsourcingProcessingOrdersId != null">outsourcing_processing_orders_id,</if>
+            <if test="outsourcingOrderNumber != null">outsourcing_order_number,</if>
+            <if test="deductionType != null">deduction_type,</if>
+            <if test="deductionAmount != null">deduction_amount,</if>
+            <if test="deductionDescription != null">deduction_description,</if>
+            <if test="formStatus != null">form_status,</if>
+            <if test="creator != null">creator,</if>
+            <if test="creationTime != null">creation_time,</if>
+            <if test="modifier != null">modifier,</if>
+            <if test="modificationTime != null">modification_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="outsourcingPaymentBillId != null">#{outsourcingPaymentBillId},</if>
+            <if test="outsourcingProcessingOrdersId != null">#{outsourcingProcessingOrdersId},</if>
+            <if test="outsourcingOrderNumber != null">#{outsourcingOrderNumber},</if>
+            <if test="deductionType != null">#{deductionType},</if>
+            <if test="deductionAmount != null">#{deductionAmount},</if>
+            <if test="deductionDescription != null">#{deductionDescription},</if>
+            <if test="formStatus != null">#{formStatus},</if>
+            <if test="creator != null">#{creator},</if>
+            <if test="creationTime != null">#{creationTime},</if>
+            <if test="modifier != null">#{modifier},</if>
+            <if test="modificationTime != null">#{modificationTime},</if>
+         </trim>
+    </insert>
+
+
+    <update id="updateOutsourcingPaymentDeductionDetailWithoutNullCheck" parameterType="OutsourcingPaymentDeductionDetail">
+        update outsourcing_payment_deduction_detail
+        <trim prefix="SET" suffixOverrides=",">
+                outsourcing_payment_bill_id = #{outsourcingPaymentBillId},
+                outsourcing_processing_orders_id = #{outsourcingProcessingOrdersId},
+                outsourcing_order_number = #{outsourcingOrderNumber},
+                deduction_type = #{deductionType},
+                deduction_amount = #{deductionAmount},
+                deduction_description = #{deductionDescription},
+                form_status = #{formStatus},
+                modifier = #{modifier},
+                modification_time = #{modificationTime},
+        </trim>
+        where id = #{id}
+    </update>
+
+    <update id="updateOutsourcingPaymentDeductionDetail" parameterType="OutsourcingPaymentDeductionDetail">
+        update outsourcing_payment_deduction_detail
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="outsourcingPaymentBillId != null">outsourcing_payment_bill_id = #{outsourcingPaymentBillId},</if>
+            <if test="outsourcingProcessingOrdersId != null">outsourcing_processing_orders_id = #{outsourcingProcessingOrdersId},</if>
+            <if test="outsourcingOrderNumber != null">outsourcing_order_number = #{outsourcingOrderNumber},</if>
+            <if test="deductionType != null">deduction_type = #{deductionType},</if>
+            <if test="deductionAmount != null">deduction_amount = #{deductionAmount},</if>
+            <if test="deductionDescription != null">deduction_description = #{deductionDescription},</if>
+            <if test="formStatus != null">form_status = #{formStatus},</if>
+            <if test="creator != null">creator = #{creator},</if>
+            <if test="creationTime != null">creation_time = #{creationTime},</if>
+            <if test="modifier != null">modifier = #{modifier},</if>
+            <if test="modificationTime != null">modification_time = #{modificationTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteOutsourcingPaymentDeductionDetailById" parameterType="Long">
+        delete from outsourcing_payment_deduction_detail where id = #{id}
+    </delete>
+
+    <delete id="deleteOutsourcingPaymentDeductionDetailByIds" parameterType="String">
+        delete from outsourcing_payment_deduction_detail where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.stock.mapper.SupplierInfoMapper">
+    
+    <resultMap type="SupplierInfo" id="SupplierInfoResult">
+        <result property="id"    column="id"    />
+        <result property="supplierCode"    column="supplier_code"    />
+        <result property="supplierName"    column="supplier_name"    />
+        <result property="supplierShortName"    column="supplier_short_name"    />
+        <result property="supplierCategory"    column="supplier_category"    />
+        <result property="supplierLevel"    column="supplier_level"    />
+        <result property="purchaserId"    column="purchaser_id"    />
+        <result property="purchaser"    column="purchaser"    />
+        <result property="taxRate"    column="tax_rate"    />
+        <result property="tradeTerms"    column="trade_terms"    />
+        <result property="paymentMethod"    column="payment_method"    />
+        <result property="settlementFlag"    column="settlement_flag"    />
+        <result property="currency"    column="currency"    />
+        <result property="bankOfDepositPrimary"    column="bank_of_deposit_primary"    />
+        <result property="accountNamePrimary"    column="account_name_primary"    />
+        <result property="accountNumberPrimary"    column="account_number_primary"    />
+        <result property="contactPerson"    column="contact_person"    />
+        <result property="contactPosition"    column="contact_position"    />
+        <result property="contactPhone"    column="contact_phone"    />
+        <result property="contactEmail"    column="contact_email"    />
+        <result property="contactAddress"    column="contact_address"    />
+        <result property="otherContactInfo"    column="other_contact_info"    />
+        <result property="remark"    column="remark"    />
+        <result property="documentStatus"    column="document_status"    />
+        <result property="supplierStatus"    column="supplier_status"    />
+        <result property="approvalDate"    column="approval_date"    />
+        <result property="salesRange"    column="sales_range"    />
+        <result property="approver"    column="approver"    />
+        <result property="creator"    column="creator"    />
+        <result property="creationTime"    column="creation_time"    />
+        <result property="modifier"    column="modifier"    />
+        <result property="modificationTime"    column="modification_time"    />
+    </resultMap>
+
+    <sql id="selectSupplierInfoVo">
+        select a.id, a.supplier_code, a.supplier_name, a.supplier_short_name, a.supplier_category, a.supplier_level, a.purchaser_id, a.purchaser, a.tax_rate, a.trade_terms, a.payment_method, a.settlement_flag, a.currency, a.bank_of_deposit_primary, a.account_name_primary, a.account_number_primary, a.contact_person, a.contact_position, a.contact_phone, a.contact_email, a.contact_address, a.other_contact_info, a.remark, a.document_status, a.supplier_status, a.approval_date, a.sales_range, a.approver, a.creator, a.creation_time, a.modifier, a.modification_time from supplier_info a
+    </sql>
+
+    <select id="selectSupplierInfoList" parameterType="SupplierInfo"  resultMap="SupplierInfoResult" >
+        <include refid="selectSupplierInfoVo"/>
+        <where>  
+            <if test="id != null "> and a.id = #{id}</if>
+            <if test="supplierCode != null  and supplierCode != ''"> and a.supplier_code like concat('%', #{supplierCode}, '%')</if>
+            <if test="supplierName != null  and supplierName != ''"> and a.supplier_name like concat('%', #{supplierName}, '%')</if>
+            <if test="supplierShortName != null  and supplierShortName != ''"> and a.supplier_short_name like concat('%', #{supplierShortName}, '%')</if>
+            <if test="supplierCategory != null  and supplierCategory != ''"> and a.supplier_category = #{supplierCategory}</if>
+            <if test="supplierLevel != null  and supplierLevel != ''"> and a.supplier_level = #{supplierLevel}</if>
+            <if test="purchaserId != null  and purchaserId != ''"> and a.purchaser_id = #{purchaserId}</if>
+            <if test="purchaser != null  and purchaser != ''"> and a.purchaser like concat('%', #{purchaser}, '%')</if>
+            <if test="taxRate != null "> and a.tax_rate = #{taxRate}</if>
+            <if test="tradeTerms != null  and tradeTerms != ''"> and a.trade_terms = #{tradeTerms}</if>
+            <if test="paymentMethod != null  and paymentMethod != ''"> and a.payment_method = #{paymentMethod}</if>
+            <if test="currency != null  and currency != ''"> and a.currency = #{currency}</if>
+            <if test="bankOfDepositPrimary != null  and bankOfDepositPrimary != ''"> and a.bank_of_deposit_primary = #{bankOfDepositPrimary}</if>
+            <if test="accountNamePrimary != null  and accountNamePrimary != ''"> and a.account_name_primary = #{accountNamePrimary}</if>
+            <if test="accountNumberPrimary != null  and accountNumberPrimary != ''"> and a.account_number_primary = #{accountNumberPrimary}</if>
+            <if test="contactPerson != null  and contactPerson != ''"> and a.contact_person = #{contactPerson}</if>
+            <if test="contactPosition != null  and contactPosition != ''"> and a.contact_position = #{contactPosition}</if>
+            <if test="contactPhone != null  and contactPhone != ''"> and a.contact_phone = #{contactPhone}</if>
+            <if test="contactEmail != null  and contactEmail != ''"> and a.contact_email = #{contactEmail}</if>
+            <if test="contactAddress != null  and contactAddress != ''"> and a.contact_address = #{contactAddress}</if>
+            <if test="otherContactInfo != null  and otherContactInfo != ''"> and a.other_contact_info = #{otherContactInfo}</if>
+            <if test="remark != null  and remark != ''"> and a.remark = #{remark}</if>
+            <if test="documentStatus != null  and documentStatus != ''"> and a.document_status = #{documentStatus}</if>
+            <if test="approvalDate != null "> and a.approval_date = #{approvalDate}</if>
+            <if test="approver != null  and approver != ''"> and a.approver = #{approver}</if>
+            <if test="creator != null  and creator != ''"> and a.creator = #{creator}</if>
+            <if test="creationTime != null "> and a.creation_time = #{creationTime}</if>
+            <if test="modifier != null  and modifier != ''"> and a.modifier = #{modifier}</if>
+            <if test="modificationTime != null "> and a.modification_time = #{modificationTime}</if>
+        </where>
+    </select>
+    
+    <select id="selectSupplierInfoById" parameterType="Long" resultMap="SupplierInfoResult">
+        <include refid="selectSupplierInfoVo"/>
+        where id = #{id}
+    </select>
+
+    <select id="selectSupplierInfoByCode" parameterType="String" resultMap="SupplierInfoResult">
+        <include refid="selectSupplierInfoVo"/>
+        where supplier_code = #{supplierCode}
+    </select>
+
+    <select id="selectSupplierInfoByName" parameterType="String" resultMap="SupplierInfoResult">
+        <include refid="selectSupplierInfoVo"/>
+        where supplier_name = #{supplierName}
+        limit 1
+    </select>
+
+    <select id="selectSupplierInfoBySupplierCodes" parameterType="Long" resultMap="SupplierInfoResult">
+        <include refid="selectSupplierInfoVo"/>
+        where supplier_code in
+        <foreach item="supplierCode" collection="list" open="(" separator="," close=")">
+            #{supplierCode}
+        </foreach>
+    </select>
+
+    <insert id="insertSupplierInfo" parameterType="SupplierInfo" useGeneratedKeys="true" keyProperty="id">
+        insert into supplier_info
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="supplierCode != null">supplier_code,</if>
+            <if test="supplierName != null">supplier_name,</if>
+            <if test="supplierShortName != null">supplier_short_name,</if>
+            <if test="supplierCategory != null">supplier_category,</if>
+            <if test="supplierLevel != null">supplier_level,</if>
+            <if test="purchaserId != null">purchaser_id,</if>
+            <if test="purchaser != null">purchaser,</if>
+            <if test="taxRate != null">tax_rate,</if>
+            <if test="tradeTerms != null">trade_terms,</if>
+            <if test="paymentMethod != null">payment_method,</if>
+            <if test="settlementFlag != null">settlement_flag,</if>
+            <if test="currency != null">currency,</if>
+            <if test="bankOfDepositPrimary != null">bank_of_deposit_primary,</if>
+            <if test="accountNamePrimary != null">account_name_primary,</if>
+            <if test="accountNumberPrimary != null">account_number_primary,</if>
+            <if test="contactPerson != null">contact_person,</if>
+            <if test="contactPosition != null">contact_position,</if>
+            <if test="contactPhone != null">contact_phone,</if>
+            <if test="contactEmail != null">contact_email,</if>
+            <if test="contactAddress != null">contact_address,</if>
+            <if test="otherContactInfo != null">other_contact_info,</if>
+            <if test="remark != null">remark,</if>
+            <if test="documentStatus != null">document_status,</if>
+            <if test="supplierStatus != null">supplier_status,</if>
+            <if test="approvalDate != null">approval_date,</if>
+            <if test="salesRange != null">sales_range,</if>
+            <if test="approver != null">approver,</if>
+            <if test="creator != null">creator,</if>
+            <if test="creationTime != null">creation_time,</if>
+            <if test="modifier != null">modifier,</if>
+            <if test="modificationTime != null">modification_time,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="supplierCode != null">#{supplierCode},</if>
+            <if test="supplierName != null">#{supplierName},</if>
+            <if test="supplierShortName != null">#{supplierShortName},</if>
+            <if test="supplierCategory != null">#{supplierCategory},</if>
+            <if test="supplierLevel != null">#{supplierLevel},</if>
+            <if test="purchaserId != null">#{purchaserId},</if>
+            <if test="purchaser != null">#{purchaser},</if>
+            <if test="taxRate != null">#{taxRate},</if>
+            <if test="tradeTerms != null">#{tradeTerms},</if>
+            <if test="paymentMethod != null">#{paymentMethod},</if>
+            <if test="settlementFlag != null">#{settlementFlag},</if>
+            <if test="currency != null">#{currency},</if>
+            <if test="bankOfDepositPrimary != null">#{bankOfDepositPrimary},</if>
+            <if test="accountNamePrimary != null">#{accountNamePrimary},</if>
+            <if test="accountNumberPrimary != null">#{accountNumberPrimary},</if>
+            <if test="contactPerson != null">#{contactPerson},</if>
+            <if test="contactPosition != null">#{contactPosition},</if>
+            <if test="contactPhone != null">#{contactPhone},</if>
+            <if test="contactEmail != null">#{contactEmail},</if>
+            <if test="contactAddress != null">#{contactAddress},</if>
+            <if test="otherContactInfo != null">#{otherContactInfo},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="documentStatus != null">#{documentStatus},</if>
+            <if test="supplierStatus != null">#{supplierStatus},</if>
+            <if test="approvalDate != null">#{approvalDate},</if>
+            <if test="salesRange != null">#{salesRange},</if>
+            <if test="approver != null">#{approver},</if>
+            <if test="creator != null">#{creator},</if>
+            <if test="creationTime != null">#{creationTime},</if>
+            <if test="modifier != null">#{modifier},</if>
+            <if test="modificationTime != null">#{modificationTime},</if>
+        </trim>
+    </insert>
+
+
+    <update id="updateSupplierInfoWithoutNullCheck" parameterType="SupplierInfo">
+        update supplier_info
+        <trim prefix="SET" suffixOverrides=",">
+            supplier_code = #{supplierCode},
+            supplier_name = #{supplierName},
+            supplier_short_name = #{supplierShortName},
+            supplier_category = #{supplierCategory},
+            supplier_level = #{supplierLevel},
+            purchaser_id = #{purchaserId},
+            purchaser = #{purchaser},
+            tax_rate = #{taxRate},
+            trade_terms = #{tradeTerms},
+            payment_method = #{paymentMethod},
+            settlement_flag = #{settlementFlag},
+            currency = #{currency},
+            bank_of_deposit_primary = #{bankOfDepositPrimary},
+            account_name_primary = #{accountNamePrimary},
+            account_number_primary = #{accountNumberPrimary},
+            contact_person = #{contactPerson},
+            contact_position = #{contactPosition},
+            contact_phone = #{contactPhone},
+            contact_email = #{contactEmail},
+            contact_address = #{contactAddress},
+            other_contact_info = #{otherContactInfo},
+            remark = #{remark},
+            document_status = #{documentStatus},
+            supplier_status = #{supplierStatus},
+            approval_date = #{approvalDate},
+            sales_range = #{salesRange},
+            approver = #{approver},
+            modifier = #{modifier},
+            modification_time = #{modificationTime},
+        </trim>
+        where id = #{id}
+    </update>
+
+    <update id="updateSupplierInfo" parameterType="SupplierInfo">
+        update supplier_info
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="supplierCode != null">supplier_code = #{supplierCode},</if>
+            <if test="supplierName != null">supplier_name = #{supplierName},</if>
+            <if test="supplierShortName != null">supplier_short_name = #{supplierShortName},</if>
+            <if test="supplierCategory != null">supplier_category = #{supplierCategory},</if>
+            <if test="supplierLevel != null">supplier_level = #{supplierLevel},</if>
+            <if test="purchaserId != null">purchaser_id = #{purchaserId},</if>
+            <if test="purchaser != null">purchaser = #{purchaser},</if>
+            <if test="taxRate != null">tax_rate = #{taxRate},</if>
+            <if test="tradeTerms != null">trade_terms = #{tradeTerms},</if>
+            <if test="paymentMethod != null">payment_method = #{paymentMethod},</if>
+            <if test="settlementFlag != null">settlement_flag = #{settlementFlag},</if>
+            <if test="currency != null">currency = #{currency},</if>
+            <if test="bankOfDepositPrimary != null">bank_of_deposit_primary = #{bankOfDepositPrimary},</if>
+            <if test="accountNamePrimary != null">account_name_primary = #{accountNamePrimary},</if>
+            <if test="accountNumberPrimary != null">account_number_primary = #{accountNumberPrimary},</if>
+            <if test="contactPerson != null">contact_person = #{contactPerson},</if>
+            <if test="contactPosition != null">contact_position = #{contactPosition},</if>
+            <if test="contactPhone != null">contact_phone = #{contactPhone},</if>
+            <if test="contactEmail != null">contact_email = #{contactEmail},</if>
+            <if test="contactAddress != null">contact_address = #{contactAddress},</if>
+            <if test="otherContactInfo != null">other_contact_info = #{otherContactInfo},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="documentStatus != null">document_status = #{documentStatus},</if>
+            <if test="supplierStatus != null">supplier_status = #{supplierStatus},</if>
+            <if test="approvalDate != null">approval_date = #{approvalDate},</if>
+            <if test="salesRange != null">sales_range = #{salesRange},</if>
+            <if test="approver != null">approver = #{approver},</if>
+            <if test="creator != null">creator = #{creator},</if>
+            <if test="creationTime != null">creation_time = #{creationTime},</if>
+            <if test="modifier != null">modifier = #{modifier},</if>
+            <if test="modificationTime != null">modification_time = #{modificationTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteSupplierInfoById" parameterType="Long">
+        delete from supplier_info where id = #{id}
+    </delete>
+
+    <delete id="deleteSupplierInfoByIds" parameterType="String">
+        delete from supplier_info where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

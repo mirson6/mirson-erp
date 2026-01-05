@@ -1,0 +1,727 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.stock.mapper.BomMainMapper">
+    
+    <resultMap type="BomMain" id="BomMainResult">
+        <result property="id"    column="id"    />
+        <result property="materialCode"    column="material_code"    />
+        <result property="materialName"    column="material_name"    />
+        <result property="materialImagePath"    column="material_image_path"    />
+        <result property="subMaterialId"    column="sub_material_id"    />
+        <result property="subMaterialCode"    column="sub_material_code"    />
+        <result property="subMaterialCategory"    column="sub_material_category"    />
+        <result property="materialDescription"    column="material_description"    />
+        <result property="englishDescription"    column="english_description"    />
+        <result property="billStatus"    column="bill_status"    />
+        <result property="materialType"    column="material_type"    />
+        <result property="materialCategory"    column="material_category"    />
+        <result property="bomTableType"    column="bom_table_type"    />
+        <result property="basicUnitId"    column="basic_unit_id"    />
+        <result property="basicUnit"    column="basic_unit"    />
+        <result property="productionUnitId"    column="production_unit_id"    />
+        <result property="productionUnit"    column="production_unit"    />
+        <result property="moldNo"    column="mold_no"    />
+        <result property="oldMoldNo"    column="old_mold_no"    />
+        <result property="purchaseUnitId"    column="purchase_unit_id"    />
+        <result property="purchaseUnit"    column="purchase_unit"    />
+        <result property="componentUnitId"    column="component_unit_id"    />
+        <result property="componentUnit"    column="component_unit"    />
+        <result property="deliveryUnitId"    column="delivery_unit_id"    />
+        <result property="deliveryUnit"    column="delivery_unit"    />
+        <result property="lengthUnitId"    column="length_unit_id"    />
+        <result property="lengthUnit"    column="length_unit"    />
+        <result property="k3Code"    column="k3_code"    />
+        <result property="length"    column="length"    />
+        <result property="width"    column="width"    />
+        <result property="height"    column="height"    />
+        <result property="sizeBookId"    column="size_book_id"    />
+        <result property="sizeSequence"    column="size_sequence"    />
+        <result property="productColorNumber"    column="product_color_number"    />
+        <result property="salesColor"    column="sales_color"    />
+        <result property="doubleColor"    column="double_color"    />
+        <result property="baseQuantity"    column="base_quantity"    />
+        <result property="inventoryQuantity"    column="inventory_quantity"    />
+        <result property="conversionQuantity"    column="conversion_quantity"    />
+        <result property="oldMaterialCode"    column="old_material_code"    />
+        <result property="factoryName"    column="factory_name"    />
+        <result property="attachmentUrl"    column="attachment_url"    />
+        <result property="approver"    column="approver"    />
+        <result property="approvalDate"    column="approval_date"    />
+        <result property="creator"    column="creator"    />
+        <result property="creationTime"    column="creation_time"    />
+        <result property="modifier"    column="modifier"    />
+        <result property="modificationTime"    column="modification_time"    />
+        <result property="conversionRate"    column="conversion_rate"    />
+        <result property="conversionUnit"    column="conversion_unit"    />
+        <result property="materialActionMode"    column="material_action_mode"    />
+        <result property="useStatus"    column="use_status"    />
+        <result property="weightUnitId"    column="weight_unit_id"    />
+        <result property="weightUnit"    column="weight_unit"    />
+        <result property="salesId"    column="sales_id"    />
+        <result property="salesNumber"    column="sales_number"    />
+        <result property="cubicFeet"    column="cubic_feet"    />
+        <result property="remark"    column="remark"    />
+        <result property="sourceFrom"    column="source_from"    />
+        <result property="productCode"    column="product_code"    />
+        <result property="grossWeight"    column="gross_weight"    />
+        <result property="netWeight"    column="net_weight"    />
+        <result property="volumeUnit"    column="volume_unit"    />
+        <result property="volume"    column="volume"    />
+        <result property="billing"    column="billing"    />
+        <result property="finishedProductCode"    column="finished_product_code"    />
+        <result property="oldProductCode"    column="old_product_code"    />
+        <result property="oldMaterialName"    column="old_material_name"    />
+        <result property="fabricCode"    column="fabric_code"    />
+        <result property="fabricDescription"    column="fabric_description"    />
+        <result property="componentColorNumber"    column="component_color_number"    />
+        <result property="colorNumberCode"    column="color_number_code"    />
+        <result property="colorNumberDescription"    column="color_number_description"    />
+        <result property="boxesPerInnerBox"    column="boxes_per_inner_box"    />
+        <result property="innerBoxBranches"    column="inner_box_branches"    />
+        <result property="outerBoxBranches"    column="outer_box_branches"    />
+        <result property="outerBoxHeight"    column="outer_box_height"    />
+        <result property="innerBoxLength"    column="inner_box_length"    />
+        <result property="innerBoxWidth"    column="inner_box_width"    />
+        <result property="innerBoxHeight"    column="inner_box_height"    />
+        <result property="outerBoxLength"    column="outer_box_length"    />
+        <result property="outerBoxWidth"    column="outer_box_width"    />
+        <result property="labelInstructions"    column="label_instructions"    />
+        <result property="customerItemNumber"    column="customer_item_number"    />
+        <result property="customerColor"    column="customer_color"    />
+    </resultMap>
+
+    <resultMap id="BomMainBomDetailResult" type="BomMain" extends="BomMainResult">
+        <collection property="bomDetailList" notNullColumn="sub_id" javaType="java.util.List" resultMap="BomDetailResult" />
+    </resultMap>
+
+    <resultMap type="BomDetail" id="BomDetailResult">
+        <result property="id"    column="sub_id"    />
+        <result property="materialId"    column="sub_material_id"    />
+        <result property="materialCode"    column="sub_material_code"    />
+        <result property="materialType"    column="sub_material_type"    />
+        <result property="materialCategory"    column="b_sub_material_category"    />
+        <result property="bomTableType"    column="sub_bom_table_type"    />
+        <result property="componentId"    column="sub_component_id"    />
+        <result property="componentCode"    column="sub_component_code"    />
+        <result property="componentName"    column="sub_component_name"    />
+        <result property="componentDescription"    column="sub_component_description"    />
+        <result property="basicUnitId"    column="sub_basic_unit_id"    />
+        <result property="basicUnit"    column="sub_basic_unit"    />
+        <result property="productColorNumber"    column="sub_product_color_number"    />
+        <result property="productionUnitId"    column="sub_production_unit_id"    />
+        <result property="productionUnit"    column="sub_production_unit"    />
+        <result property="weightUnitId"    column="sub_weight_unit_id"    />
+        <result property="weightUnit"    column="sub_weight_unit"    />
+        <result property="componentUnitId"    column="sub_component_unit_id"    />
+        <result property="componentUnit"    column="sub_component_unit"    />
+        <result property="componentQuantity"    column="sub_component_quantity"    />
+        <result property="basicQuantity"    column="sub_basic_quantity"    />
+        <result property="basicUseQuantity"    column="sub_basic_use_quantity"    />
+        <result property="inventoryQuantity"    column="sub_inventory_quantity"    />
+        <result property="componentLoss"    column="sub_component_loss"    />
+        <result property="componentRemark"    column="sub_component_remark"    />
+        <result property="englishDescription"    column="sub_english_description"    />
+        <result property="billStatus"    column="sub_bill_status"    />
+        <result property="bomTableType"    column="sub_bom_table_type"    />
+        <result property="productColorNumber"    column="sub_product_color_number"    />
+        <result property="creator"    column="sub_creator"    />
+        <result property="rawQuantity"    column="sub_raw_quantity"    />
+        <result property="matchRatio"    column="sub_match_ratio"    />
+        <result property="creationTime"    column="sub_creation_time"    />
+        <result property="sequenceNumber"    column="sub_sequence_number"    />
+        <result property="modifier"    column="sub_modifier"    />
+        <result property="productionSequence"    column="sub_production_sequence"    />
+        <result property="modificationTime"    column="sub_modification_time"    />
+        <result property="componentUsageQuantity"    column="sub_component_usage_quantity"    />
+        <result property="workCenter"    column="sub_work_center"    />
+    </resultMap>
+
+    <sql id="selectBomMainVo">
+        select a.id, a.material_code, a.material_name, a.material_image_path, a.sub_material_id, a.sub_material_code, a.sub_material_category, a.material_description, a.english_description, a.material_type, a.material_category, a.bom_table_type, a.basic_unit_id, a.basic_unit, a.production_unit_id, a.production_unit, a.mold_no, a.old_mold_no, a.purchase_unit_id, a.purchase_unit, a.component_unit_id, a.component_unit, a.delivery_unit_id, a.delivery_unit, a.length_unit_id, a.length_unit, a.k3_code, a.length, a.width, a.height, a.size_sequence, a.product_color_number, a.sales_color, a.double_color, a.base_quantity, a.inventory_quantity, a.conversion_quantity, a.old_material_code, a.factory_name, a.attachment_url, a.bill_status, a.approver, a.approval_date, a.creator, a.creation_time, a.modifier, a.modification_time, a.conversion_rate, a.conversion_unit, a.material_action_mode, a.use_status, a.weight_unit_id, a.weight_unit, a.remark, a.source_from, a.product_code, a.gross_weight, a.net_weight, a.volume_unit, a.volume, a.billing, a.finished_product_code, a.old_product_code, a.old_material_name, a.fabric_code, a.fabric_description, a.component_color_number, a.color_number_code, a.color_number_description, a.boxes_per_inner_box, a.inner_box_branches, a.outer_box_branches,a.outer_box_height, a.inner_box_length, a.inner_box_width, a.inner_box_height, a.outer_box_length, a.outer_box_width from bom_main a
+    </sql>
+
+    <select id="selectSalesBomMainList" parameterType="BomMain" resultMap="BomMainResult">
+        SELECT
+            r.id as sales_id,
+            r.sales_number,
+            r.cubic_feet,
+            r.outer_box_branches,
+            r.boxes_per_inner_box,
+            r.inner_box_branches,
+            r.size_book_number as size_sequence,
+            r.size_book_id,
+            r.english_description,
+            r.label_instructions,
+            r.customer_item_number,
+            r.customer_color,
+            m.material_code, m.material_name, m.material_image_path, m.sub_material_id, m.sub_material_code, m.sub_material_category, m.material_description,  m.material_type, m.material_category, m.bom_table_type, m.basic_unit_id, m.basic_unit, m.production_unit_id, m.production_unit, m.mold_no, m.old_mold_no, m.purchase_unit_id, m.purchase_unit, m.component_unit_id, m.component_unit, m.delivery_unit_id, m.delivery_unit, m.length_unit_id, m.length_unit, m.k3_code, m.length, m.width, m.height, m.size_sequence, m.product_color_number, m.sales_color, m.double_color, m.base_quantity, m.inventory_quantity, m.conversion_quantity, m.old_material_code, m.factory_name, m.attachment_url, m.bill_status, m.approver, m.approval_date, m.creator, m.creation_time, m.modifier, m.modification_time, m.conversion_rate, m.conversion_unit, m.material_action_mode, m.use_status, m.weight_unit_id, m.weight_unit, m.remark, m.source_from, m.product_code, m.gross_weight, m.net_weight, m.volume_unit, m.volume, m.billing, m.finished_product_code, m.old_product_code, m.old_material_name, m.fabric_code, m.fabric_description, m.component_color_number, m.color_number_code, m.color_number_description, m.boxes_per_inner_box, m.inner_box_branches, m.outer_box_branches,m.outer_box_height, m.inner_box_length, m.inner_box_width, m.inner_box_height, m.outer_box_length, m.outer_box_width
+        FROM
+            sales_and_packaging r
+        LEFT JOIN bom_main m ON m.material_code = r.material_code
+        <where>
+            <if test="materialCode != null  and materialCode != ''"> and m.material_code like concat('%', #{materialCode}, '%')</if>
+            <if test="materialName != null  and materialName != ''"> and m.material_name like concat('%', #{materialName}, '%')</if>
+            <if test="materialDescription != null  and materialDescription != ''"> and m.material_description like concat('%', #{materialDescription}, '%')</if>
+            <if test="englishDescription != null  and englishDescription != ''"> and m.english_description like concat('%', #{englishDescription}, '%')</if>
+            <if test="materialType != null  and materialType != ''"> and m.material_type = #{materialType}</if>
+            <if test="subMaterialCategory != null  and subMaterialCategory != ''"> and m.sub_material_category = #{subMaterialCategory}</if>
+            <if test="materialCategory != null  and materialCategory != ''"> and m.material_category = #{materialCategory}</if>
+            <if test="bomTableType != null  and bomTableType != ''"> and m.bom_table_type = #{bomTableType}</if>
+            <if test="productColorNumber != null  and productColorNumber != ''"> and m.product_color_number like concat('%', #{productColorNumber}, '%')</if>
+            <if test="oldMaterialCode != null  and oldMaterialCode != ''"> and m.old_material_code like concat('%', #{oldMaterialCode}, '%')</if>
+            <if test="oldProductCode != null  and oldProductCode != ''"> and m.old_product_code like concat('%', #{oldProductCode}, '%')</if>
+            <if test="factoryName != null  and factoryName != ''"> and m.factory_name = #{factoryName}</if>
+            <if test="salesNumber != null  and salesNumber != ''"> and r.sales_number like concat(#{salesNumber}, '%')</if>
+            <if test="customerItemNumber != null  and customerItemNumber != ''"> and r.customer_item_number like concat(#{customerItemNumber}, '%')</if>
+            <if test="length != null"> and m.length = #{length}</if>
+            <if test="width != null"> and m.width = #{width}</if>
+        </where>
+        order by r.id desc
+    </select>
+
+    <select id="selectBomMainList" parameterType="BomMain" resultMap="BomMainResult">
+        <include refid="selectBomMainVo"/>
+        <where>
+            <if test="materialCode != null  and materialCode != ''"> and a.material_code like concat('%', #{materialCode}, '%')</if>
+            <if test="materialName != null  and materialName != ''"> and a.material_name like concat('%', #{materialName}, '%')</if>
+            <if test="materialDescription != null  and materialDescription != ''"> and a.material_description like concat('%', #{materialDescription}, '%')</if>
+            <if test="englishDescription != null  and englishDescription != ''"> and a.english_description like concat('%', #{englishDescription}, '%')</if>
+            <if test="materialType != null  and materialType != ''"> and a.material_type = #{materialType}</if>
+            <if test="materialCategory != null  and materialCategory != ''"> and a.material_category = #{materialCategory}</if>
+            <if test="bomTableType != null  and bomTableType != ''"> and a.bom_table_type = #{bomTableType}</if>
+            <if test="productColorNumber != null  and productColorNumber != ''"> and a.product_color_number like concat('%', #{productColorNumber}, '%')</if>
+            <if test="oldMaterialCode != null  and oldMaterialCode != ''"> and a.old_material_code like concat('%', #{oldMaterialCode}, '%')</if>
+            <if test="factoryName != null  and factoryName != ''"> and a.factory_name = #{factoryName}</if>
+            <if test="conversionRate != null  and conversionRate != ''"> and a.conversion_rate = #{conversionRate}</if>
+            <if test="conversionUnit != null  and conversionUnit != ''"> and a.conversion_unit = #{conversionUnit}</if>
+            <if test="materialActionMode != null  and materialActionMode != ''"> and a.material_action_mode = #{materialActionMode}</if>
+            <if test="doubleColor != null  and doubleColor != ''"> and a.double_color = #{doubleColor}</if>
+            <if test="useStatus != null  and useStatus != ''"> and a.use_status = #{useStatus}</if>
+            <if test="subMaterialCode != null  and subMaterialCode != ''">
+                and a.id in (
+                SELECT d.material_id
+                FROM bom_detail d
+                WHERE d.component_code like concat(#{subMaterialCode}, '%'))
+            </if>
+            <if test="subMaterialCategory != null  and subMaterialCategory != ''">
+             and a.sub_material_category like concat(#{subMaterialCategory}, '%')
+            </if>
+            <if test="componentName != null  and componentName != ''">
+                and a.id in (
+                SELECT d.material_id
+                FROM bom_detail d
+                WHERE d.component_name like concat(#{componentName}, '%'))
+            </if>
+            <if test="moldCode != null  and moldCode != ''">
+                and a.id in (
+                SELECT d.material_id
+                FROM bom_operation_route d
+                WHERE d.mold_code like concat(#{moldCode}, '%'))
+            </if>
+            <if test="sourceFrom != null  and sourceFrom != ''"> and a.source_from = #{sourceFrom}</if>
+            <if test="length != null"> and a.length = #{length}</if>
+            <if test="width != null"> and a.width = #{width}</if>
+        </where>
+        order by a.id desc
+    </select>
+
+    <select id="selectWarehouseBomMainList" parameterType="BomMain" resultMap="BomMainResult">
+        <include refid="selectBomMainVo"/>
+        <where>
+            exists (select 1 from inventory_management m where a.id = m.material_id and m.inventory_quantity > 0 )
+            <if test="materialCode != null  and materialCode != ''"> and a.material_code like concat('%', #{materialCode}, '%')</if>
+            <if test="materialName != null  and materialName != ''"> and a.material_name like concat('%', #{materialName}, '%')</if>
+            <if test="materialDescription != null  and materialDescription != ''"> and a.material_description like concat('%', #{materialDescription}, '%')</if>
+            <if test="englishDescription != null  and englishDescription != ''"> and a.english_description like concat('%', #{englishDescription}, '%')</if>
+            <if test="materialType != null  and materialType != ''"> and a.material_type = #{materialType}</if>
+            <if test="materialCategory != null  and materialCategory != ''"> and a.material_category = #{materialCategory}</if>
+            <if test="bomTableType != null  and bomTableType != ''"> and a.bom_table_type = #{bomTableType}</if>
+            <if test="productColorNumber != null  and productColorNumber != ''"> and a.product_color_number like concat('%', #{productColorNumber}, '%')</if>
+            <if test="oldMaterialCode != null  and oldMaterialCode != ''"> and a.old_material_code like concat('%', #{oldMaterialCode}, '%')</if>
+            <if test="factoryName != null  and factoryName != ''"> and a.factory_name = #{factoryName}</if>
+            <if test="conversionRate != null  and conversionRate != ''"> and a.conversion_rate = #{conversionRate}</if>
+            <if test="conversionUnit != null  and conversionUnit != ''"> and a.conversion_unit = #{conversionUnit}</if>
+            <if test="materialActionMode != null  and materialActionMode != ''"> and a.material_action_mode = #{materialActionMode}</if>
+            <if test="doubleColor != null  and doubleColor != ''"> and a.double_color = #{doubleColor}</if>
+            <if test="useStatus != null  and useStatus != ''"> and a.use_status = #{useStatus}</if>
+            <if test="subMaterialCode != null  and subMaterialCode != ''">
+                and exists (select 1 from bom_detail d where d.component_code like concat(#{subMaterialCode}, '%') and d.material_id = a.id)
+            </if>
+            <if test="sourceFrom != null  and sourceFrom != ''"> and a.source_from = #{sourceFrom}</if>
+        </where>
+        order by a.id desc
+    </select>
+
+
+    <sql id="selectBomMainDetailVo">
+        select a.id, a.material_code, a.material_name, a.sub_material_category, a.material_image_path, a.material_description, a.english_description, a.sales_color, a.double_color, a.bill_status, a.material_type, a.material_category, a.bom_table_type, a.basic_unit_id, a.basic_unit, a.production_unit_id, a.production_unit,  a.mold_no, a.old_mold_no,  a.purchase_unit_id, a.purchase_unit, a.component_unit_id, a.component_unit, a.delivery_unit_id, a.delivery_unit, a.length_unit_id, a.length_unit, a.k3_code, a.length, a.width, a.height, a.size_sequence, a.product_color_number, a.sales_color, a.double_color,  a.base_quantity, a.inventory_quantity, a.conversion_quantity, a.old_material_code, a.factory_name, a.attachment_url, a.approver, a.approval_date, a.creator, a.creation_time, a.modifier, a.modification_time,  a.product_code, a.gross_weight, a.net_weight, a.volume_unit, a.volume, a.billing, a.finished_product_code, a.old_product_code, a.old_material_name, a.fabric_code, a.fabric_description, a.component_color_number, a.color_number_code, a.color_number_description, a.boxes_per_inner_box, a.inner_box_branches, a.outer_box_branches, a.outer_box_height,  a.inner_box_length, a.inner_box_width, a.inner_box_height, a.outer_box_length, a.outer_box_width,
+               a.conversion_rate, a.conversion_unit, a.material_action_mode, a.use_status, a.weight_unit_id, a.weight_unit,a.remark, a.source_from,
+               b.id as sub_id, b.material_id as sub_material_id, a.material_code as sub_material_code, b.material_type as sub_material_type, a.bom_table_type as sub_bom_table_type,
+               b.component_id as sub_component_id, b.component_code as sub_component_code, b.component_name as sub_component_name,  b.component_description as sub_component_description, b.basic_unit_id as sub_basic_unit_id, b.basic_unit as sub_basic_unit, b.production_unit_id as sub_production_unit_id,
+               b.production_unit as sub_production_unit, b.weight_unit_id as sub_weight_unit_id, b.weight_unit as sub_weight_unit, b.component_unit_id as sub_component_unit_id,
+               b.component_unit as sub_component_unit, b.component_quantity as sub_component_quantity, b.component_loss as sub_component_loss, b.component_remark as sub_component_remark,
+               b.english_description as sub_english_description, b.bill_status as sub_bill_status, b.material_category as b_sub_material_category,
+               b.bom_table_type as sub_bom_table_type, b.basic_quantity as sub_basic_quantity, b.basic_use_quantity as sub_basic_use_quantity, b.inventory_quantity as sub_inventory_quantity, b.product_color_number as sub_product_color_number, b.creator as sub_creator, b.creation_time as sub_creation_time, b.modifier as sub_modifier,
+               b.modification_time as sub_modification_time,  b.raw_quantity as sub_raw_quantity, b.match_ratio as sub_match_ratio, b.sequence_number as sub_sequence_number, b.production_sequence as sub_production_sequence,
+               b.component_usage_quantity as sub_component_usage_quantity, b.work_center as sub_work_center
+        from bom_main a
+               left join bom_detail b on b.material_id = a.id
+    </sql>
+    
+    <select id="selectBomMainById" parameterType="Long" resultMap="BomMainBomDetailResult">
+        <include refid="selectBomMainDetailVo"/>
+        where a.id = #{id}
+    </select>
+
+    <select id="selectBomMainIds" resultMap="BomMainResult">
+        select material_code, id, material_type, material_category, bom_table_type,
+               material_description, material_image_path, material_name, sub_material_category,
+               basic_unit, source_from
+          from bom_main
+    </select>
+
+    <select id="selectBomMainByCode" parameterType="String" resultMap="BomMainBomDetailResult">
+        <include refid="selectBomMainDetailVo"/>
+        where a.material_code = #{materialCode}
+    </select>
+
+    <select id="selectBomMainBySalesProductCode" parameterType="String" resultMap="BomMainResult">
+        <include refid="selectBomMainVo"/>
+        where a.material_code  in  (select d.component_code from bom_detail d where d.material_code = #{productNumber})
+          and sub_material_category in ('外箱', '地盒')
+    </select>
+
+
+
+    <select id="selectBomMainBySourceFrom" parameterType="String" resultMap="BomMainBomDetailResult">
+        <include refid="selectBomMainDetailVo"/>
+        where a.source_from = #{sourceFrom}
+    </select>
+
+    <insert id="insertBomMain" parameterType="BomMain" useGeneratedKeys="true" keyProperty="id">
+        insert into bom_main
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="materialCode != null and materialCode != ''">material_code,</if>
+            <if test="materialName != null and materialName != ''">material_name,</if>
+            <if test="materialImagePath != null">material_image_path,</if>
+            <if test="subMaterialId != null">sub_material_id,</if>
+            <if test="subMaterialCode != null">sub_material_code,</if>
+            <if test="subMaterialCategory != null">sub_material_category,</if>
+            <if test="materialDescription != null">material_description,</if>
+            <if test="englishDescription != null">english_description,</if>
+            <if test="billStatus != null">bill_status,</if>
+            <if test="materialType != null">material_type,</if>
+            <if test="materialCategory != null">material_category,</if>
+            <if test="bomTableType != null">bom_table_type,</if>
+            <if test="basicUnitId != null">basic_unit_id,</if>
+            <if test="basicUnit != null">basic_unit,</if>
+            <if test="productionUnitId != null">production_unit_id,</if>
+            <if test="productionUnit != null">production_unit,</if>
+            <if test="moldNo != null">mold_no,</if>
+            <if test="oldMoldNo != null">old_mold_no,</if>
+            <if test="purchaseUnitId != null">purchase_unit_id,</if>
+            <if test="purchaseUnit != null">purchase_unit,</if>
+            <if test="componentUnitId != null">component_unit_id,</if>
+            <if test="componentUnit != null">component_unit,</if>
+            <if test="deliveryUnitId != null">delivery_unit_id,</if>
+            <if test="deliveryUnit != null">delivery_unit,</if>
+            <if test="lengthUnitId != null">length_unit_id,</if>
+            <if test="lengthUnit != null">length_unit,</if>
+            <if test="k3Code != null">k3_code,</if>
+            <if test="length != null">length,</if>
+            <if test="width != null">width,</if>
+            <if test="height != null">height,</if>
+            <if test="sizeSequence != null">size_sequence,</if>
+            <if test="productColorNumber != null">product_color_number,</if>
+            <if test="salesColor != null">sales_color,</if>
+            <if test="doubleColor != null">double_color,</if>
+            <if test="baseQuantity != null">base_quantity,</if>
+            <if test="inventoryQuantity != null">inventory_quantity,</if>
+            <if test="conversionQuantity != null">conversion_quantity,</if>
+            <if test="oldMaterialCode != null">old_material_code,</if>
+            <if test="factoryName != null">factory_name,</if>
+            <if test="attachmentUrl != null">attachment_url,</if>
+            <if test="approver != null">approver,</if>
+            <if test="outerBoxHeight != null">outer_box_height,</if>
+            <if test="approvalDate != null">approval_date,</if>
+            <if test="creator != null">creator,</if>
+            <if test="creationTime != null">creation_time,</if>
+            <if test="modifier != null">modifier,</if>
+            <if test="modificationTime != null">modification_time, </if>
+            <if test="conversionRate != null">conversion_rate,</if>
+            <if test="conversionUnit != null">conversion_unit,</if>
+            <if test="materialActionMode != null">material_action_mode,</if>
+            <if test="useStatus != null">use_status,</if>
+            <if test="weightUnitId != null">weight_unit_id,</if>
+            <if test="weightUnit != null">weight_unit,</if>
+            <if test="remark != null">remark,</if>
+            <if test="sourceFrom != null">source_from,</if>
+            <if test="productCode != null">product_code,</if>
+            <if test="grossWeight != null">gross_weight,</if>
+            <if test="netWeight != null">net_weight,</if>
+            <if test="volumeUnit != null">volume_unit,</if>
+            <if test="volume != null">volume,</if>
+            <if test="billing != null">billing,</if>
+            <if test="finishedProductCode != null">finished_product_code,</if>
+            <if test="oldProductCode != null">old_product_code,</if>
+            <if test="oldMaterialName != null">old_material_name,</if>
+            <if test="fabricCode != null">fabric_code,</if>
+            <if test="fabricDescription != null">fabric_description,</if>
+            <if test="componentColorNumber != null">component_color_number,</if>
+            <if test="colorNumberCode != null">color_number_code,</if>
+            <if test="colorNumberDescription != null">color_number_description,</if>
+            <if test="boxesPerInnerBox != null">boxes_per_inner_box,</if>
+            <if test="innerBoxBranches != null">inner_box_branches,</if>
+            <if test="outerBoxBranches != null">outer_box_branches,</if>
+            <if test="innerBoxLength != null">inner_box_length,</if>
+            <if test="innerBoxWidth != null">inner_box_width,</if>
+            <if test="innerBoxHeight != null">inner_box_height,</if>
+            <if test="outerBoxLength != null">outer_box_length,</if>
+            <if test="outerBoxWidth != null">outer_box_width,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="materialCode != null and materialCode != ''">#{materialCode},</if>
+            <if test="materialName != null and materialName != ''">#{materialName},</if>
+            <if test="materialImagePath != null">#{materialImagePath},</if>
+            <if test="subMaterialId != null">#{subMaterialId},</if>
+            <if test="subMaterialCode != null">#{subMaterialCode},</if>
+            <if test="subMaterialCategory != null">#{subMaterialCategory},</if>
+            <if test="materialDescription != null">#{materialDescription},</if>
+            <if test="englishDescription != null">#{englishDescription},</if>
+            <if test="billStatus != null">#{billStatus},</if>
+            <if test="materialType != null">#{materialType},</if>
+            <if test="materialCategory != null">#{materialCategory},</if>
+            <if test="bomTableType != null">#{bomTableType},</if>
+            <if test="basicUnitId != null">#{basicUnitId},</if>
+            <if test="basicUnit != null">#{basicUnit},</if>
+            <if test="productionUnitId != null">#{productionUnitId},</if>
+            <if test="productionUnit != null">#{productionUnit},</if>
+            <if test="moldNo != null">#{moldNo},</if>
+            <if test="oldMoldNo != null">#{oldMoldNo},</if>
+            <if test="purchaseUnitId != null">#{purchaseUnitId},</if>
+            <if test="purchaseUnit != null">#{purchaseUnit},</if>
+            <if test="componentUnitId != null">#{componentUnitId},</if>
+            <if test="componentUnit != null">#{componentUnit},</if>
+            <if test="deliveryUnitId != null">#{deliveryUnitId},</if>
+            <if test="deliveryUnit != null">#{deliveryUnit},</if>
+            <if test="lengthUnitId != null">#{lengthUnitId},</if>
+            <if test="lengthUnit != null">#{lengthUnit},</if>
+            <if test="k3Code != null">#{k3Code},</if>
+            <if test="length != null">#{length},</if>
+            <if test="width != null">#{width},</if>
+            <if test="height != null">#{height},</if>
+            <if test="sizeSequence != null">#{sizeSequence},</if>
+            <if test="productColorNumber != null">#{productColorNumber},</if>
+            <if test="salesColor != null">#{salesColor},</if>
+            <if test="doubleColor != null">#{doubleColor},</if>
+            <if test="baseQuantity != null">#{baseQuantity},</if>
+            <if test="inventoryQuantity != null">#{inventoryQuantity},</if>
+            <if test="conversionQuantity != null">#{conversionQuantity},</if>
+            <if test="oldMaterialCode != null">#{oldMaterialCode},</if>
+            <if test="factoryName != null">#{factoryName},</if>
+            <if test="attachmentUrl != null">#{attachmentUrl},</if>
+            <if test="approver != null">#{approver},</if>
+            <if test="outerBoxHeight != null">#{outerBoxHeight},</if>
+            <if test="approvalDate != null">#{approvalDate},</if>
+            <if test="creator != null">#{creator},</if>
+            <if test="creationTime != null">#{creationTime},</if>
+            <if test="modifier != null">#{modifier},</if>
+            <if test="modificationTime != null">#{modificationTime},</if>
+            <if test="conversionRate != null">#{conversionRate},</if>
+            <if test="conversionUnit != null">#{conversionUnit},</if>
+            <if test="materialActionMode != null">#{materialActionMode},</if>
+            <if test="useStatus != null">#{useStatus},</if>
+            <if test="weightUnitId != null">#{weightUnitId},</if>
+            <if test="weightUnit != null">#{weightUnit},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="sourceFrom != null">#{sourceFrom},</if>
+            <if test="productCode != null">#{productCode},</if>
+            <if test="grossWeight != null">#{grossWeight},</if>
+            <if test="netWeight != null">#{netWeight},</if>
+            <if test="volumeUnit != null">#{volumeUnit},</if>
+            <if test="volume != null">#{volume},</if>
+            <if test="billing != null">#{billing},</if>
+            <if test="finishedProductCode != null">#{finishedProductCode},</if>
+            <if test="oldProductCode != null">#{oldProductCode},</if>
+            <if test="oldMaterialName != null">#{oldMaterialName},</if>
+            <if test="fabricCode != null">#{fabricCode},</if>
+            <if test="fabricDescription != null">#{fabricDescription},</if>
+            <if test="componentColorNumber != null">#{componentColorNumber},</if>
+            <if test="colorNumberCode != null">#{colorNumberCode},</if>
+            <if test="colorNumberDescription != null">#{colorNumberDescription},</if>
+            <if test="boxesPerInnerBox != null">#{boxesPerInnerBox},</if>
+            <if test="innerBoxBranches != null">#{innerBoxBranches},</if>
+            <if test="outerBoxBranches != null">#{outerBoxBranches},</if>
+            <if test="innerBoxLength != null">#{innerBoxLength},</if>
+            <if test="innerBoxWidth != null">#{innerBoxWidth},</if>
+            <if test="innerBoxHeight != null">#{innerBoxHeight},</if>
+            <if test="outerBoxLength != null">#{outerBoxLength},</if>
+            <if test="outerBoxWidth != null">#{outerBoxWidth},</if>
+        </trim>
+    </insert>
+
+    <update id="updateBomMain" parameterType="BomMain">
+        update bom_main
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="materialCode != null and materialCode != ''">material_code = #{materialCode},</if>
+            <if test="materialName != null and materialName != ''">material_name = #{materialName},</if>
+            <if test="materialImagePath != null">material_image_path = #{materialImagePath},</if>
+            <if test="subMaterialId != null">sub_material_id = #{subMaterialId},</if>
+            <if test="subMaterialCode != null">sub_material_code = #{subMaterialCode},</if>
+            <if test="subMaterialCategory != null">sub_material_category = #{subMaterialCategory},</if>
+            <if test="materialDescription != null">material_description = #{materialDescription},</if>
+            <if test="englishDescription != null">english_description = #{englishDescription},</if>
+            <if test="billStatus != null">bill_status = #{billStatus},</if>
+            <if test="materialType != null">material_type = #{materialType},</if>
+            <if test="materialCategory != null">material_category = #{materialCategory},</if>
+            <if test="bomTableType != null">bom_table_type = #{bomTableType},</if>
+            <if test="basicUnitId != null">basic_unit_id = #{basicUnitId},</if>
+            <if test="basicUnit != null">basic_unit = #{basicUnit},</if>
+            <if test="productionUnitId != null">production_unit_id = #{productionUnitId},</if>
+            <if test="productionUnit != null">production_unit = #{productionUnit},</if>
+            <if test="moldNo != null">mold_no = #{moldNo},</if>
+            <if test="oldMoldNo != null">old_mold_no = #{oldMoldNo},</if>
+            <if test="purchaseUnitId != null">purchase_unit_id = #{purchaseUnitId},</if>
+            <if test="purchaseUnit != null">purchase_unit = #{purchaseUnit},</if>
+            <if test="componentUnitId != null">component_unit_id = #{componentUnitId},</if>
+            <if test="componentUnit != null">component_unit = #{componentUnit},</if>
+            <if test="deliveryUnitId != null">delivery_unit_id = #{deliveryUnitId},</if>
+            <if test="deliveryUnit != null">delivery_unit = #{deliveryUnit},</if>
+            <if test="lengthUnitId != null">length_unit_id = #{lengthUnitId},</if>
+            <if test="lengthUnit != null">length_unit = #{lengthUnit},</if>
+            <if test="k3Code != null">k3_code = #{k3Code},</if>
+            <if test="length != null">length = #{length},</if>
+            <if test="width != null">width = #{width},</if>
+            <if test="height != null">height = #{height},</if>
+            <if test="sizeSequence != null">size_sequence = #{sizeSequence},</if>
+            <if test="productColorNumber != null">product_color_number = #{productColorNumber},</if>
+            <if test="salesColor != null">sales_color = #{salesColor},</if>
+            <if test="doubleColor != null">double_color = #{doubleColor},</if>
+            <if test="baseQuantity != null">base_quantity = #{baseQuantity},</if>
+            <if test="inventoryQuantity != null">inventory_quantity = #{inventoryQuantity},</if>
+            <if test="conversionQuantity != null">conversion_quantity = #{conversionQuantity},</if>
+            <if test="oldMaterialCode != null">old_material_code = #{oldMaterialCode},</if>
+            <if test="factoryName != null">factory_name = #{factoryName},</if>
+            <if test="attachmentUrl != null">attachment_url = #{attachmentUrl},</if>
+            <if test="approver != null">approver = #{approver},</if>
+            <if test="outerBoxHeight != null">outer_box_height = #{outerBoxHeight},</if>
+            <if test="approvalDate != null">approval_date = #{approvalDate},</if>
+            <if test="creator != null">creator = #{creator},</if>
+            <if test="creationTime != null">creation_time = #{creationTime},</if>
+            <if test="modifier != null">modifier = #{modifier},</if>
+            <if test="modificationTime != null">modification_time = #{modificationTime},</if>
+            <if test="conversionRate != null">conversion_rate = #{conversionRate},</if>
+            <if test="conversionUnit != null">conversion_unit = #{conversionUnit},</if>
+            <if test="materialActionMode != null">material_action_mode = #{materialActionMode},</if>
+            <if test="useStatus != null">use_status = #{useStatus},</if>
+            <if test="weightUnitId != null">weight_unit_id = #{weightUnitId},</if>
+            <if test="weightUnit != null">weight_unit = #{weightUnit},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="sourceFrom != null">source_from = #{sourceFrom},</if>
+            <if test="productCode != null">product_code = #{productCode},</if>
+            <if test="grossWeight != null">gross_weight = #{grossWeight},</if>
+            <if test="netWeight != null">net_weight = #{netWeight},</if>
+            <if test="volumeUnit != null">volume_unit = #{volumeUnit},</if>
+            <if test="volume != null">volume = #{volume},</if>
+            <if test="billing != null">billing = #{billing},</if>
+            <if test="finishedProductCode != null">finished_product_code = #{finishedProductCode},</if>
+            <if test="oldProductCode != null">old_product_code = #{oldProductCode},</if>
+            <if test="oldMaterialName != null">old_material_name = #{oldMaterialName},</if>
+            <if test="fabricCode != null">fabric_code = #{fabricCode},</if>
+            <if test="fabricDescription != null">fabric_description = #{fabricDescription},</if>
+            <if test="componentColorNumber != null">component_color_number = #{componentColorNumber},</if>
+            <if test="colorNumberCode != null">color_number_code = #{colorNumberCode},</if>
+            <if test="colorNumberDescription != null">color_number_description = #{colorNumberDescription},</if>
+            <if test="boxesPerInnerBox != null">boxes_per_inner_box = #{boxesPerInnerBox},</if>
+            <if test="innerBoxBranches != null">inner_box_branches = #{innerBoxBranches},</if>
+            <if test="outerBoxBranches != null">outer_box_branches = #{outerBoxBranches},</if>
+            <if test="innerBoxLength != null">inner_box_length = #{innerBoxLength},</if>
+            <if test="innerBoxWidth != null">inner_box_width = #{innerBoxWidth},</if>
+            <if test="innerBoxHeight != null">inner_box_height = #{innerBoxHeight},</if>
+            <if test="outerBoxLength != null">outer_box_length = #{outerBoxLength},</if>
+            <if test="outerBoxWidth != null">outer_box_width = #{outerBoxWidth},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <update id="updateBomMainByCode" parameterType="BomMain">
+        update bom_main
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="materialCode != null and materialCode != ''">material_code = #{materialCode},</if>
+            <if test="materialName != null and materialName != ''">material_name = #{materialName},</if>
+            <if test="materialImagePath != null">material_image_path = #{materialImagePath},</if>
+            <if test="subMaterialId != null">sub_material_id = #{subMaterialId},</if>
+            <if test="subMaterialCode != null">sub_material_code = #{subMaterialCode},</if>
+            <if test="subMaterialCategory != null">sub_material_category = #{subMaterialCategory},</if>
+            <if test="materialDescription != null">material_description = #{materialDescription},</if>
+            <if test="englishDescription != null">english_description = #{englishDescription},</if>
+            <if test="billStatus != null">bill_status = #{billStatus},</if>
+            <if test="materialType != null">material_type = #{materialType},</if>
+            <if test="materialCategory != null">material_category = #{materialCategory},</if>
+            <if test="bomTableType != null">bom_table_type = #{bomTableType},</if>
+            <if test="basicUnitId != null">basic_unit_id = #{basicUnitId},</if>
+            <if test="basicUnit != null">basic_unit = #{basicUnit},</if>
+            <if test="productionUnitId != null">production_unit_id = #{productionUnitId},</if>
+            <if test="productionUnit != null">production_unit = #{productionUnit},</if>
+            <if test="moldNo != null">mold_no = #{moldNo},</if>
+            <if test="oldMoldNo != null">old_mold_no = #{oldMoldNo},</if>
+            <if test="purchaseUnitId != null">purchase_unit_id = #{purchaseUnitId},</if>
+            <if test="purchaseUnit != null">purchase_unit = #{purchaseUnit},</if>
+            <if test="componentUnitId != null">component_unit_id = #{componentUnitId},</if>
+            <if test="componentUnit != null">component_unit = #{componentUnit},</if>
+            <if test="deliveryUnitId != null">delivery_unit_id = #{deliveryUnitId},</if>
+            <if test="deliveryUnit != null">delivery_unit = #{deliveryUnit},</if>
+            <if test="lengthUnitId != null">length_unit_id = #{lengthUnitId},</if>
+            <if test="lengthUnit != null">length_unit = #{lengthUnit},</if>
+            <if test="k3Code != null">k3_code = #{k3Code},</if>
+            <if test="length != null">length = #{length},</if>
+            <if test="width != null">width = #{width},</if>
+            <if test="height != null">height = #{height},</if>
+            <if test="sizeSequence != null">size_sequence = #{sizeSequence},</if>
+            <if test="productColorNumber != null">product_color_number = #{productColorNumber},</if>
+            <if test="salesColor != null">sales_color = #{salesColor},</if>
+            <if test="doubleColor != null">double_color = #{doubleColor},</if>
+            <if test="baseQuantity != null">base_quantity = #{baseQuantity},</if>
+            <if test="inventoryQuantity != null">inventory_quantity = #{inventoryQuantity},</if>
+            <if test="conversionQuantity != null">conversion_quantity = #{conversionQuantity},</if>
+            <if test="oldMaterialCode != null">old_material_code = #{oldMaterialCode},</if>
+            <if test="factoryName != null">factory_name = #{factoryName},</if>
+            <if test="attachmentUrl != null">attachment_url = #{attachmentUrl},</if>
+            <if test="approver != null">approver = #{approver},</if>
+            <if test="outerBoxHeight != null">outer_box_height = #{outerBoxHeight},</if>
+            <if test="approvalDate != null">approval_date = #{approvalDate},</if>
+            <if test="creator != null">creator = #{creator},</if>
+            <if test="creationTime != null">creation_time = #{creationTime},</if>
+            <if test="modifier != null">modifier = #{modifier},</if>
+            <if test="modificationTime != null">modification_time = #{modificationTime},</if>
+            <if test="conversionRate != null">conversion_rate = #{conversionRate},</if>
+            <if test="conversionUnit != null">conversion_unit = #{conversionUnit},</if>
+            <if test="materialActionMode != null">material_action_mode = #{materialActionMode},</if>
+            <if test="useStatus != null">use_status = #{useStatus},</if>
+            <if test="weightUnitId != null">weight_unit_id = #{weightUnitId},</if>
+            <if test="weightUnit != null">weight_unit = #{weightUnit},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="sourceFrom != null">source_from = #{sourceFrom},</if>
+            <if test="productCode != null">product_code = #{productCode},</if>
+            <if test="grossWeight != null">gross_weight = #{grossWeight},</if>
+            <if test="netWeight != null">net_weight = #{netWeight},</if>
+            <if test="volumeUnit != null">volume_unit = #{volumeUnit},</if>
+            <if test="volume != null">volume = #{volume},</if>
+            <if test="billing != null">billing = #{billing},</if>
+            <if test="finishedProductCode != null">finished_product_code = #{finishedProductCode},</if>
+            <if test="oldProductCode != null">old_product_code = #{oldProductCode},</if>
+            <if test="oldMaterialName != null">old_material_name = #{oldMaterialName},</if>
+            <if test="fabricCode != null">fabric_code = #{fabricCode},</if>
+            <if test="fabricDescription != null">fabric_description = #{fabricDescription},</if>
+            <if test="componentColorNumber != null">component_color_number = #{componentColorNumber},</if>
+            <if test="colorNumberCode != null">color_number_code = #{colorNumberCode},</if>
+            <if test="colorNumberDescription != null">color_number_description = #{colorNumberDescription},</if>
+            <if test="boxesPerInnerBox != null">boxes_per_inner_box = #{boxesPerInnerBox},</if>
+            <if test="innerBoxBranches != null">inner_box_branches = #{innerBoxBranches},</if>
+            <if test="outerBoxBranches != null">outer_box_branches = #{outerBoxBranches},</if>
+            <if test="innerBoxLength != null">inner_box_length = #{innerBoxLength},</if>
+            <if test="innerBoxWidth != null">inner_box_width = #{innerBoxWidth},</if>
+            <if test="innerBoxHeight != null">inner_box_height = #{innerBoxHeight},</if>
+            <if test="outerBoxLength != null">outer_box_length = #{outerBoxLength},</if>
+            <if test="outerBoxWidth != null">outer_box_width = #{outerBoxWidth},</if>
+        </trim>
+        where material_code = #{materialCode}
+    </update>
+
+    <update id="updateBomMainInventoryQuantity" >
+        update bom_main
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="optType != null and optType == 'add'">inventory_quantity = ifnull(inventory_quantity, 0) + #{inventoryQuantity} </if>
+            <if test="optType != null and optType == 'sub'">inventory_quantity = ifnull(inventory_quantity, 0) - #{inventoryQuantity} </if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteBomMainById" parameterType="Long">
+        delete from bom_main where id = #{id}
+    </delete>
+
+    <delete id="deleteBomMainByIds" parameterType="String">
+        delete from bom_main where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <delete id="deleteBomMainBySourceFromList" parameterType="String">
+        delete from bom_main where source_from in
+        <foreach item="sourceFrom" collection="array" open="(" separator="," close=")" >
+            #{sourceFrom}
+        </foreach>
+    </delete>
+
+    <update id="repairSourceFromByIds" >
+        update bom_main
+           set source_from = #{sourceFrom}
+         where id in
+        <foreach item="id" collection="ids" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </update>
+
+
+    <update id="repairSourceFromById" >
+        update bom_main
+        set source_from = #{sourceFrom}
+        where id = #{id}
+    </update>
+
+
+    <delete id="deleteBomDetailByMaterialIds" parameterType="String">
+        delete from bom_detail where material_id in 
+        <foreach item="materialId" collection="array" open="(" separator="," close=")">
+            #{materialId}
+        </foreach>
+    </delete>
+
+    <delete id="deleteBomDetailByMaterialId" parameterType="Long">
+        delete from bom_detail where material_id = #{materialId}
+    </delete>
+
+    <insert id="batchBomDetail">
+        insert into bom_detail( id, material_id, material_code, material_type, material_category, bom_table_type, component_id, component_code, component_name, basic_unit_id, basic_unit, component_description, product_color_number, production_unit_id, production_unit, weight_unit_id, weight_unit, component_unit_id, component_unit, component_quantity, basic_quantity, basic_use_quantity, component_loss, component_usage_quantity, work_center, component_remark, english_description, inventory_quantity, bill_status, creator, raw_quantity, match_ratio, creation_time, sequence_number, modifier, production_sequence, modification_time) values
+        <foreach item="item" index="index" collection="list" separator=",">
+            ( #{item.id}, #{item.materialId}, #{item.materialCode}, #{item.materialType}, #{item.materialCategory}, #{item.bomTableType}, #{item.componentId}, #{item.componentCode}, #{item.componentName}, #{item.basicUnitId}, #{item.basicUnit}, #{item.componentDescription}, #{item.productColorNumber}, #{item.productionUnitId}, #{item.productionUnit}, #{item.weightUnitId}, #{item.weightUnit}, #{item.componentUnitId}, #{item.componentUnit}, #{item.componentQuantity}, #{item.basicQuantity}, #{item.basicUseQuantity}, #{item.componentLoss}, #{item.componentUsageQuantity}, #{item.workCenter}, #{item.componentRemark}, #{item.englishDescription}, #{item.inventoryQuantity}, #{item.billStatus}, #{item.creator}, #{item.rawQuantity}, #{item.matchRatio}, #{item.creationTime}, #{item.sequenceNumber}, #{item.modifier}, #{item.productionSequence}, #{item.modificationTime})
+        </foreach>
+    </insert>
+
+    <select id="getSequenceByBizCode" parameterType="String" resultType="Long">
+        select seq_num from biz_sequence where biz_code = #{bizCode}
+    </select>
+
+    <update id="updateSequenceByBizCode" parameterType="java.util.Map">
+        update biz_sequence set seq_num = #{seqNum} where biz_code = #{bizCode}
+    </update>
+
+    <insert id="insertSequenceByBizCode" parameterType="String">
+        insert into biz_sequence(biz_code, seq_num) values(#{bizCode}, 1)
+    </insert>
+
+    <delete id="deleteBomMainBySourceFrom" parameterType="string">
+        DELETE FROM bom_main
+        WHERE source_from = #{sourceFrom}
+    </delete>
+
+    <select id="selectBomInfoByCodes" parameterType="java.util.List" resultMap="BomMainResult">
+        <include refid="selectBomMainVo"/>
+            where a.material_code in
+        <foreach item="materialCode" collection="list" open="(" separator="," close=")">
+            #{materialCode}
+        </foreach>
+    </select>
+
+    <select id="selectBomInfoByCodeNoDetail" parameterType="String" resultMap="BomMainResult">
+        <include refid="selectBomMainVo"/>
+        where a.material_code = #{materialCode}
+    </select>
+
+</mapper>

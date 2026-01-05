@@ -1,0 +1,301 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.stock.mapper.QuotationMapper">
+
+    <resultMap type="Quotation" id="QuotationResult">
+        <result property="id"    column="id"    />
+        <result property="quotationNumber"    column="quotation_number"    />
+        <result property="customerId"    column="customer_id"    />
+        <result property="customerName"    column="customer_name"    />
+        <result property="destinationCountryId"    column="destination_country_id"    />
+        <result property="destinationCountry"    column="destination_country"    />
+        <result property="tradeTerms"    column="trade_terms"    />
+        <result property="totalQuantityOrdered"    column="total_quantity_ordered"    />
+        <result property="totalAmountOrdered"    column="total_amount_ordered"    />
+        <result property="attachmentPath"    column="attachment_path"    />
+        <result property="remarks"    column="remarks"    />
+        <result property="formStatus"    column="form_status"    />
+        <result property="approvalDate"    column="approval_date"    />
+        <result property="approver"    column="approver"    />
+        <result property="creator"    column="creator"    />
+        <result property="creationTime"    column="creation_time"    />
+        <result property="modifier"    column="modifier"    />
+        <result property="modificationTime"    column="modification_time"    />
+    </resultMap>
+
+    <resultMap id="QuotationQuotationDetailsResult" type="Quotation" extends="QuotationResult">
+        <collection property="quotationDetailsList" notNullColumn="sub_id" javaType="java.util.List" resultMap="QuotationDetailsResult" />
+    </resultMap>
+
+    <resultMap type="QuotationDetails" id="QuotationDetailsResult">
+        <result property="id"    column="sub_id"    />
+        <result property="productId"    column="sub_product_id"    />
+        <result property="quotationId"    column="sub_quotation_id"    />
+        <result property="materialImagePath"    column="sub_material_image_path"    />
+        <result property="productNumber"    column="sub_product_number"    />
+        <result property="materialDescription"    column="sub_material_description"    />
+        <result property="oldMaterialNumber"    column="sub_old_material_number"    />
+        <result property="materialId"    column="sub_material_id"    />
+        <result property="materialType"    column="sub_material_type"    />
+        <result property="englishDescription"    column="sub_english_description"    />
+        <result property="productColorNumber"    column="sub_product_color_number"    />
+        <result property="unit"    column="sub_unit"    />
+        <result property="unitPrice"    column="sub_unit_price"    />
+        <result property="discount"    column="sub_discount"    />
+        <result property="orderUnitPrice"    column="sub_order_unit_price"    />
+        <result property="orderQuantity"    column="sub_order_quantity"    />
+        <result property="orderAmount"    column="sub_order_amount"    />
+        <result property="minimumOrderQuantity"    column="sub_minimum_order_quantity"    />
+        <result property="usDollarPrice"    column="sub_us_dollar_price"    />
+        <result property="innerBoxQuantity"    column="sub_inner_box_quantity"    />
+        <result property="outerBoxQuantity"    column="sub_outer_box_quantity"    />
+        <result property="baseUnit"    column="sub_base_unit"    />
+        <result property="innerBoxLength"    column="sub_inner_box_length"    />
+        <result property="innerBoxWidth"    column="sub_inner_box_width"    />
+        <result property="innerBoxHeight"    column="sub_inner_box_height"    />
+        <result property="outerBoxLength"    column="sub_outer_box_length"    />
+        <result property="outerBoxWidth"    column="sub_outer_box_width"    />
+        <result property="outerBoxHeight"    column="sub_outer_box_height"    />
+        <result property="moqQuantity"    column="sub_moq_quantity"    />
+        <result property="moqCases"    column="sub_moq_cases"    />
+        <result property="cubicFoot"    column="sub_cubic_foot"    />
+        <result property="remarks"    column="sub_remarks"    />
+        <result property="formStatus"    column="sub_form_status"    />
+        <result property="approvalDate"    column="sub_approval_date"    />
+        <result property="approver"    column="sub_approver"    />
+        <result property="creator"    column="sub_creator"    />
+        <result property="creationTime"    column="sub_creation_time"    />
+        <result property="modifier"    column="sub_modifier"    />
+        <result property="modificationTime"    column="sub_modification_time"    />
+    </resultMap>
+
+    <resultMap id="QuotationDetailVOResult" type="QuotationDetailVO" >
+        <result property="id"    column="id"    />
+        <result property="productId"    column="product_id"    />
+        <result property="quotationId"    column="quotation_id"    />
+        <result property="materialImagePath"    column="material_image_path"    />
+        <result property="productNumber"    column="product_number"    />
+        <result property="mainFormStatus"    column="main_form_status"    />
+        <result property="materialDescription"    column="material_description"    />
+        <result property="englishDescription"    column="english_description"    />
+        <result property="productColorNumber"    column="product_color_number"    />
+        <result property="unit"    column="unit"    />
+        <result property="unitPrice"    column="unit_price"    />
+        <result property="discount"    column="discount"    />
+        <result property="orderUnitPrice"    column="order_unit_price"    />
+        <result property="orderQuantity"    column="order_quantity"    />
+        <result property="orderAmount"    column="order_amount"    />
+        <result property="minimumOrderQuantity"    column="minimum_order_quantity"    />
+        <result property="usDollarPrice"    column="us_dollar_price"    />
+        <result property="innerBoxQuantity"    column="inner_box_quantity"    />
+        <result property="outerBoxQuantity"    column="outer_box_quantity"    />
+        <result property="baseUnit"    column="base_unit"    />
+        <result property="innerBoxLength"    column="inner_box_length"    />
+        <result property="innerBoxWidth"    column="inner_box_width"    />
+        <result property="innerBoxHeight"    column="inner_box_height"    />
+        <result property="outerBoxLength"    column="outer_box_length"    />
+        <result property="outerBoxWidth"    column="outer_box_width"    />
+        <result property="outerBoxHeight"    column="outer_box_height"    />
+        <result property="moqQuantity"    column="moq_quantity"    />
+        <result property="moqCases"    column="moq_cases"    />
+        <result property="cubicFoot"    column="cubic_foot"    />
+        <result property="remarks"    column="remarks"    />
+        <result property="formStatus"    column="form_status"    />
+        <result property="approvalDate"    column="approval_date"    />
+        <result property="approver"    column="approver"    />
+        <result property="creator"    column="creator"    />
+        <result property="creationTime"    column="creation_time"    />
+        <result property="modifier"    column="modifier"    />
+        <result property="modificationTime"    column="modification_time"    />
+        <result property="quotationNumber"    column="quotation_number"    />
+        <result property="customerName"    column="customer_name"    />
+        <result property="destinationCountry"    column="destination_country"    />
+        <result property="tradeTerms"    column="trade_terms"    />
+    </resultMap>
+
+    <sql id="selectQuotationVo">
+        select a.id, a.quotation_number, a.customer_id, a.customer_name, a.destination_country_id, a.destination_country, a.trade_terms, a.total_quantity_ordered, a.total_amount_ordered, a.attachment_path, a.remarks, a.form_status, a.approval_date, a.approver, a.creator, a.creation_time, a.modifier, a.modification_time from quotation a
+    </sql>
+
+    <sql id="selectQuotationDetailVo">
+        select a.quotation_number, a.customer_name, a.destination_country, a.trade_terms, a.form_status as main_form_status, a.approval_date, a.approver, b.* from quotation_details b  left join quotation a  on b.quotation_id = a.id
+    </sql>
+
+    <select id="selectQuotationDetailList" parameterType="Quotation" resultMap="QuotationDetailVOResult">
+        <include refid="selectQuotationDetailVo"/>
+        <where>
+            <if test="quotationNumber != null  and quotationNumber != ''"> and a.quotation_number like concat('%', #{quotationNumber}, '%')</if>
+            <if test="customerName != null  and customerName != ''"> and a.customer_name like concat('%', #{customerName}, '%')</if>
+            <if test="destinationCountry != null  and destinationCountry != ''"> and a.destination_country like concat('%', #{destinationCountry}, '%')</if>
+            <if test="params.productNumber != null and params.productNumber != '' "> and b.product_number like concat('%', #{params.productNumber}, '%')</if>
+            <if test="params.productColorNumber != null and params.productColorNumber != '' "> and b.product_color_number like concat('%', #{params.productColorNumber}, '%')</if>
+            <if test="params.materialDescription != null and params.materialDescription != '' "> and b.material_description like concat('%', #{params.materialDescription}, '%')</if>
+            <if test="params.englishDescription != null and params.englishDescription != '' "> and b.english_description like concat('%', #{params.englishDescription}, '%')</if>
+            <if test="formStatus != null "> and a.form_status = #{formStatus}</if>
+            <if test="params.beginApprovalDate != null and params.beginApprovalDate != '' and params.endApprovalDate != null and params.endApprovalDate != ''"> and a.approval_date between #{params.beginApprovalDate} and #{params.endApprovalDate}</if>
+            <if test="params.beginCreationTime != null and params.beginCreationTime != '' and params.endCreationTime != null and params.endCreationTime != ''"> and a.creation_time between #{params.beginCreationTime} and #{params.endCreationTime}</if>
+        </where>
+    </select>
+
+    <select id="selectQuotationList" parameterType="Quotation" resultMap="QuotationResult">
+        <include refid="selectQuotationVo"/>
+        <where>
+            <if test="quotationNumber != null  and quotationNumber != ''"> and a.quotation_number like concat('%', #{quotationNumber}, '%')</if>
+            <if test="customerName != null  and customerName != ''"> and a.customer_name like concat('%', #{customerName}, '%')</if>
+            <if test="destinationCountry != null  and destinationCountry != ''"> and a.destination_country = #{destinationCountry}</if>
+            <if test="formStatus != null "> and a.form_status = #{formStatus}</if>
+            <if test="params.beginApprovalDate != null and params.beginApprovalDate != '' and params.endApprovalDate != null and params.endApprovalDate != ''">
+             and a.approval_date between #{params.beginApprovalDate} and #{params.endApprovalDate}
+             </if>
+            <if test="params.beginCreationTime != null and params.beginCreationTime != '' and params.endCreationTime != null and params.endCreationTime != ''">
+             and a.creation_time between #{params.beginCreationTime} and #{params.endCreationTime}
+            </if>
+            <if test="keyword != null  and keyword != ''">
+             and ( a.quotation_number like concat(#{keyword}, '%')
+             or a.customer_name like concat(#{keyword}, '%') )
+            </if>
+            <if test="params.productNumber != null and params.productNumber != '' ">
+                and exists (select 1 from quotation_details d where d.product_number like concat('%', #{params.productNumber}, '%') and d.quotation_id = a.id)
+            </if>
+            <if test="params.productColorNumber != null and params.productColorNumber != '' ">
+                and exists (select 1 from quotation_details d where d.product_color_number like concat('%', #{params.productColorNumber}, '%') and d.quotation_id = a.id)
+            </if>
+            <if test="params.materialDescription != null and params.materialDescription != '' ">
+                and exists (select 1 from quotation_details d where d.material_description like concat('%', #{params.materialDescription}, '%') and d.quotation_id = a.id)
+            </if>
+            <if test="params.englishDescription != null and params.englishDescription != '' ">
+                and exists (select 1 from quotation_details d where d.english_description like concat('%', #{params.englishDescription}, '%') and d.quotation_id = a.id)
+            </if>
+        </where>
+        order by a.id desc
+    </select>
+
+    <select id="selectQuotationById" parameterType="Long" resultMap="QuotationQuotationDetailsResult">
+        select a.id, a.quotation_number, a.customer_id, a.customer_name, a.destination_country_id, a.destination_country, a.trade_terms, a.total_quantity_ordered, a.total_amount_ordered, a.attachment_path, a.remarks, a.form_status, a.approval_date, a.approver, a.creator, a.creation_time, a.modifier, a.modification_time,
+         b.id as sub_id, b.product_id as sub_product_id, b.quotation_id as sub_quotation_id, b.material_image_path as sub_material_image_path, b.product_number as sub_product_number, b.material_description as sub_material_description, b.old_material_number as sub_old_material_number, b.material_id as sub_material_id, b.material_type as sub_material_type, b.english_description as sub_english_description, b.product_color_number as sub_product_color_number, b.unit as sub_unit, b.unit_price as sub_unit_price, b.discount as sub_discount, b.order_unit_price as sub_order_unit_price, b.order_quantity as sub_order_quantity, b.order_amount as sub_order_amount, b.minimum_order_quantity as sub_minimum_order_quantity, b.us_dollar_price as sub_us_dollar_price, b.inner_box_quantity as sub_inner_box_quantity, b.outer_box_quantity as sub_outer_box_quantity, b.base_unit as sub_base_unit, b.inner_box_length as sub_inner_box_length, b.inner_box_width as sub_inner_box_width, b.inner_box_height as sub_inner_box_height, b.outer_box_length as sub_outer_box_length, b.outer_box_width as sub_outer_box_width, b.outer_box_height as sub_outer_box_height,
+         b.remarks as sub_remarks, b.form_status as sub_form_status, b.approval_date as sub_approval_date, b.approver as sub_approver, b.creator as sub_creator, b.creation_time as sub_creation_time, b.modifier as sub_modifier, b.modification_time as sub_modification_time,
+         b.cubic_foot as sub_cubic_foot, b.moq_quantity as sub_moq_quantity, b.moq_cases as sub_moq_cases
+        from quotation a
+        left join quotation_details b on b.quotation_id = a.id
+        where a.id = #{id}
+    </select>
+
+    <insert id="insertQuotation" parameterType="Quotation" useGeneratedKeys="true" keyProperty="id">
+        insert into quotation
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="quotationNumber != null">quotation_number,</if>
+            <if test="customerId != null">customer_id,</if>
+            <if test="customerName != null">customer_name,</if>
+            <if test="destinationCountryId != null">destination_country_id,</if>
+            <if test="destinationCountry != null">destination_country,</if>
+            <if test="tradeTerms != null">trade_terms,</if>
+            <if test="totalQuantityOrdered != null">total_quantity_ordered,</if>
+            <if test="totalAmountOrdered != null">total_amount_ordered,</if>
+            <if test="attachmentPath != null">attachment_path,</if>
+            <if test="remarks != null">remarks,</if>
+            <if test="formStatus != null">form_status,</if>
+            <if test="approvalDate != null">approval_date,</if>
+            <if test="approver != null">approver,</if>
+            <if test="creator != null">creator,</if>
+            <if test="creationTime != null">creation_time,</if>
+            <if test="modifier != null">modifier,</if>
+            <if test="modificationTime != null">modification_time,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="quotationNumber != null">#{quotationNumber},</if>
+            <if test="customerId != null">#{customerId},</if>
+            <if test="customerName != null">#{customerName},</if>
+            <if test="destinationCountryId != null">#{destinationCountryId},</if>
+            <if test="destinationCountry != null">#{destinationCountry},</if>
+            <if test="tradeTerms != null">#{tradeTerms},</if>
+            <if test="totalQuantityOrdered != null">#{totalQuantityOrdered},</if>
+            <if test="totalAmountOrdered != null">#{totalAmountOrdered},</if>
+            <if test="attachmentPath != null">#{attachmentPath},</if>
+            <if test="remarks != null">#{remarks},</if>
+            <if test="formStatus != null">#{formStatus},</if>
+            <if test="approvalDate != null">#{approvalDate},</if>
+            <if test="approver != null">#{approver},</if>
+            <if test="creator != null">#{creator},</if>
+            <if test="creationTime != null">#{creationTime},</if>
+            <if test="modifier != null">#{modifier},</if>
+            <if test="modificationTime != null">#{modificationTime},</if>
+        </trim>
+    </insert>
+
+    <update id="updateQuotationWithoutNullCheck" parameterType="Quotation">
+        update quotation
+        <trim prefix="SET" suffixOverrides=",">
+            quotation_number = #{quotationNumber},
+            customer_id = #{customerId},
+            customer_name = #{customerName},
+            destination_country_id = #{destinationCountryId},
+            destination_country = #{destinationCountry},
+            trade_terms = #{tradeTerms},
+            total_quantity_ordered = #{totalQuantityOrdered},
+            total_amount_ordered = #{totalAmountOrdered},
+            attachment_path = #{attachmentPath},
+            remarks = #{remarks},
+            form_status = #{formStatus},
+            approval_date = #{approvalDate},
+            approver = #{approver},
+            modifier = #{modifier},
+            modification_time = #{modificationTime},
+        </trim>
+        where id = #{id}
+    </update>
+
+    <update id="updateQuotation" parameterType="Quotation">
+        update quotation
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="quotationNumber != null">quotation_number = #{quotationNumber},</if>
+            <if test="customerId != null">customer_id = #{customerId},</if>
+            <if test="customerName != null">customer_name = #{customerName},</if>
+            <if test="destinationCountryId != null">destination_country_id = #{destinationCountryId},</if>
+            <if test="destinationCountry != null">destination_country = #{destinationCountry},</if>
+            <if test="tradeTerms != null">trade_terms = #{tradeTerms},</if>
+            <if test="totalQuantityOrdered != null">total_quantity_ordered = #{totalQuantityOrdered},</if>
+            <if test="totalAmountOrdered != null">total_amount_ordered = #{totalAmountOrdered},</if>
+            <if test="attachmentPath != null">attachment_path = #{attachmentPath},</if>
+            <if test="remarks != null">remarks = #{remarks},</if>
+            <if test="formStatus != null">form_status = #{formStatus},</if>
+            <if test="approvalDate != null">approval_date = #{approvalDate},</if>
+            <if test="approver != null">approver = #{approver},</if>
+            <if test="creator != null">creator = #{creator},</if>
+            <if test="creationTime != null">creation_time = #{creationTime},</if>
+            <if test="modifier != null">modifier = #{modifier},</if>
+            <if test="modificationTime != null">modification_time = #{modificationTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteQuotationById" parameterType="Long">
+        delete from quotation where id = #{id}
+    </delete>
+
+    <delete id="deleteQuotationByIds" parameterType="String">
+        delete from quotation where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <delete id="deleteQuotationDetailsByQuotationIds" parameterType="String">
+        delete from quotation_details where quotation_id in
+        <foreach item="quotationId" collection="array" open="(" separator="," close=")">
+            #{quotationId}
+        </foreach>
+    </delete>
+
+    <delete id="deleteQuotationDetailsByQuotationId" parameterType="Long">
+        delete from quotation_details where quotation_id = #{quotationId}
+    </delete>
+
+    <insert id="batchQuotationDetails">
+        insert into quotation_details( id, product_id, quotation_id, material_image_path, product_number, material_description, old_material_number, material_id, material_type, english_description, product_color_number, unit, unit_price, discount, order_unit_price, order_quantity, order_amount, minimum_order_quantity, us_dollar_price, inner_box_quantity, outer_box_quantity, base_unit, inner_box_length, inner_box_width, inner_box_height, outer_box_length, outer_box_width, outer_box_height, cubic_foot,moq_cases,moq_quantity, remarks, form_status, approval_date, approver, creator, creation_time, modifier, modification_time) values
+        <foreach item="item" index="index" collection="list" separator=",">
+            ( #{item.id}, #{item.productId}, #{item.quotationId}, #{item.materialImagePath}, #{item.productNumber}, #{item.materialDescription}, #{item.oldMaterialNumber},  #{item.materialId}, #{item.materialType}, #{item.englishDescription}, #{item.productColorNumber}, #{item.unit}, #{item.unitPrice}, #{item.discount}, #{item.orderUnitPrice}, #{item.orderQuantity}, #{item.orderAmount}, #{item.minimumOrderQuantity}, #{item.usDollarPrice}, #{item.innerBoxQuantity}, #{item.outerBoxQuantity}, #{item.baseUnit}, #{item.innerBoxLength}, #{item.innerBoxWidth}, #{item.innerBoxHeight}, #{item.outerBoxLength}, #{item.outerBoxWidth}, #{item.outerBoxHeight}, #{item.cubicFoot},#{item.moqCases}, #{item.moqQuantity}, #{item.remarks}, #{item.formStatus}, #{item.approvalDate}, #{item.approver}, #{item.creator}, #{item.creationTime}, #{item.modifier}, #{item.modificationTime})
+        </foreach>
+    </insert>
+</mapper>

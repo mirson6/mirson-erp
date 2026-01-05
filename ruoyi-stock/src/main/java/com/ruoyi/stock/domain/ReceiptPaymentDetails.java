@@ -1,0 +1,225 @@
+package com.ruoyi.stock.domain;
+
+import java.math.BigDecimal;
+import java.util.Date;
+import com.fasterxml.jackson.annotation.JsonFormat;
+import org.apache.commons.lang3.builder.ToStringBuilder;
+import org.apache.commons.lang3.builder.ToStringStyle;
+import com.ruoyi.common.annotation.Excel;
+import com.ruoyi.common.core.domain.BaseEntity;
+
+/**
+ * 收款单收款明细对象 receipt_payment_details
+ * 
+ * @author ruoyi
+ * @date 2024-06-25
+ */
+public class ReceiptPaymentDetails extends BaseEntity
+{
+    private static final long serialVersionUID = 1L;
+
+    /** ID */
+    private Long id;
+
+    /** 收款单ID */
+    @Excel(name = "收款单ID")
+    private Long receiptMainId;
+
+    /** 收款单号 */
+    @Excel(name = "收款单号")
+    private String receiptNumber;
+
+    /** 总金额 */
+    @Excel(name = "总金额")
+    private BigDecimal totalAmount;
+
+    /** 已收款金额 */
+    @Excel(name = "已收款金额")
+    private BigDecimal receivedAmount;
+
+    /** 本次收款金额 */
+    @Excel(name = "本次收款金额")
+    private BigDecimal currentReceivedAmount;
+
+    /** 收款日期 */
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+    @Excel(name = "收款日期", width = 30, dateFormat = "yyyy-MM-dd")
+    private Date receiptDate;
+
+    /** 操作人编号 */
+    @Excel(name = "操作人编号")
+    private String operatorCode;
+
+    /** 操作人姓名 */
+    @Excel(name = "操作人姓名")
+    private String operatorName;
+
+    /** 备注 */
+    @Excel(name = "备注")
+    private String remarks;
+
+    /** 创建人 */
+    @Excel(name = "创建人")
+    private String creator;
+
+    /** 创建时间 */
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+    @Excel(name = "创建时间", width = 30, dateFormat = "yyyy-MM-dd")
+    private Date creationTime;
+
+    /** 修改人 */
+    @Excel(name = "修改人")
+    private String modifier;
+
+    /** 修改时间 */
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+    @Excel(name = "修改时间", width = 30, dateFormat = "yyyy-MM-dd")
+    private Date modificationTime;
+
+    public void setId(Long id) 
+    {
+        this.id = id;
+    }
+
+    public Long getId() 
+    {
+        return id;
+    }
+    public void setReceiptMainId(Long receiptMainId) 
+    {
+        this.receiptMainId = receiptMainId;
+    }
+
+    public Long getReceiptMainId() 
+    {
+        return receiptMainId;
+    }
+    public void setReceiptNumber(String receiptNumber) 
+    {
+        this.receiptNumber = receiptNumber;
+    }
+
+    public String getReceiptNumber() 
+    {
+        return receiptNumber;
+    }
+    public void setTotalAmount(BigDecimal totalAmount) 
+    {
+        this.totalAmount = totalAmount;
+    }
+
+    public BigDecimal getTotalAmount() 
+    {
+        return totalAmount;
+    }
+    public void setReceivedAmount(BigDecimal receivedAmount) 
+    {
+        this.receivedAmount = receivedAmount;
+    }
+
+    public BigDecimal getReceivedAmount() 
+    {
+        return receivedAmount;
+    }
+    public void setCurrentReceivedAmount(BigDecimal currentReceivedAmount) 
+    {
+        this.currentReceivedAmount = currentReceivedAmount;
+    }
+
+    public BigDecimal getCurrentReceivedAmount() 
+    {
+        return currentReceivedAmount;
+    }
+    public void setReceiptDate(Date receiptDate) 
+    {
+        this.receiptDate = receiptDate;
+    }
+
+    public Date getReceiptDate() 
+    {
+        return receiptDate;
+    }
+    public void setOperatorCode(String operatorCode) 
+    {
+        this.operatorCode = operatorCode;
+    }
+
+    public String getOperatorCode() 
+    {
+        return operatorCode;
+    }
+    public void setOperatorName(String operatorName) 
+    {
+        this.operatorName = operatorName;
+    }
+
+    public String getOperatorName() 
+    {
+        return operatorName;
+    }
+    public void setRemarks(String remarks) 
+    {
+        this.remarks = remarks;
+    }
+
+    public String getRemarks() 
+    {
+        return remarks;
+    }
+    public void setCreator(String creator) 
+    {
+        this.creator = creator;
+    }
+
+    public String getCreator() 
+    {
+        return creator;
+    }
+    public void setCreationTime(Date creationTime) 
+    {
+        this.creationTime = creationTime;
+    }
+
+    public Date getCreationTime() 
+    {
+        return creationTime;
+    }
+    public void setModifier(String modifier) 
+    {
+        this.modifier = modifier;
+    }
+
+    public String getModifier() 
+    {
+        return modifier;
+    }
+    public void setModificationTime(Date modificationTime) 
+    {
+        this.modificationTime = modificationTime;
+    }
+
+    public Date getModificationTime() 
+    {
+        return modificationTime;
+    }
+
+    @Override
+    public String toString() {
+        return new ToStringBuilder(this,ToStringStyle.MULTI_LINE_STYLE)
+            .append("id", getId())
+            .append("receiptMainId", getReceiptMainId())
+            .append("receiptNumber", getReceiptNumber())
+            .append("totalAmount", getTotalAmount())
+            .append("receivedAmount", getReceivedAmount())
+            .append("currentReceivedAmount", getCurrentReceivedAmount())
+            .append("receiptDate", getReceiptDate())
+            .append("operatorCode", getOperatorCode())
+            .append("operatorName", getOperatorName())
+            .append("remarks", getRemarks())
+            .append("creator", getCreator())
+            .append("creationTime", getCreationTime())
+            .append("modifier", getModifier())
+            .append("modificationTime", getModificationTime())
+            .toString();
+    }
+}

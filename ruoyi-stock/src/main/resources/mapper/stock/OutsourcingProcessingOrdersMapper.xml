@@ -1,0 +1,374 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.stock.mapper.OutsourcingProcessingOrdersMapper">
+
+    <resultMap type="OutsourcingProcessingOrders" id="OutsourcingProcessingOrdersResult">
+        <result property="id"    column="id"    />
+        <result property="outsourcingOrderNumber"    column="outsourcing_order_number"    />
+        <result property="productionTaskDetailId"    column="production_task_detail_id"    />
+        <result property="supplierCode"    column="supplier_code"    />
+        <result property="supplierName"    column="supplier_name"    />
+        <result property="orderDate"    column="order_date"    />
+        <result property="supplierSettlementFlag"    column="supplier_settlement_flag"    />
+        <result property="deliveryDate"    column="delivery_date"    />
+        <result property="factory"    column="factory"    />
+        <result property="workCenter"    column="work_center"    />
+        <result property="purchaseType"    column="purchase_type"    />
+        <result property="outsourcedProcessingPoint"    column="outsourced_processing_point"    />
+        <result property="standardOrder"    column="standard_order"    />
+        <result property="materialCode"    column="material_code"    />
+        <result property="materialId"    column="material_id"    />
+        <result property="materialDescription"    column="material_description"    />
+        <result property="processCode"    column="process_code"    />
+        <result property="processDescription"    column="process_description"    />
+        <result property="processingQuantity"    column="processing_quantity"    />
+        <result property="processingUnitPrice"    column="processing_unit_price"    />
+        <result property="totalProcessingAmount"    column="total_processing_amount"    />
+        <result property="unreceivedQuantity"    column="unreceived_quantity"    />
+        <result property="receivedQuantity"    column="received_quantity"    />
+        <result property="remarks"    column="remarks"    />
+        <result property="paymentedQuantity"    column="paymented_quantity"    />
+        <result property="formStatus"    column="form_status"    />
+        <result property="productionStatus"    column="production_status"    />
+        <result property="paymentedAmount"    column="paymented_amount"    />
+        <result property="approver"    column="approver"    />
+        <result property="approvalDate"    column="approval_date"    />
+        <result property="creator"    column="creator"    />
+        <result property="creationTime"    column="creation_time"    />
+        <result property="modifier"    column="modifier"    />
+        <result property="modificationTime"    column="modification_time"    />
+    </resultMap>
+
+    <resultMap id="OutsourcingProcessingOrdersOutsourcingProcessingOrdersDetailsResult" type="OutsourcingProcessingOrders" extends="OutsourcingProcessingOrdersResult">
+        <collection property="outsourcingProcessingOrdersDetailsList" notNullColumn="sub_id" javaType="java.util.List" resultMap="OutsourcingProcessingOrdersDetailsResult" />
+    </resultMap>
+
+    <resultMap type="OutsourcingProcessingOrdersDetails" id="OutsourcingProcessingOrdersDetailsResult">
+        <result property="id"    column="sub_id"    />
+        <result property="outsourcingOrderNumber"    column="sub_outsourcing_order_number"    />
+        <result property="outsourcingProcessingOrdersId"    column="sub_outsourcing_processing_orders_id"    />
+        <result property="productionTaskDetailId"    column="sub_production_task_detail_id"    />
+        <result property="standardOrder"    column="sub_standard_order"    />
+        <result property="salesItemNumber"    column="sub_sales_item_number"    />
+        <result property="materialId"    column="sub_material_id"    />
+        <result property="materialCode"    column="sub_material_code"    />
+        <result property="materialDescription"    column="sub_material_description"    />
+        <result property="unit"    column="sub_unit"    />
+        <result property="materialType"    column="sub_material_type"    />
+        <result property="requiredQuantity"    column="sub_required_quantity"    />
+        <result property="materialCategory"    column="sub_material_category"    />
+        <result property="usage"    column="sub_usage"    />
+        <result property="componentId"    column="sub_component_id"    />
+        <result property="basicUseQuantity"    column="sub_basic_use_quantity"    />
+        <result property="componentCode"    column="sub_component_code"    />
+        <result property="basicQuantity"    column="sub_basic_quantity"    />
+        <result property="componentName"    column="sub_component_name"    />
+        <result property="componentType"    column="sub_component_type"    />
+        <result property="issuedQuantity"    column="sub_issued_quantity"    />
+        <result property="componentCategory"    column="sub_component_category"    />
+        <result property="pendingQuantity"    column="sub_pending_quantity"    />
+        <result property="componentDescription"    column="sub_component_description"    />
+        <result property="inventoryQuantity"    column="sub_inventory_quantity"    />
+        <result property="currentIssueQuantity"    column="sub_current_issue_quantity"    />
+        <result property="canBeFinishedQuantity"    column="sub_can_be_finished_quantity"    />
+        <result property="warehouseForIssue"    column="sub_warehouse_for_issue"    />
+        <result property="remarks"    column="sub_remarks"    />
+        <result property="creator"    column="sub_creator"    />
+        <result property="creationTime"    column="sub_creation_time"    />
+        <result property="modifier"    column="sub_modifier"    />
+        <result property="modificationTime"    column="sub_modification_time"    />
+    </resultMap>
+
+    <resultMap type="OutsourcingProcessingOrdersDetails" id="OutsourcingProcessingOrdersDetailsResultVO">
+        <result property="id"    column="id"    />
+        <result property="outsourcingOrderNumber"    column="outsourcing_order_number"    />
+        <result property="outsourcingProcessingOrdersId"    column="outsourcing_processing_orders_id"    />
+        <result property="productionTaskDetailId"    column="production_task_detail_id"    />
+        <result property="standardOrder"    column="standard_order"    />
+        <result property="salesItemNumber"    column="sales_item_number"    />
+        <result property="materialCode"    column="material_code"    />
+        <result property="materialId"    column="material_id"    />
+        <result property="materialDescription"    column="material_description"    />
+        <result property="unit"    column="unit"    />
+        <result property="materialType"    column="material_type"    />
+        <result property="requiredQuantity"    column="required_quantity"    />
+        <result property="materialCategory"    column="material_category"    />
+        <result property="usage"    column="usage"    />
+        <result property="componentId"    column="component_id"    />
+        <result property="basicUseQuantity"    column="basic_use_quantity"    />
+        <result property="componentCode"    column="component_code"    />
+        <result property="basicQuantity"    column="basic_quantity"    />
+        <result property="componentName"    column="component_name"    />
+        <result property="issuedQuantity"    column="issued_quantity"    />
+        <result property="componentType"    column="component_type"    />
+        <result property="pendingQuantity"    column="pending_quantity"    />
+        <result property="componentCategory"    column="component_category"    />
+        <result property="inventoryQuantity"    column="inventory_quantity"    />
+        <result property="componentDescription"    column="component_description"    />
+        <result property="currentIssueQuantity"    column="current_issue_quantity"    />
+        <result property="canBeFinishedQuantity"    column="can_be_finished_quantity"    />
+        <result property="warehouseForIssue"    column="warehouse_for_issue"    />
+        <result property="remarks"    column="remarks"    />
+        <result property="creator"    column="creator"    />
+        <result property="creationTime"    column="creation_time"    />
+        <result property="modifier"    column="modifier"    />
+        <result property="modificationTime"    column="modification_time"    />
+    </resultMap>
+
+
+    <sql id="selectOutsourcingProcessingOrdersDetailsVo">
+        select a.id, a.outsourcing_order_number, a.outsourcing_processing_orders_id, a.production_task_detail_id, a.standard_order, a.sales_item_number, a.material_id, a.material_code, a.material_description, a.unit, a.required_quantity, a.`usage`, a.basic_use_quantity, a.basic_quantity, a.issued_quantity, a.pending_quantity, a.inventory_quantity, a.current_issue_quantity, a.can_be_finished_quantity, a.warehouse_for_issue, a.remarks, a.creator, a.creation_time, a.modifier, a.modification_time from outsourcing_processing_orders_details a
+    </sql>
+
+    <select id="selectOutsourcingProcessingOrdersDetailsByProductionTaskDetailId" resultMap="OutsourcingProcessingOrdersDetailsResultVO">
+        <include refid="selectOutsourcingProcessingOrdersDetailsVo"/>
+        where production_task_detail_id = #{productionTaskDetailId}
+    </select>
+
+    <update id="batchUpdateOutsourcingProcessingOrdersDetailsQuantity">
+        UPDATE outsourcing_processing_orders_details d
+            LEFT JOIN production_task_detail_outsourcing o ON ( d.production_task_detail_id = o.production_task_detail_id AND d.material_id = o.material_id )
+            SET d.issued_quantity = o.issued_quantity,
+                d.pending_quantity = o.pending_quantity,
+                d.current_issue_quantity = o.pending_quantity
+        WHERE
+            o.production_task_detail_id IS NOT NULL
+          AND o.material_id IS NOT NULL
+          AND d.production_task_detail_id = #{productionTaskDetailId}
+    </update>
+
+    <sql id="selectOutsourcingProcessingOrdersVo">
+        select a.id, a.outsourcing_order_number, a.production_task_detail_id, a.supplier_code, a.supplier_name, a.order_date, a.supplier_settlement_flag, a.delivery_date, a.factory, a.work_center, a.purchase_type, a.outsourced_processing_point, a.standard_order, a.material_id, a.material_code, a.material_description, a.process_code, a.process_description, a.processing_quantity, a.processing_unit_price, a.total_processing_amount, a.unreceived_quantity, a.received_quantity, a.remarks, a.form_status, a.production_status, a.paymented_quantity, a.paymented_amount, a.approver, a.approval_date, a.creator, a.creation_time, a.modifier, a.modification_time  from outsourcing_processing_orders a
+    </sql>
+
+    <select id="selectOutsourcingProcessingOrdersList" parameterType="OutsourcingProcessingOrders"  resultMap="OutsourcingProcessingOrdersResult" >
+        <include refid="selectOutsourcingProcessingOrdersVo"/>
+        <where>
+            <if test="outsourcingOrderNumber != null  and outsourcingOrderNumber != ''"> and a.outsourcing_order_number like concat('%', #{outsourcingOrderNumber}, '%')</if>
+            <if test="supplierCode != null  and supplierCode != ''"> and a.supplier_code like concat('%', #{supplierCode}, '%')</if>
+            <if test="supplierName != null  and supplierName != ''"> and a.supplier_name like concat('%', #{supplierName}, '%')</if>
+            <if test="params.beginOrderDate != null and params.beginOrderDate != '' and params.endOrderDate != null and params.endOrderDate != ''"> and a.order_date between #{params.beginOrderDate} and #{params.endOrderDate}</if>
+            <if test="supplierSettlementFlag != null  and supplierSettlementFlag != ''"> and a.supplier_settlement_flag = #{supplierSettlementFlag}</if>
+            <if test="params.beginDeliveryDate != null and params.beginDeliveryDate != '' and params.endDeliveryDate != null and params.endDeliveryDate != ''"> and a.delivery_date between #{params.beginDeliveryDate} and #{params.endDeliveryDate}</if>
+            <if test="factory != null  and factory != ''"> and a.factory = #{factory}</if>
+            <if test="purchaseType != null  and purchaseType != ''"> and a.purchase_type = #{purchaseType}</if>
+            <if test="materialId != null  and materialId != ''"> and a.material_id = #{materialId}</if>
+            <if test="paymentedQuantity != null "> and a.paymented_quantity = #{paymentedQuantity}</if>
+            <if test="formStatus != null  and formStatus != ''"> and a.form_status = #{formStatus}</if>
+            <if test="productionStatus != null  and productionStatus != ''"> and a.production_status = #{productionStatus}</if>
+            <if test="paymentedAmount != null "> and a.paymented_amount = #{paymentedAmount}</if>
+        </where>
+        order by a.id desc
+    </select>
+
+    <select id="selectOutsourcingProcessingOrdersListByMonth"  resultMap="OutsourcingProcessingOrdersResult" >
+        <include refid="selectOutsourcingProcessingOrdersVo"/>
+        where a.creation_time &gt;= #{startMonthDate} and a.creation_time &lt;= #{endMonthDate}
+          and a.supplier_settlement_flag = '是'
+          and a.received_quantity &gt; 0
+          and COALESCE(a.paymented_quantity, 0) &lt; a.received_quantity
+          and a.form_status = '2'
+    </select>
+
+
+    <select id="selectOutsourcingProcessingOrdersById" parameterType="Long" resultMap="OutsourcingProcessingOrdersOutsourcingProcessingOrdersDetailsResult">
+        select a.id, a.outsourcing_order_number, a.production_task_detail_id, a.supplier_code, a.supplier_name, a.order_date, a.supplier_settlement_flag, a.delivery_date, a.factory, a.work_center, a.purchase_type, a.outsourced_processing_point, a.standard_order, a.material_id, a.material_code, a.material_description, a.process_code, a.process_description, a.processing_quantity, a.processing_unit_price, a.total_processing_amount, a.unreceived_quantity, a.received_quantity, a.remarks, a.paymented_quantity, a.form_status, a.production_status, a.paymented_amount, a.approver, a.approval_date, a.creator, a.creation_time, a.modifier, a.modification_time,
+               b.id as sub_id, b.outsourcing_order_number as sub_outsourcing_order_number, b.outsourcing_processing_orders_id as sub_outsourcing_processing_orders_id, b.production_task_detail_id as sub_production_task_detail_id, b.standard_order as sub_standard_order, b.sales_item_number as sub_sales_item_number, b.material_id as sub_material_id, b.material_code as sub_material_code, b.material_description as sub_material_description, b.unit as sub_unit, b.material_type as sub_material_type, b.required_quantity as sub_required_quantity, b.material_category as sub_material_category, b.usage as sub_usage, b.component_id as sub_component_id, b.basic_use_quantity as sub_basic_use_quantity, b.component_code as sub_component_code, b.basic_quantity as sub_basic_quantity, b.component_name as sub_component_name, b.component_type as sub_component_type, b.issued_quantity as sub_issued_quantity, b.component_category as sub_component_category, b.pending_quantity as sub_pending_quantity, b.component_description as sub_component_description, b.inventory_quantity as sub_inventory_quantity, b.current_issue_quantity as sub_current_issue_quantity, b.can_be_finished_quantity as sub_can_be_finished_quantity, b.warehouse_for_issue as sub_warehouse_for_issue, b.remarks as sub_remarks, b.creator as sub_creator, b.creation_time as sub_creation_time, b.modifier as sub_modifier, b.modification_time as sub_modification_time
+        from outsourcing_processing_orders a
+                 left join outsourcing_processing_orders_details b on b.outsourcing_processing_orders_id = a.id
+        where a.id = #{id}
+    </select>
+
+    <insert id="insertOutsourcingProcessingOrders" parameterType="OutsourcingProcessingOrders" useGeneratedKeys="true" keyProperty="id">
+        insert into outsourcing_processing_orders
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="outsourcingOrderNumber != null">outsourcing_order_number,</if>
+            <if test="productionTaskDetailId != null">production_task_detail_id,</if>
+            <if test="supplierCode != null">supplier_code,</if>
+            <if test="supplierName != null">supplier_name,</if>
+            <if test="orderDate != null">order_date,</if>
+            <if test="supplierSettlementFlag != null">supplier_settlement_flag,</if>
+            <if test="deliveryDate != null">delivery_date,</if>
+            <if test="factory != null">factory,</if>
+            <if test="workCenter != null">work_center,</if>
+            <if test="purchaseType != null">purchase_type,</if>
+            <if test="outsourcedProcessingPoint != null">outsourced_processing_point,</if>
+            <if test="standardOrder != null">standard_order,</if>
+            <if test="materialCode != null">material_code,</if>
+            <if test="materialId != null">material_id,</if>
+            <if test="materialDescription != null">material_description,</if>
+            <if test="processCode != null">process_code,</if>
+            <if test="processDescription != null">process_description,</if>
+            <if test="processingQuantity != null">processing_quantity,</if>
+            <if test="processingUnitPrice != null">processing_unit_price,</if>
+            <if test="totalProcessingAmount != null">total_processing_amount,</if>
+            <if test="unreceivedQuantity != null">unreceived_quantity,</if>
+            <if test="receivedQuantity != null">received_quantity,</if>
+            <if test="remarks != null">remarks,</if>
+            <if test="paymentedQuantity != null">paymented_quantity,</if>
+            <if test="formStatus != null">form_status,</if>
+            <if test="productionStatus != null">production_status,</if>
+            <if test="paymentedAmount != null">paymented_amount,</if>
+            <if test="approver != null">approver,</if>
+            <if test="approvalDate != null">approval_date,</if>
+            <if test="creator != null">creator,</if>
+            <if test="creationTime != null">creation_time,</if>
+            <if test="modifier != null">modifier,</if>
+            <if test="modificationTime != null">modification_time,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="outsourcingOrderNumber != null">#{outsourcingOrderNumber},</if>
+            <if test="productionTaskDetailId != null">#{productionTaskDetailId},</if>
+            <if test="supplierCode != null">#{supplierCode},</if>
+            <if test="supplierName != null">#{supplierName},</if>
+            <if test="orderDate != null">#{orderDate},</if>
+            <if test="supplierSettlementFlag != null">#{supplierSettlementFlag},</if>
+            <if test="deliveryDate != null">#{deliveryDate},</if>
+            <if test="factory != null">#{factory},</if>
+            <if test="workCenter != null">#{workCenter},</if>
+            <if test="purchaseType != null">#{purchaseType},</if>
+            <if test="outsourcedProcessingPoint != null">#{outsourcedProcessingPoint},</if>
+            <if test="standardOrder != null">#{standardOrder},</if>
+            <if test="materialCode != null">#{materialCode},</if>
+            <if test="materialId != null">#{materialId},</if>
+            <if test="materialDescription != null">#{materialDescription},</if>
+            <if test="processCode != null">#{processCode},</if>
+            <if test="processDescription != null">#{processDescription},</if>
+            <if test="processingQuantity != null">#{processingQuantity},</if>
+            <if test="processingUnitPrice != null">#{processingUnitPrice},</if>
+            <if test="totalProcessingAmount != null">#{totalProcessingAmount},</if>
+            <if test="unreceivedQuantity != null">#{unreceivedQuantity},</if>
+            <if test="receivedQuantity != null">#{receivedQuantity},</if>
+            <if test="remarks != null">#{remarks},</if>
+            <if test="paymentedQuantity != null">#{paymentedQuantity},</if>
+            <if test="formStatus != null">#{formStatus},</if>
+            <if test="productionStatus != null">#{productionStatus},</if>
+            <if test="paymentedAmount != null">#{paymentedAmount},</if>
+            <if test="approver != null">#{approver},</if>
+            <if test="approvalDate != null">#{approvalDate},</if>
+            <if test="creator != null">#{creator},</if>
+            <if test="creationTime != null">#{creationTime},</if>
+            <if test="modifier != null">#{modifier},</if>
+            <if test="modificationTime != null">#{modificationTime},</if>
+        </trim>
+    </insert>
+
+
+    <update id="updateOutsourcingProcessingOrdersWithoutNullCheck" parameterType="OutsourcingProcessingOrders">
+        update outsourcing_processing_orders
+        <trim prefix="SET" suffixOverrides=",">
+            outsourcing_order_number = #{outsourcingOrderNumber},
+            production_task_detail_id = #{productionTaskDetailId},
+            supplier_code = #{supplierCode},
+            supplier_name = #{supplierName},
+            order_date = #{orderDate},
+            supplier_settlement_flag = #{supplierSettlementFlag},
+            delivery_date = #{deliveryDate},
+            factory = #{factory},
+            work_center = #{workCenter},
+            purchase_type = #{purchaseType},
+            outsourced_processing_point = #{outsourcedProcessingPoint},
+            standard_order = #{standardOrder},
+            material_code = #{materialCode},
+            material_id = #{materialId},
+            material_description = #{materialDescription},
+            process_code = #{processCode},
+            process_description = #{processDescription},
+            processing_quantity = #{processingQuantity},
+            processing_unit_price = #{processingUnitPrice},
+            total_processing_amount = #{totalProcessingAmount},
+            unreceived_quantity = #{unreceivedQuantity},
+            received_quantity = #{receivedQuantity},
+            remarks = #{remarks},
+            paymented_quantity = #{paymentedQuantity},
+            form_status = #{formStatus},
+            production_status = #{productionStatus},
+            paymented_amount = #{paymentedAmount},
+            approver = #{approver},
+            approval_date = #{approvalDate},
+            modifier = #{modifier},
+            modification_time = #{modificationTime},
+        </trim>
+        where id = #{id}
+    </update>
+
+    <update id="updateOutsourcingProcessingOrders" parameterType="OutsourcingProcessingOrders">
+        update outsourcing_processing_orders
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="outsourcingOrderNumber != null">outsourcing_order_number = #{outsourcingOrderNumber},</if>
+            <if test="productionTaskDetailId != null">production_task_detail_id = #{productionTaskDetailId},</if>
+            <if test="supplierCode != null">supplier_code = #{supplierCode},</if>
+            <if test="supplierName != null">supplier_name = #{supplierName},</if>
+            <if test="orderDate != null">order_date = #{orderDate},</if>
+            <if test="supplierSettlementFlag != null">supplier_settlement_flag = #{supplierSettlementFlag},</if>
+            <if test="deliveryDate != null">delivery_date = #{deliveryDate},</if>
+            <if test="factory != null">factory = #{factory},</if>
+            <if test="workCenter != null">work_center = #{workCenter},</if>
+            <if test="purchaseType != null">purchase_type = #{purchaseType},</if>
+            <if test="outsourcedProcessingPoint != null">outsourced_processing_point = #{outsourcedProcessingPoint},</if>
+            <if test="standardOrder != null">standard_order = #{standardOrder},</if>
+            <if test="materialCode != null">material_code = #{materialCode},</if>
+            <if test="materialId != null">material_id = #{materialId},</if>
+            <if test="materialDescription != null">material_description = #{materialDescription},</if>
+            <if test="processCode != null">process_code = #{processCode},</if>
+            <if test="processDescription != null">process_description = #{processDescription},</if>
+            <if test="processingQuantity != null">processing_quantity = #{processingQuantity},</if>
+            <if test="processingUnitPrice != null">processing_unit_price = #{processingUnitPrice},</if>
+            <if test="totalProcessingAmount != null">total_processing_amount = #{totalProcessingAmount},</if>
+            <if test="unreceivedQuantity != null">unreceived_quantity = #{unreceivedQuantity},</if>
+            <if test="receivedQuantity != null">received_quantity = #{receivedQuantity},</if>
+            <if test="remarks != null">remarks = #{remarks},</if>
+            <if test="paymentedQuantity != null">paymented_quantity = #{paymentedQuantity},</if>
+            <if test="formStatus != null">form_status = #{formStatus},</if>
+            <if test="productionStatus != null">production_status = #{productionStatus},</if>
+            <if test="paymentedAmount != null">paymented_amount = #{paymentedAmount},</if>
+            <if test="approver != null">approver = #{approver},</if>
+            <if test="approvalDate != null">approval_date = #{approvalDate},</if>
+            <if test="creator != null">creator = #{creator},</if>
+            <if test="creationTime != null">creation_time = #{creationTime},</if>
+            <if test="modifier != null">modifier = #{modifier},</if>
+            <if test="modificationTime != null">modification_time = #{modificationTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteOutsourcingProcessingOrdersById" parameterType="Long">
+        delete from outsourcing_processing_orders where id = #{id}
+    </delete>
+
+    <delete id="deleteOutsourcingProcessingOrdersByIds" parameterType="String">
+        delete from outsourcing_processing_orders where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <delete id="deleteOutsourcingProcessingOrdersDetailsByOutsourcingProcessingOrdersIds" parameterType="String">
+        delete from outsourcing_processing_orders_details where outsourcing_processing_orders_id in
+        <foreach item="outsourcingProcessingOrdersId" collection="array" open="(" separator="," close=")">
+            #{outsourcingProcessingOrdersId}
+        </foreach>
+    </delete>
+
+    <delete id="deleteOutsourcingProcessingOrdersDetailsByOutsourcingProcessingOrdersId" parameterType="Long">
+        delete from outsourcing_processing_orders_details where outsourcing_processing_orders_id = #{outsourcingProcessingOrdersId}
+    </delete>
+
+    <update id="updateOutsourcingProcessingOrdersDetailsQuantity" parameterType="OutsourcingProcessingOrdersDetails">
+        update outsourcing_processing_orders_details
+        set issued_quantity = #{issuedQuantity},
+            current_issue_quantity = #{currentIssueQuantity},
+            pending_quantity = #{pendingQuantity},
+            warehouse_for_issue = #{warehouseForIssue}
+            where id = #{id}
+    </update>
+
+    <insert id="batchOutsourcingProcessingOrdersDetails">
+        insert into outsourcing_processing_orders_details( id, outsourcing_order_number, outsourcing_processing_orders_id, production_task_detail_id, standard_order, sales_item_number, material_id, material_code, material_description, unit, material_type, required_quantity, material_category, `usage`, component_id, basic_use_quantity, component_code, basic_quantity, component_name, component_type, issued_quantity, component_category, pending_quantity, component_description, inventory_quantity, current_issue_quantity, can_be_finished_quantity, warehouse_for_issue, remarks, creator, creation_time, modifier, modification_time) values
+        <foreach item="item" index="index" collection="list" separator=",">
+            ( #{item.id}, #{item.outsourcingOrderNumber}, #{item.outsourcingProcessingOrdersId}, #{item.productionTaskDetailId}, #{item.standardOrder}, #{item.salesItemNumber}, #{item.materialId}, #{item.materialCode}, #{item.materialDescription}, #{item.unit}, #{item.materialType}, #{item.requiredQuantity}, #{item.materialCategory}, #{item.usage}, #{item.componentId}, #{item.basicUseQuantity}, #{item.componentCode}, #{item.basicQuantity}, #{item.componentName}, #{item.componentType}, #{item.issuedQuantity}, #{item.componentCategory}, #{item.pendingQuantity}, #{item.componentDescription}, #{item.inventoryQuantity}, #{item.currentIssueQuantity}, #{item.canBeFinishedQuantity}, #{item.warehouseForIssue}, #{item.remarks}, #{item.creator}, #{item.creationTime}, #{item.modifier}, #{item.modificationTime})
+        </foreach>
+    </insert>
+</mapper>

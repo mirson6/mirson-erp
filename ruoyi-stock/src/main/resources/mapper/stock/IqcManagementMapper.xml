@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.stock.mapper.IqcManagementMapper">
+    
+    <resultMap type="IqcManagement" id="IqcManagementResult">
+        <result property="id"    column="id"    />
+        <result property="purchaseOrderId"    column="purchase_order_id"    />
+        <result property="purchaseOrderNumber"    column="purchase_order_number"    />
+        <result property="iqcNumber"    column="iqc_number"    />
+        <result property="purchaseType"    column="purchase_type"    />
+        <result property="qcType"    column="qc_type"    />
+        <result property="supplierCode"    column="supplier_code"    />
+        <result property="supplierName"    column="supplier_name"    />
+        <result property="totalPurchaseQuantity"    column="total_purchase_quantity"    />
+        <result property="totalInspectionQuantity"    column="total_inspection_quantity"    />
+        <result property="goodQuantity"    column="good_quantity"    />
+        <result property="defectiveQuantity"    column="defective_quantity"    />
+        <result property="yieldRate"    column="yield_rate"    />
+        <result property="remarks"    column="remarks"    />
+        <result property="inspector"    column="inspector"    />
+        <result property="sourceFrom"    column="source_from"    />
+        <result property="inspectorDate"    column="inspector_date"    />
+        <result property="formStatus"    column="form_status"    />
+        <result property="approver"    column="approver"    />
+        <result property="approvalDate"    column="approval_date"    />
+        <result property="creator"    column="creator"    />
+        <result property="creationTime"    column="creation_time"    />
+        <result property="modifier"    column="modifier"    />
+        <result property="modificationTime"    column="modification_time"    />
+    </resultMap>
+
+    <resultMap id="IqcManagementIqcManagementDetailsResult" type="IqcManagement" extends="IqcManagementResult">
+        <collection property="iqcManagementDetailsList" notNullColumn="sub_id" javaType="java.util.List" resultMap="IqcManagementDetailsResult" />
+    </resultMap>
+
+    <resultMap type="IqcManagementDetails" id="IqcManagementDetailsResult">
+        <result property="id"    column="sub_id"    />
+        <result property="iqcManagementId"    column="sub_iqc_management_id"    />
+        <result property="iqcNumber"    column="sub_iqc_number"    />
+        <result property="materialId"    column="sub_material_id"    />
+        <result property="materialType"    column="sub_material_type"    />
+        <result property="materialCode"    column="sub_material_code"    />
+        <result property="materialCategory"    column="sub_material_category"    />
+        <result property="materialDescription"    column="sub_material_description"    />
+        <result property="purchaseQuantity"    column="sub_purchase_quantity"    />
+        <result property="inspectionQuantity"    column="sub_inspection_quantity"    />
+        <result property="goodQuantity"    column="sub_good_quantity"    />
+        <result property="defectiveQuantity"    column="sub_defective_quantity"    />
+        <result property="defectReason"    column="sub_defect_reason"    />
+        <result property="yieldRate"    column="sub_yield_rate"    />
+        <result property="deliveryDate"    column="sub_delivery_date"    />
+        <result property="returnFactoryQuantity"    column="sub_return_factory_quantity"    />
+        <result property="purchaseRemarks"    column="sub_purchase_remarks"    />
+        <result property="singleWeight"    column="sub_single_weight"    />
+        <result property="entryPerson"    column="sub_entry_person"    />
+        <result property="entryDate"    column="sub_entry_date"    />
+        <result property="remarks"    column="sub_remarks"    />
+        <result property="creator"    column="sub_creator"    />
+        <result property="creationTime"    column="sub_creation_time"    />
+        <result property="modifier"    column="sub_modifier"    />
+        <result property="modificationTime"    column="sub_modification_time"    />
+    </resultMap>
+
+    <sql id="selectIqcManagementVo">
+         select a.id, a.purchase_order_id, a.purchase_order_number, a.iqc_number, a.purchase_type, a.qc_type, a.supplier_code, a.supplier_name, a.total_purchase_quantity, a.total_inspection_quantity, a.good_quantity, a.defective_quantity, a.yield_rate, a.remarks, a.inspector, a.source_from, a.inspector_date, a.form_status, a.approver, a.approval_date, a.creator, a.creation_time, a.modifier, a.modification_time from iqc_management a
+    </sql>
+
+    <select id="selectIqcManagementList" parameterType="IqcManagement"  resultMap="IqcManagementResult" >
+        <include refid="selectIqcManagementVo"/>
+        <where>  
+            <if test="purchaseOrderNumber != null  and purchaseOrderNumber != ''"> and a.purchase_order_number = #{purchaseOrderNumber}</if>
+            <if test="iqcNumber != null  and iqcNumber != ''"> and a.iqc_number like concat('%', #{iqcNumber}, '%')</if>
+            <if test="purchaseType != null  and purchaseType != ''"> and a.purchase_type = #{purchaseType}</if>
+            <if test="qcType != null  and qcType != ''"> and a.qc_type = #{qcType}</if>
+            <if test="supplierCode != null  and supplierCode != ''"> and a.supplier_code = #{supplierCode}</if>
+            <if test="supplierName != null  and supplierName != ''"> and a.supplier_name like concat('%', #{supplierName}, '%')</if>
+            <if test="inspector != null  and inspector != ''"> and a.inspector = #{inspector}</if>
+            <if test="params.beginInspectorDate != null and params.beginInspectorDate != '' and params.endInspectorDate != null and params.endInspectorDate != ''"> and a.inspector_date between #{params.beginInspectorDate} and #{params.endInspectorDate}</if>
+            <if test="formStatus != null  and formStatus != ''"> and a.form_status = #{formStatus}</if>
+        </where>
+        order by a.id desc
+    </select>
+    
+    <select id="selectIqcManagementById" parameterType="Long" resultMap="IqcManagementIqcManagementDetailsResult">
+        select a.id, a.purchase_order_id, a.purchase_order_number, a.purchase_type, a.iqc_number, a.qc_type, a.supplier_code, a.supplier_name, a.total_purchase_quantity, a.total_inspection_quantity, a.good_quantity, a.defective_quantity, a.yield_rate, a.remarks, a.inspector, a.source_from, a.inspector_date, a.form_status, a.approver, a.approval_date, a.creator, a.creation_time, a.modifier, a.modification_time,
+               b.id as sub_id, b.iqc_management_id as sub_iqc_management_id, b.iqc_number as sub_iqc_number, b.material_id as sub_material_id, b.material_type as sub_material_type, b.material_code as sub_material_code, b.material_category as sub_material_category, b.material_description as sub_material_description, b.purchase_quantity as sub_purchase_quantity, b.inspection_quantity as sub_inspection_quantity, b.good_quantity as sub_good_quantity, b.defective_quantity as sub_defective_quantity, b.defect_reason as sub_defect_reason, b.yield_rate as sub_yield_rate, b.delivery_date as sub_delivery_date, b.return_factory_quantity as sub_return_factory_quantity, b.purchase_remarks as sub_purchase_remarks, b.single_weight as sub_single_weight, b.entry_person as sub_entry_person, b.entry_date as sub_entry_date, b.remarks as sub_remarks, b.creator as sub_creator, b.creation_time as sub_creation_time, b.modifier as sub_modifier, b.modification_time as sub_modification_time
+        from iqc_management a
+                 left join iqc_management_details b on b.iqc_management_id = a.id
+        where a.id = #{id}
+    </select>
+
+
+    <select id="selectIqcManagementBySourceFrom" parameterType="String" resultMap="IqcManagementIqcManagementDetailsResult">
+        select a.id, a.purchase_order_id, a.purchase_order_number, a.iqc_number, a.purchase_type, a.qc_type, a.supplier_code, a.supplier_name, a.total_purchase_quantity, a.total_inspection_quantity, a.good_quantity, a.defective_quantity, a.yield_rate, a.remarks, a.source_from, a.inspector, a.inspector_date, a.form_status, a.approver, a.approval_date, a.creator, a.creation_time, a.modifier, a.modification_time,
+               b.id as sub_id, b.iqc_management_id as sub_iqc_management_id, b.iqc_number as sub_iqc_number, b.material_id as sub_material_id, b.material_type as sub_material_type, b.material_code as sub_material_code, b.material_category as sub_material_category, b.material_description as sub_material_description, b.purchase_quantity as sub_purchase_quantity, b.inspection_quantity as sub_inspection_quantity, b.good_quantity as sub_good_quantity, b.defective_quantity as sub_defective_quantity, b.defect_reason as sub_defect_reason, b.yield_rate as sub_yield_rate, b.delivery_date as sub_delivery_date, b.purchase_remarks as sub_purchase_remarks, b.entry_person as sub_entry_person, b.entry_date as sub_entry_date, b.remarks as sub_remarks, b.creator as sub_creator, b.creation_time as sub_creation_time, b.modifier as sub_modifier, b.modification_time as sub_modification_time
+        from iqc_management a
+                 left join iqc_management_details b on b.iqc_management_id = a.id
+        where a.source_from = #{sourceFrom}
+    </select>
+
+        
+    <insert id="insertIqcManagement" parameterType="IqcManagement" useGeneratedKeys="true" keyProperty="id">
+        insert into iqc_management
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="purchaseOrderId != null">purchase_order_id,</if>
+            <if test="purchaseOrderNumber != null">purchase_order_number,</if>
+            <if test="iqcNumber != null">iqc_number,</if>
+            <if test="purchaseType != null">purchase_type,</if>
+            <if test="qcType != null">qc_type,</if>
+            <if test="supplierCode != null">supplier_code,</if>
+            <if test="supplierName != null">supplier_name,</if>
+            <if test="totalPurchaseQuantity != null">total_purchase_quantity,</if>
+            <if test="totalInspectionQuantity != null">total_inspection_quantity,</if>
+            <if test="goodQuantity != null">good_quantity,</if>
+            <if test="defectiveQuantity != null">defective_quantity,</if>
+            <if test="yieldRate != null">yield_rate,</if>
+            <if test="remarks != null">remarks,</if>
+            <if test="inspector != null">inspector,</if>
+            <if test="sourceFrom != null">source_from,</if>
+            <if test="inspectorDate != null">inspector_date,</if>
+            <if test="formStatus != null">form_status,</if>
+            <if test="approver != null">approver,</if>
+            <if test="approvalDate != null">approval_date,</if>
+            <if test="creator != null">creator,</if>
+            <if test="creationTime != null">creation_time,</if>
+            <if test="modifier != null">modifier,</if>
+            <if test="modificationTime != null">modification_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="purchaseOrderId != null">#{purchaseOrderId},</if>
+            <if test="purchaseOrderNumber != null">#{purchaseOrderNumber},</if>
+            <if test="iqcNumber != null">#{iqcNumber},</if>
+            <if test="purchaseType != null">#{purchaseType},</if>
+            <if test="qcType != null">#{qcType},</if>
+            <if test="supplierCode != null">#{supplierCode},</if>
+            <if test="supplierName != null">#{supplierName},</if>
+            <if test="totalPurchaseQuantity != null">#{totalPurchaseQuantity},</if>
+            <if test="totalInspectionQuantity != null">#{totalInspectionQuantity},</if>
+            <if test="goodQuantity != null">#{goodQuantity},</if>
+            <if test="defectiveQuantity != null">#{defectiveQuantity},</if>
+            <if test="yieldRate != null">#{yieldRate},</if>
+            <if test="remarks != null">#{remarks},</if>
+            <if test="inspector != null">#{inspector},</if>
+            <if test="sourceFrom != null">#{sourceFrom},</if>
+            <if test="inspectorDate != null">#{inspectorDate},</if>
+            <if test="formStatus != null">#{formStatus},</if>
+            <if test="approver != null">#{approver},</if>
+            <if test="approvalDate != null">#{approvalDate},</if>
+            <if test="creator != null">#{creator},</if>
+            <if test="creationTime != null">#{creationTime},</if>
+            <if test="modifier != null">#{modifier},</if>
+            <if test="modificationTime != null">#{modificationTime},</if>
+         </trim>
+    </insert>
+
+
+    <update id="updateIqcManagementWithoutNullCheck" parameterType="IqcManagement">
+        update iqc_management
+        <trim prefix="SET" suffixOverrides=",">
+                purchase_order_id = #{purchaseOrderId},
+                purchase_order_number = #{purchaseOrderNumber},
+                iqc_number = #{iqcNumber},
+                purchase_type = #{purchaseType},
+                qc_type = #{qcType},
+                supplier_code = #{supplierCode},
+                supplier_name = #{supplierName},
+                total_purchase_quantity = #{totalPurchaseQuantity},
+                total_inspection_quantity = #{totalInspectionQuantity},
+                good_quantity = #{goodQuantity},
+                defective_quantity = #{defectiveQuantity},
+                yield_rate = #{yieldRate},
+                remarks = #{remarks},
+                inspector = #{inspector},
+                source_from = #{sourceFrom},
+                inspector_date = #{inspectorDate},
+                form_status = #{formStatus},
+                approver = #{approver},
+                approval_date = #{approvalDate},
+                modifier = #{modifier},
+                modification_time = #{modificationTime},
+        </trim>
+        where id = #{id}
+    </update>
+
+    <update id="updateIqcManagement" parameterType="IqcManagement">
+        update iqc_management
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="purchaseOrderId != null">purchase_order_id = #{purchaseOrderId},</if>
+            <if test="purchaseOrderNumber != null">purchase_order_number = #{purchaseOrderNumber},</if>
+            <if test="iqcNumber != null">iqc_number = #{iqcNumber},</if>
+            <if test="purchaseType != null">purchase_type = #{purchaseType},</if>
+            <if test="qcType != null">qc_type = #{qcType},</if>
+            <if test="supplierCode != null">supplier_code = #{supplierCode},</if>
+            <if test="supplierName != null">supplier_name = #{supplierName},</if>
+            <if test="totalPurchaseQuantity != null">total_purchase_quantity = #{totalPurchaseQuantity},</if>
+            <if test="totalInspectionQuantity != null">total_inspection_quantity = #{totalInspectionQuantity},</if>
+            <if test="goodQuantity != null">good_quantity = #{goodQuantity},</if>
+            <if test="defectiveQuantity != null">defective_quantity = #{defectiveQuantity},</if>
+            <if test="yieldRate != null">yield_rate = #{yieldRate},</if>
+            <if test="remarks != null">remarks = #{remarks},</if>
+            <if test="inspector != null">inspector = #{inspector},</if>
+            <if test="sourceFrom != null">source_from = #{sourceFrom},</if>
+            <if test="inspectorDate != null">inspector_date = #{inspectorDate},</if>
+            <if test="formStatus != null">form_status = #{formStatus},</if>
+            <if test="approver != null">approver = #{approver},</if>
+            <if test="approvalDate != null">approval_date = #{approvalDate},</if>
+            <if test="creator != null">creator = #{creator},</if>
+            <if test="creationTime != null">creation_time = #{creationTime},</if>
+            <if test="modifier != null">modifier = #{modifier},</if>
+            <if test="modificationTime != null">modification_time = #{modificationTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteIqcManagementById" parameterType="Long">
+        delete from iqc_management where id = #{id}
+    </delete>
+
+    <delete id="deleteIqcManagementByIds" parameterType="String">
+        delete from iqc_management where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+    
+    <delete id="deleteIqcManagementDetailsByIqcManagementIds" parameterType="String">
+        delete from iqc_management_details where iqc_management_id in 
+        <foreach item="iqcManagementId" collection="array" open="(" separator="," close=")">
+            #{iqcManagementId}
+        </foreach>
+    </delete>
+
+    <delete id="deleteIqcManagementDetailsByIqcManagementId" parameterType="Long">
+        delete from iqc_management_details where iqc_management_id = #{iqcManagementId}
+    </delete>
+
+    <insert id="batchIqcManagementDetails">
+        insert into iqc_management_details( id, iqc_management_id, iqc_number, material_id, material_type, material_code, material_category, material_description, purchase_quantity, inspection_quantity, good_quantity, defective_quantity, defect_reason, yield_rate, delivery_date, return_factory_quantity, purchase_remarks, single_weight, entry_person, entry_date, remarks, creator, creation_time, modifier, modification_time) values
+        <foreach item="item" index="index" collection="list" separator=",">
+            ( #{item.id}, #{item.iqcManagementId}, #{item.iqcNumber}, #{item.materialId}, #{item.materialType}, #{item.materialCode}, #{item.materialCategory}, #{item.materialDescription}, #{item.purchaseQuantity}, #{item.inspectionQuantity}, #{item.goodQuantity}, #{item.defectiveQuantity}, #{item.defectReason}, #{item.yieldRate}, #{item.deliveryDate}, #{item.returnFactoryQuantity}, #{item.purchaseRemarks}, #{item.singleWeight}, #{item.entryPerson}, #{item.entryDate}, #{item.remarks}, #{item.creator}, #{item.creationTime}, #{item.modifier}, #{item.modificationTime})
+        </foreach>
+    </insert>
+</mapper>

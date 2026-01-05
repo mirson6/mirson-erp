@@ -1,0 +1,497 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.stock.mapper.ProductionTaskDetailMapper">
+    
+    <resultMap type="ProductionTaskDetail" id="ProductionTaskDetailResult">
+        <result property="id"    column="id"    />
+        <result property="productionPlanId"    column="production_plan_id"    />
+        <result property="productionPlanProcessId"    column="production_plan_process_id"    />
+        <result property="productionPlanPackagingProcessId"    column="production_plan_packaging_process_id"    />
+        <result property="productionTaskTransferId"    column="production_task_transfer_id"    />
+        <result property="taskStatus"    column="task_status"    />
+        <result property="factory"    column="factory"    />
+        <result property="ironFixedShipDate"    column="iron_fixed_ship_date"    />
+        <result property="standardOrder"    column="standard_order"    />
+        <result property="productCode"    column="product_code"    />
+        <result property="salesNumber"    column="sales_number"    />
+        <result property="productionOrder"    column="production_order"    />
+        <result property="materialId"    column="material_id"    />
+        <result property="materialCode"    column="material_code"    />
+        <result property="materialType"    column="material_type"    />
+        <result property="materialName"    column="material_name"    />
+        <result property="materialImagePath"    column="material_image_path"    />
+        <result property="color"    column="color"    />
+        <result property="workCenter"    column="work_center"    />
+        <result property="materialDescription"    column="material_description"    />
+        <result property="toolingNumber"    column="tooling_number"    />
+        <result property="ironWire"    column="iron_wire"    />
+        <result property="orderProductionRequirement"    column="order_production_requirement"    />
+        <result property="productionQuantity"    column="production_quantity"    />
+        <result property="producedQuantity"    column="produced_quantity"    />
+        <result property="remainingQuantity"    column="remaining_quantity"    />
+        <result property="productionPcQuantity"    column="production_pc_quantity"    />
+        <result property="originalOrderQuantity"    column="original_order_quantity"    />
+        <result property="originalPcOrderQuantity"    column="original_pc_order_quantity"    />
+        <result property="unit"    column="unit"    />
+        <result property="unitPrice"    column="unit_price"    />
+        <result property="excessQuantity"    column="excess_quantity"    />
+        <result property="silkScreenCount"    column="silk_screen_count"    />
+        <result property="productionOrderProgress"    column="production_order_progress"    />
+        <result property="producedReportQuantity"    column="produced_report_quantity"    />
+        <result property="overdueWarning"    column="overdue_warning"    />
+        <result property="deliveryScheduleNumber"    column="delivery_schedule_number"    />
+        <result property="requisitionNumber"    column="requisition_number"    />
+        <result property="deviceNumber"    column="device_number"    />
+        <result property="machineType"    column="machine_type"    />
+        <result property="dailyProduction"    column="daily_production"    />
+        <result property="currency"    column="currency"    />
+        <result property="singleDoubleColor"    column="single_double_color"    />
+        <result property="bomRouteId"    column="bom_route_id"    />
+        <result property="bomRouteCode"    column="bom_route_code"    />
+        <result property="bomRouteName"    column="bom_route_name"    />
+        <result property="pour"    column="pour"    />
+        <result property="numberHands"    column="number_hands"    />
+        <result property="nextDepartment"    column="next_department"    />
+        <result property="printDate"    column="print_date"    />
+        <result property="takeTime"    column="take_time"    />
+        <result property="matchingRequestDate"    column="matching_request_date"    />
+        <result property="matchingLatestDate"    column="matching_latest_date"    />
+        <result property="inspectionDate"    column="inspection_date"    />
+        <result property="colorNumber"    column="color_number"    />
+        <result property="materialRequisitionStatus"    column="material_requisition_status"    />
+        <result property="schedulingDate"    column="scheduling_date"    />
+        <result property="destination"    column="destination"    />
+        <result property="factoryOfMold"    column="factory_of_mold"    />
+        <result property="moldLocation"    column="mold_location"    />
+        <result property="blowoutPerOutputCount"    column="blowout_per_output_count"    />
+        <result property="blowoutPerBlowTime"    column="blowout_per_blow_time"    />
+        <result property="foreignFirmName"    column="foreign_firm_name"    />
+        <result property="markName"    column="mark_name"    />
+        <result property="routeProcessCode"    column="route_process_code"    />
+        <result property="subOrderNumber"    column="sub_order_number"    />
+        <result property="act"    column="act"    />
+        <result property="attachmentPath"    column="attachment_path"    />
+        <result property="moldType"    column="mold_type"    />
+        <result property="temporaryTask"    column="temporary_task"    />
+        <result property="documentStatus"    column="document_status"    />
+        <result property="creator"    column="creator"    />
+        <result property="creationDate"    column="creation_date"    />
+        <result property="modifier"    column="modifier"    />
+        <result property="modificationDate"    column="modification_date"    />
+        <result property="innerOrder" column="inner_order"/>
+    </resultMap>
+
+
+
+    <sql id="selectProductionTaskDetailVo">
+         select a.id, a.production_plan_id, a.production_plan_process_id, a.production_plan_packaging_process_id, a.production_task_transfer_id, a.task_status, a.factory, a.iron_fixed_ship_date, a.standard_order, a.product_code, a.sales_number, a.production_order, a.material_id, a.material_code, a.material_type, a.material_name, a.material_image_path,  a.color, a.work_center, a.material_description, a.tooling_number, a.iron_wire, a.order_production_requirement,  a.production_quantity, a.produced_quantity, a.remaining_quantity, a.production_pc_quantity, a.original_order_quantity,  a.original_pc_order_quantity, a.unit, a.unit_price, a.excess_quantity, a.silk_screen_count, a.production_order_progress, a.produced_report_quantity, a.overdue_warning, a.delivery_schedule_number, a.requisition_number, a.device_number, a.machine_type, a.daily_production,a.currency, a.single_double_color, a.bom_route_id, a.bom_route_code, a.bom_route_name, a.pour, a.number_hands, a.next_department, a.print_date, a.take_time, a.matching_request_date, a.matching_latest_date, a.inspection_date, a.color_number, a.material_requisition_status, a.scheduling_date, a.destination, a.factory_of_mold, a.mold_location, a.blowout_per_output_count, a.blowout_per_blow_time, a.foreign_firm_name, a.mark_name, a.route_process_code, a.sub_order_number, a.act, a.attachment_path, a.mold_type, a.temporary_task, a.document_status, a.creator, a.creation_date, a.modifier, a.modification_date, 
+          a.inner_order
+        from production_task_detail a
+    </sql>
+
+    <select id="selectProductionTaskDetailList" parameterType="ProductionTaskDetail"  resultMap="ProductionTaskDetailResult" >
+        <include refid="selectProductionTaskDetailVo"/>
+        <where>
+            <if test=" 1 == 1 "> and a.production_quantity > 0</if>
+            <if test="taskStatus != null  and taskStatus != ''"> and a.task_status = #{taskStatus}</if>
+            <if test="factory != null  and factory != ''"> and a.factory = #{factory}</if>
+            <if test="productionPlanId != null  and productionPlanId != ''"> and a.production_plan_id = #{productionPlanId}</if>
+            <if test="standardOrder != null  and standardOrder != ''"> and a.standard_order like concat('%', #{standardOrder}, '%')</if>
+            <if test="productCode != null  and productCode != ''"> and a.product_code like concat('%', #{productCode}, '%')</if>
+            <if test="productionOrder != null  and productionOrder != ''"> and a.production_order like concat('%', #{productionOrder}, '%')</if>
+            <if test="materialCode != null  and materialCode != ''"> and a.material_code like concat('%', #{materialCode}, '%')</if>
+            <if test="workCenter != null  and workCenter != ''"> and a.work_center = #{workCenter}</if>
+            <if test="materialDescription != null  and materialDescription != ''"> and a.material_description like concat('%', #{materialDescription}, '%')</if>
+            <if test="toolingNumber != null  and toolingNumber != ''"> and a.tooling_number like concat('%', #{toolingNumber}, '%')</if>
+            <if test="overdueWarning != null  and overdueWarning != ''"> and a.overdue_warning like concat('%', #{overdueWarning}, '%')</if>
+            <if test="deliveryScheduleNumber != null  and deliveryScheduleNumber != ''"> and a.delivery_schedule_number like concat('%', #{deliveryScheduleNumber}, '%')</if>
+            <if test="bomRouteName != null  and bomRouteName != ''"> and a.bom_route_name like concat('%', #{bomRouteName}, '%')</if>
+            <if test="colorNumber != null  and colorNumber != ''"> and a.color_number like concat('%', #{colorNumber}, '%')</if>
+            <if test="keyword != null  and keyword != ''"> and ( a.standard_order like concat(#{keyword}, '%')
+                or a.production_order like concat(#{keyword}, '%')
+                or a.material_code like concat(#{keyword}, '%')) </if>
+        </where>
+        order by a.id desc
+    </select>
+
+    <select id="selectProductionTaskDetailById" parameterType="Long" resultMap="ProductionTaskDetailResult">
+        <include refid="selectProductionTaskDetailVo"/>
+        where a.id = #{id}
+    </select>
+
+    <select id="selectProductionTaskDetailByReportwork"  resultMap="ProductionTaskDetailResult">
+        <include refid="selectProductionTaskDetailVo"/>
+        where a.production_order = #{productionOrder}
+          and a.material_code = #{materialCode}
+          and a.bom_route_name = #{bomRouteName}
+          limit 1;
+    </select>
+
+    <select id="selectProductionTaskDetailByProductionTaskTransferId" parameterType="Long" resultMap="ProductionTaskDetailResult">
+        <include refid="selectProductionTaskDetailVo"/>
+        where a.production_task_transfer_id = #{productionTaskTransferId}
+    </select>
+
+
+    <insert id="insertProductionTaskDetail" parameterType="ProductionTaskDetail" useGeneratedKeys="true" keyProperty="id">
+        insert into production_task_detail
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="productionPlanId != null">production_plan_id,</if>
+            <if test="productionPlanProcessId != null">production_plan_process_id,</if>
+            <if test="productionPlanPackagingProcessId != null">production_plan_packaging_process_id,</if>
+            <if test="productionTaskTransferId != null">production_task_transfer_id,</if>
+            <if test="taskStatus != null">task_status,</if>
+            <if test="factory != null">factory,</if>
+            <if test="ironFixedShipDate != null">iron_fixed_ship_date,</if>
+            <if test="standardOrder != null">standard_order,</if>
+            <if test="productCode != null">product_code,</if>
+            <if test="salesNumber != null">sales_number,</if>
+            <if test="productionOrder != null">production_order,</if>
+            <if test="materialId != null">material_id,</if>
+            <if test="materialCode != null">material_code,</if>
+            <if test="materialType != null">material_type,</if>
+            <if test="materialName != null">material_name,</if>
+            <if test="materialImagePath != null">material_image_path,</if>
+            <if test="color != null">color,</if>
+            <if test="workCenter != null">work_center,</if>
+            <if test="materialDescription != null">material_description,</if>
+            <if test="toolingNumber != null">tooling_number,</if>
+            <if test="ironWire != null">iron_wire,</if>
+            <if test="orderProductionRequirement != null">order_production_requirement,</if>
+            <if test="productionQuantity != null">production_quantity,</if>
+            <if test="producedQuantity != null">produced_quantity,</if>
+            <if test="producedReportQuantity != null">produced_report_quantity,</if>
+            <if test="remainingQuantity != null">remaining_quantity,</if>
+            <if test="productionPcQuantity != null">production_pc_quantity,</if>
+            <if test="originalOrderQuantity != null">original_order_quantity,</if>
+            <if test="originalPcOrderQuantity != null">original_pc_order_quantity,</if>
+            <if test="unit != null">unit,</if>
+            <if test="unitPrice != null">unit_price,</if>
+            <if test="currency != null">currency,</if>
+            <if test="excessQuantity != null">excess_quantity,</if>
+            <if test="silkScreenCount != null">silk_screen_count,</if>
+            <if test="productionOrderProgress != null">production_order_progress,</if>
+            <if test="overdueWarning != null">overdue_warning,</if>
+            <if test="deliveryScheduleNumber != null">delivery_schedule_number,</if>
+            <if test="requisitionNumber != null">requisition_number,</if>
+            <if test="deviceNumber != null">device_number,</if>
+            <if test="machineType != null">machine_type,</if>
+            <if test="dailyProduction != null">daily_production,</if>
+            <if test="singleDoubleColor != null">single_double_color,</if>
+            <if test="bomRouteId != null">bom_route_id,</if>
+            <if test="bomRouteCode != null">bom_route_code,</if>
+            <if test="bomRouteName != null">bom_route_name,</if>
+            <if test="pour != null">pour,</if>
+            <if test="numberHands != null">number_hands,</if>
+            <if test="nextDepartment != null">next_department,</if>
+            <if test="printDate != null">print_date,</if>
+            <if test="takeTime != null">take_time,</if>
+            <if test="matchingRequestDate != null">matching_request_date,</if>
+            <if test="matchingLatestDate != null">matching_latest_date,</if>
+            <if test="inspectionDate != null">inspection_date,</if>
+            <if test="colorNumber != null">color_number,</if>
+            <if test="materialRequisitionStatus != null">material_requisition_status,</if>
+            <if test="schedulingDate != null">scheduling_date,</if>
+            <if test="destination != null">destination,</if>
+            <if test="factoryOfMold != null">factory_of_mold,</if>
+            <if test="moldLocation != null">mold_location,</if>
+            <if test="blowoutPerOutputCount != null">blowout_per_output_count,</if>
+            <if test="blowoutPerBlowTime != null">blowout_per_blow_time,</if>
+            <if test="foreignFirmName != null">foreign_firm_name,</if>
+            <if test="markName != null">mark_name,</if>
+            <if test="routeProcessCode != null">route_process_code,</if>
+            <if test="subOrderNumber != null">sub_order_number,</if>
+            <if test="act != null">act,</if>
+            <if test="attachmentPath != null">attachment_path,</if>
+            <if test="moldType != null">mold_type,</if>
+            <if test="temporaryTask != null">temporary_task,</if>
+            <if test="documentStatus != null">document_status,</if>
+            <if test="creator != null">creator,</if>
+            <if test="creationDate != null">creation_date,</if>
+            <if test="modifier != null">modifier,</if>
+            <if test="modificationDate != null">modification_date,</if>
+            <if test="innerOrder != null">inner_order,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="productionPlanId != null">#{productionPlanId},</if>
+            <if test="productionPlanProcessId != null">#{productionPlanProcessId},</if>
+            <if test="productionPlanPackagingProcessId != null">#{productionPlanPackagingProcessId},</if>
+            <if test="productionTaskTransferId != null">#{productionTaskTransferId},</if>
+            <if test="taskStatus != null">#{taskStatus},</if>
+            <if test="factory != null">#{factory},</if>
+            <if test="ironFixedShipDate != null">#{ironFixedShipDate},</if>
+            <if test="standardOrder != null">#{standardOrder},</if>
+            <if test="productCode != null">#{productCode},</if>
+            <if test="salesNumber != null">#{salesNumber},</if>
+            <if test="productionOrder != null">#{productionOrder},</if>
+            <if test="materialId != null">#{materialId},</if>
+            <if test="materialCode != null">#{materialCode},</if>
+            <if test="materialType != null">#{materialType},</if>
+            <if test="materialName != null">#{materialName},</if>
+            <if test="materialImagePath != null">#{materialImagePath},</if>
+            <if test="color != null">#{color},</if>
+            <if test="workCenter != null">#{workCenter},</if>
+            <if test="materialDescription != null">#{materialDescription},</if>
+            <if test="toolingNumber != null">#{toolingNumber},</if>
+            <if test="ironWire != null">#{ironWire},</if>
+            <if test="orderProductionRequirement != null">#{orderProductionRequirement},</if>
+            <if test="productionQuantity != null">#{productionQuantity},</if>
+            <if test="producedQuantity != null">#{producedQuantity},</if>
+            <if test="producedReportQuantity != null">#{producedReportQuantity},</if>
+            <if test="remainingQuantity != null">#{remainingQuantity},</if>
+            <if test="productionPcQuantity != null">#{productionPcQuantity},</if>
+            <if test="originalOrderQuantity != null">#{originalOrderQuantity},</if>
+            <if test="originalPcOrderQuantity != null">#{originalPcOrderQuantity},</if>
+            <if test="unit != null">#{unit},</if>
+            <if test="unitPrice != null">#{unitPrice},</if>
+            <if test="currency != null">#{currency},</if>
+            <if test="excessQuantity != null">#{excessQuantity},</if>
+            <if test="silkScreenCount != null">#{silkScreenCount},</if>
+            <if test="productionOrderProgress != null">#{productionOrderProgress},</if>
+            <if test="overdueWarning != null">#{overdueWarning},</if>
+            <if test="deliveryScheduleNumber != null">#{deliveryScheduleNumber},</if>
+            <if test="requisitionNumber != null">#{requisitionNumber},</if>
+            <if test="deviceNumber != null">#{deviceNumber},</if>
+            <if test="machineType != null">#{machineType},</if>
+            <if test="dailyProduction != null">#{dailyProduction},</if>
+            <if test="singleDoubleColor != null">#{singleDoubleColor},</if>
+            <if test="bomRouteId != null">#{bomRouteId},</if>
+            <if test="bomRouteCode != null">#{bomRouteCode},</if>
+            <if test="bomRouteName != null">#{bomRouteName},</if>
+            <if test="pour != null">#{pour},</if>
+            <if test="numberHands != null">#{numberHands},</if>
+            <if test="nextDepartment != null">#{nextDepartment},</if>
+            <if test="printDate != null">#{printDate},</if>
+            <if test="takeTime != null">#{takeTime},</if>
+            <if test="matchingRequestDate != null">#{matchingRequestDate},</if>
+            <if test="matchingLatestDate != null">#{matchingLatestDate},</if>
+            <if test="inspectionDate != null">#{inspectionDate},</if>
+            <if test="colorNumber != null">#{colorNumber},</if>
+            <if test="materialRequisitionStatus != null">#{materialRequisitionStatus},</if>
+            <if test="schedulingDate != null">#{schedulingDate},</if>
+            <if test="destination != null">#{destination},</if>
+            <if test="factoryOfMold != null">#{factoryOfMold},</if>
+            <if test="moldLocation != null">#{moldLocation},</if>
+            <if test="blowoutPerOutputCount != null">#{blowoutPerOutputCount},</if>
+            <if test="blowoutPerBlowTime != null">#{blowoutPerBlowTime},</if>
+            <if test="foreignFirmName != null">#{foreignFirmName},</if>
+            <if test="markName != null">#{markName},</if>
+            <if test="routeProcessCode != null">#{routeProcessCode},</if>
+            <if test="subOrderNumber != null">#{subOrderNumber},</if>
+            <if test="act != null">#{act},</if>
+            <if test="attachmentPath != null">#{attachmentPath},</if>
+            <if test="moldType != null">#{moldType},</if>
+            <if test="temporaryTask != null">#{temporaryTask},</if>
+            <if test="documentStatus != null">#{documentStatus},</if>
+            <if test="creator != null">#{creator},</if>
+            <if test="creationDate != null">#{creationDate},</if>
+            <if test="modifier != null">#{modifier},</if>
+            <if test="modificationDate != null">#{modificationDate},</if>
+            <if test="innerOrder != null">#{innerOrder},</if>
+         </trim>
+    </insert>
+
+
+    <update id="updateProductionTaskDetailWithoutNullCheck" parameterType="ProductionTaskDetail">
+        update production_task_detail
+        <trim prefix="SET" suffixOverrides=",">
+                production_plan_id = #{productionPlanId},
+                production_plan_process_id = #{productionPlanProcessId},
+                production_plan_packaging_process_id = #{productionPlanPackagingProcessId},
+                production_task_transfer_id = #{productionTaskTransferId},
+                task_status = #{taskStatus},
+                factory = #{factory},
+                iron_fixed_ship_date = #{ironFixedShipDate},
+                standard_order = #{standardOrder},
+                product_code = #{productCode},
+                sales_number = #{salesNumber},
+                production_order = #{productionOrder},
+                material_id = #{materialId},
+                material_code = #{materialCode},
+                material_type = #{materialType},
+                material_name = #{materialName},
+                material_image_path = #{materialImagePath},
+                color = #{color},
+                work_center = #{workCenter},
+                material_description = #{materialDescription},
+                tooling_number = #{toolingNumber},
+                iron_wire = #{ironWire},
+                order_production_requirement = #{orderProductionRequirement},
+                production_quantity = #{productionQuantity},
+                produced_quantity = #{producedQuantity},
+                produced_report_quantity = #{producedReportQuantity},
+                remaining_quantity = #{remainingQuantity},
+                production_pc_quantity = #{productionPcQuantity},
+                original_order_quantity = #{originalOrderQuantity},
+                original_pc_order_quantity = #{originalPcOrderQuantity},
+                unit = #{unit},
+                unitPrice = #{unitPrice},
+                currency = #{currency},
+                excessQuantity = #{excessQuantity},
+                silkScreenCount = #{silkScreenCount},
+                production_order_progress = #{productionOrderProgress},
+                overdue_warning = #{overdueWarning},
+                delivery_schedule_number = #{deliveryScheduleNumber},
+                requisition_number = #{requisitionNumber},
+                device_number = #{deviceNumber},
+                machine_type = #{machineType},
+                daily_production = #{dailyProduction},
+                single_double_color = #{singleDoubleColor},
+                bom_route_id = #{bomRouteId},
+                bom_route_code = #{bomRouteCode},
+                bom_route_name = #{bomRouteName},
+                pour = #{pour},
+                number_hands = #{numberHands},
+                next_department = #{nextDepartment},
+                print_date = #{printDate},
+                take_time = #{takeTime},
+                matching_request_date = #{matchingRequestDate},
+                matching_latest_date = #{matchingLatestDate},
+                inspection_date = #{inspectionDate},
+                color_number = #{colorNumber},
+                material_requisition_status = #{materialRequisitionStatus},
+                scheduling_date = #{schedulingDate},
+                destination = #{destination},
+                factory_of_mold = #{factoryOfMold},
+                mold_location = #{moldLocation},
+                blowout_per_output_count = #{blowoutPerOutputCount},
+                blowout_per_blow_time = #{blowoutPerBlowTime},
+                foreign_firm_name = #{foreignFirmName},
+                mark_name = #{markName},
+                route_process_code = #{routeProcessCode},
+                sub_order_number = #{subOrderNumber},
+                act = #{act},
+                attachment_path = #{attachmentPath},
+                mold_type = #{moldType},
+                temporary_task = #{temporaryTask},
+                document_status = #{documentStatus},
+                modifier = #{modifier},
+                modification_date = #{modificationDate},
+                inner_order = #{innerOrder},
+        </trim>
+        where id = #{id}
+    </update>
+
+    <update id="updateProductionTaskDetail" parameterType="ProductionTaskDetail">
+        update production_task_detail
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="productionPlanId != null">production_plan_id = #{productionPlanId},</if>
+            <if test="productionPlanProcessId != null">production_plan_process_id = #{productionPlanProcessId},</if>
+            <if test="productionPlanPackagingProcessId != null">production_plan_packaging_process_id = #{productionPlanPackagingProcessId},</if>
+            <if test="productionTaskTransferId != null">production_task_transfer_id = #{productionTaskTransferId},</if>
+            <if test="taskStatus != null">task_status = #{taskStatus},</if>
+            <if test="factory != null">factory = #{factory},</if>
+            <if test="ironFixedShipDate != null">iron_fixed_ship_date = #{ironFixedShipDate},</if>
+            <if test="standardOrder != null">standard_order = #{standardOrder},</if>
+            <if test="productCode != null">product_code = #{productCode},</if>
+            <if test="salesNumber != null">sales_number = #{salesNumber},</if>
+            <if test="productionOrder != null">production_order = #{productionOrder},</if>
+            <if test="materialId != null">material_id = #{materialId},</if>
+            <if test="materialCode != null">material_code = #{materialCode},</if>
+            <if test="materialType != null">material_type = #{materialType},</if>
+            <if test="materialName != null">material_name = #{materialName},</if>
+            <if test="materialImagePath != null">material_image_path = #{materialImagePath},</if>
+            <if test="color != null">color = #{color},</if>
+            <if test="workCenter != null">work_center = #{workCenter},</if>
+            <if test="materialDescription != null">material_description = #{materialDescription},</if>
+            <if test="toolingNumber != null">tooling_number = #{toolingNumber},</if>
+            <if test="ironWire != null">iron_wire = #{ironWire},</if>
+            <if test="orderProductionRequirement != null">order_production_requirement = #{orderProductionRequirement},</if>
+            <if test="productionQuantity != null">production_quantity = #{productionQuantity},</if>
+            <if test="producedQuantity != null">produced_quantity = #{producedQuantity},</if>
+            <if test="producedReportQuantity != null">produced_report_quantity = #{producedReportQuantity},</if>
+            <if test="remainingQuantity != null">remaining_quantity = #{remainingQuantity},</if>
+            <if test="productionPcQuantity != null">production_pc_quantity = #{productionPcQuantity},</if>
+            <if test="originalOrderQuantity != null">original_order_quantity = #{originalOrderQuantity},</if>
+            <if test="originalPcOrderQuantity != null">original_pc_order_quantity = #{originalPcOrderQuantity},</if>
+            <if test="unit != null">unit = #{unit},</if>
+            <if test="unitPrice != null">unit_price = #{unitPrice},</if>
+            <if test="currency != null">currency = #{currency},</if>
+            <if test="excessQuantity != null">excess_quantity = #{excessQuantity},</if>
+            <if test="silkScreenCount != null">silk_screen_count = #{silkScreenCount},</if>
+            <if test="productionOrderProgress != null">production_order_progress = #{productionOrderProgress},</if>
+            <if test="overdueWarning != null">overdue_warning = #{overdueWarning},</if>
+            <if test="deliveryScheduleNumber != null">delivery_schedule_number = #{deliveryScheduleNumber},</if>
+            <if test="requisitionNumber != null">requisition_number = #{requisitionNumber},</if>
+            <if test="deviceNumber != null">device_number = #{deviceNumber},</if>
+            <if test="machineType != null">machine_type = #{machineType},</if>
+            <if test="dailyProduction != null">daily_production = #{dailyProduction},</if>
+            <if test="singleDoubleColor != null">single_double_color = #{singleDoubleColor},</if>
+            <if test="bomRouteId != null">bom_route_id = #{bomRouteId},</if>
+            <if test="bomRouteCode != null">bom_route_code = #{bomRouteCode},</if>
+            <if test="bomRouteName != null">bom_route_name = #{bomRouteName},</if>
+            <if test="pour != null">pour = #{pour},</if>
+            <if test="numberHands != null">number_hands = #{numberHands},</if>
+            <if test="nextDepartment != null">next_department = #{nextDepartment},</if>
+            <if test="printDate != null">print_date = #{printDate},</if>
+            <if test="takeTime != null">take_time = #{takeTime},</if>
+            <if test="matchingRequestDate != null">matching_request_date = #{matchingRequestDate},</if>
+            <if test="matchingLatestDate != null">matching_latest_date = #{matchingLatestDate},</if>
+            <if test="inspectionDate != null">inspection_date = #{inspectionDate},</if>
+            <if test="colorNumber != null">color_number = #{colorNumber},</if>
+            <if test="materialRequisitionStatus != null">material_requisition_status = #{materialRequisitionStatus},</if>
+            <if test="schedulingDate != null">scheduling_date = #{schedulingDate},</if>
+            <if test="destination != null">destination = #{destination},</if>
+            <if test="factoryOfMold != null">factory_of_mold = #{factoryOfMold},</if>
+            <if test="moldLocation != null">mold_location = #{moldLocation},</if>
+            <if test="blowoutPerOutputCount != null">blowout_per_output_count = #{blowoutPerOutputCount},</if>
+            <if test="blowoutPerBlowTime != null">blowout_per_blow_time = #{blowoutPerBlowTime},</if>
+            <if test="foreignFirmName != null">foreign_firm_name = #{foreignFirmName},</if>
+            <if test="markName != null">mark_name = #{markName},</if>
+            <if test="routeProcessCode != null">route_process_code = #{routeProcessCode},</if>
+            <if test="subOrderNumber != null">sub_order_number = #{subOrderNumber},</if>
+            <if test="act != null">act = #{act},</if>
+            <if test="attachmentPath != null">attachment_path = #{attachmentPath},</if>
+            <if test="moldType != null">mold_type = #{moldType},</if>
+            <if test="temporaryTask != null">temporary_task = #{temporaryTask},</if>
+            <if test="documentStatus != null">document_status = #{documentStatus},</if>
+            <if test="creator != null">creator = #{creator},</if>
+            <if test="creationDate != null">creation_date = #{creationDate},</if>
+            <if test="modifier != null">modifier = #{modifier},</if>
+            <if test="modificationDate != null">modification_date = #{modificationDate},</if>
+            <if test="innerOrder != null">inner_order = #{innerOrder},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteProductionTaskDetailById" parameterType="Long">
+        delete from production_task_detail where id = #{id}
+    </delete>
+
+    <update id="updateProductionTaskDetailAttachment" >
+        update production_task_detail set attachment_path = #{attachmentPath} where id = #{id}
+    </update>
+
+    <update id="completeProductionTaskDetail" >
+        update production_task_detail set task_status = #{taskStatus} where id = #{id}
+    </update>
+
+    <delete id="deleteProductionTaskDetailByIds" parameterType="String">
+        delete from production_task_detail where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <delete id="deleteProductionTaskDetailByProductionPlanId" parameterType="Long">
+        delete from production_task_detail where production_plan_id = #{productionPlanId}
+    </delete>
+
+    <delete id="deleteProductionProcessDetailByProductionTaskDetailIds" parameterType="String">
+        delete from production_process_detail where production_task_detail_id in 
+        <foreach item="productionTaskDetailId" collection="array" open="(" separator="," close=")">
+            #{productionTaskDetailId}
+        </foreach>
+    </delete>
+
+    <delete id="deleteProductionProcessDetailByProductionTaskDetailId" parameterType="Long">
+        delete from production_process_detail where production_task_detail_id = #{productionTaskDetailId}
+    </delete>
+
+    <!-- 新增检查关联报工记录的SQL -->
+    <select id="existsReportByTaskDetailId" resultType="int">
+        SELECT count(1) from production_reportwork a where production_task_detail_id = #{id}
+    </select>
+</mapper>

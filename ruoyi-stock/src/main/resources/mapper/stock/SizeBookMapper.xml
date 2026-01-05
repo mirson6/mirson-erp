@@ -1,0 +1,414 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.stock.mapper.SizeBookMapper">
+
+    <resultMap type="SizeBook" id="SizeBookResult">
+        <result property="id"    column="id"    />
+        <result property="materialMasterId"    column="material_master_id"    />
+        <result property="oldProductNo"    column="old_product_no"    />
+        <result property="productNo"    column="product_no"    />
+        <result property="foreignConfigurationId"    column="foreign_configuration_id"    />
+        <result property="foreignCode"    column="foreign_code"    />
+        <result property="foreignName"    column="foreign_name"    />
+        <result property="foreignEnglishName"    column="foreign_english_name"    />
+        <result property="customerId"    column="customer_id"    />
+        <result property="customerCode"    column="customer_code"    />
+        <result property="customerChineseName"    column="customer_chinese_name"    />
+        <result property="specialPackaging"    column="special_packaging"    />
+        <result property="sequenceNumber"    column="sequence_number"    />
+        <result property="innerBoxLength"    column="inner_box_length"    />
+        <result property="innerBoxWidth"    column="inner_box_width"    />
+        <result property="innerBoxHeight"    column="inner_box_height"    />
+        <result property="innerBoxBranches"    column="inner_box_branches"    />
+        <result property="boxesPerInnerBox"    column="boxes_per_inner_box"    />
+        <result property="innerBoxPaperQualityGround"    column="inner_box_paper_quality_ground"    />
+        <result property="innerBoxPaperQualityTop"    column="inner_box_paper_quality_top"    />
+        <result property="innerBoxHasOuterBox"    column="inner_box_has_outer_box"    />
+        <result property="isInnerBox"    column="is_inner_box"    />
+        <result property="innerBoxRemark"    column="inner_box_remark"    />
+        <result property="outerBoxLength"    column="outer_box_length"    />
+        <result property="outerBoxWidth"    column="outer_box_width"    />
+        <result property="outerBoxHeight"    column="outer_box_height"    />
+        <result property="outerBoxPaperQuality"    column="outer_box_paper_quality"    />
+        <result property="outerBoxBranches"    column="outer_box_branches"    />
+        <result property="outerBoxRemark"    column="outer_box_remark"    />
+        <result property="lengthUnit"    column="length_unit"    />
+        <result property="cubicFeet"    column="cubic_feet"    />
+        <result property="grossWeightKg"    column="gross_weight_kg"    />
+        <result property="netWeightKg"    column="net_weight_kg"    />
+        <result property="grossWeightP"    column="gross_weight_p"    />
+        <result property="netWeightP"    column="net_weight_p"    />
+        <result property="netWeightPerDozen"    column="net_weight_per_dozen"    />
+        <result property="mixedLoad"    column="mixed_load"    />
+        <result property="colorPicture"    column="color_picture"    />
+        <result property="remark"    column="remark"    />
+        <result property="englishDescription"    column="english_description"    />
+        <result property="remark1"    column="remark1"    />
+        <result property="labelInstructions"    column="label_instructions"    />
+        <result property="materialComposition"    column="material_composition"    />
+        <result property="remark2"    column="remark2"    />
+        <result property="formStatus"    column="form_status"    />
+        <result property="approver"    column="approver"    />
+        <result property="approvalDate"    column="approval_date"    />
+        <result property="creator"    column="creator"    />
+        <result property="creationDate"    column="creation_date"    />
+        <result property="modifier"    column="modifier"    />
+        <result property="modificationDate"    column="modification_date"    />
+        <result property="salesItemNumber"    column="sales_item_number"    />
+        <result property="materialImagePath"    column="material_image_path"    />
+    </resultMap>
+
+    <resultMap id="SizeBookPackagingMaterialResult" type="SizeBook" extends="SizeBookResult">
+        <collection property="packagingMaterialList" notNullColumn="sub_id" javaType="java.util.List" resultMap="PackagingMaterialResult" />
+    </resultMap>
+
+    <resultMap type="PackagingMaterial" id="PackagingMaterialResult">
+        <result property="id"    column="sub_id"    />
+        <result property="sizeBookId"    column="sub_size_book_id"    />
+        <result property="sizeSequenceNumber"    column="sub_size_sequence_number"    />
+        <result property="packagingCode"    column="sub_packaging_code"    />
+        <result property="packagingCategory"    column="sub_packaging_category"    />
+        <result property="packagingSubcategory"    column="sub_packaging_subcategory"    />
+        <result property="material"    column="sub_material"    />
+        <result property="specification"    column="sub_specification"    />
+        <result property="quantityPerInnerBox"    column="sub_quantity_per_inner_box"    />
+        <result property="quantityUnit"    column="sub_quantity_unit"    />
+        <result property="length"    column="sub_length"    />
+        <result property="width"    column="sub_width"    />
+        <result property="height"    column="sub_height"    />
+        <result property="sizeUnit"    column="sub_size_unit"    />
+        <result property="materialCode"    column="sub_material_code"    />
+        <result property="remark"    column="sub_remark"    />
+        <result property="materialName"    column="sub_material_name"    />
+        <result property="creator"    column="sub_creator"    />
+        <result property="creationDate"    column="sub_creation_date"    />
+        <result property="modifier"    column="sub_modifier"    />
+        <result property="modificationDate"    column="sub_modification_date"    />
+    </resultMap>
+
+    <sql id="selectSizeBookVo">
+         select a.id, a.material_master_id, a.old_product_no, a.product_no, a.foreign_configuration_id, a.foreign_code, a.foreign_name, a.foreign_english_name, a.customer_id, a.customer_code, a.customer_chinese_name, a.special_packaging, a.sequence_number, a.inner_box_length, a.inner_box_width, a.inner_box_height, a.inner_box_branches, a.boxes_per_inner_box, a.inner_box_paper_quality_ground, a.inner_box_paper_quality_top, a.inner_box_has_outer_box, a.is_inner_box, a.inner_box_remark, a.outer_box_length, a.outer_box_width, a.outer_box_height, a.outer_box_paper_quality, a.outer_box_branches, a.outer_box_remark, a.length_unit, a.cubic_feet, a.gross_weight_kg, a.net_weight_kg, a.gross_weight_p, a.net_weight_p, a.net_weight_per_dozen, a.mixed_load, a.color_picture, a.remark, a.english_description,  a.remark1,a.label_instructions, a.material_composition, a.remark2, a.form_status, a.approver, a.approval_date, a.creator, a.creation_date, a.modifier, a.modification_date, a.sales_item_number from size_book a
+    </sql>
+
+    <select id="selectSizeBookList" parameterType="SizeBook" resultMap="SizeBookResult">
+        <include refid="selectSizeBookVo"/>
+        <where>  
+            <if test="productNo != null  and productNo != ''"> and a.product_no like concat('%', #{productNo}, '%')</if>
+            <if test="oldProductNo != null  and oldProductNo != ''"> and a.old_product_no = #{oldProductNo}</if>
+            <if test="specialPackaging != null  and specialPackaging != ''"> and a.special_packaging like concat('%', #{specialPackaging}, '%')</if>
+            <if test="foreignCode != null  and foreignCode != ''"> and a.foreign_code like concat('%', #{foreignCode}, '%')</if>
+            <if test="foreignName != null  and foreignName != ''"> and a.foreign_name like concat('%', #{foreignName}, '%')</if>
+            <if test="customerCode != null  and customerCode != ''"> and a.customer_code like concat('%', #{customerCode}, '%')</if>
+            <if test="customerChineseName != null  and customerChineseName != ''"> and a.customer_chinese_name like concat('%', #{customerChineseName}, '%')</if>
+            <if test="innerBoxBranches != null "> and a.inner_box_branches like concat('%', #{innerBoxBranches}, '%')</if>
+            <if test="boxesPerInnerBox != null "> and a.boxes_per_inner_box like concat('%', #{boxesPerInnerBox}, '%')</if>
+            <if test="outerBoxBranches != null "> and a.outer_box_branches like concat('%', #{outerBoxBranches}, '%')</if>
+            <if test="formStatus != null"> and a.form_status = #{formStatus} </if>
+            <if test="params.beginCreationDate != null and params.beginCreationDate != '' and params.endCreationDate != null and params.endCreationDate != ''"> and a.creation_date between #{params.beginCreationDate} and #{params.endCreationDate}</if>
+        </where>
+        order by a.id desc
+    </select>
+    
+    <select id="selectSizeBookById" parameterType="Long" resultMap="SizeBookPackagingMaterialResult">
+        select a.id, a.material_master_id, a.product_no, a.old_product_no, a.foreign_configuration_id, a.foreign_code, a.foreign_name, a.foreign_english_name, a.customer_id, a.customer_code, a.customer_chinese_name, a.special_packaging, a.sequence_number, a.inner_box_length, a.inner_box_width, a.inner_box_height, a.inner_box_branches, a.boxes_per_inner_box, a.inner_box_paper_quality_ground, a.inner_box_paper_quality_top, a.inner_box_has_outer_box, a.is_inner_box, a.inner_box_remark, a.outer_box_length, a.outer_box_width, a.outer_box_height, a.outer_box_paper_quality, a.outer_box_branches, a.outer_box_remark, a.length_unit, a.cubic_feet, a.gross_weight_kg, a.net_weight_kg, a.gross_weight_p, a.net_weight_p, a.net_weight_per_dozen, a.mixed_load, a.color_picture, a.remark, a.english_description, a.remark1, a.label_instructions, a.material_composition, a.remark2, a.form_status, a.approver, a.approval_date, a.creator, a.creation_date, a.modifier, a.modification_date, a.sales_item_number, a.material_image_path,
+               b.id as sub_id, b.size_book_id as sub_size_book_id, b.size_sequence_number as sub_size_sequence_number, b.packaging_code as sub_packaging_code, b.packaging_category as sub_packaging_category, b.packaging_subcategory as sub_packaging_subcategory, b.material_name as sub_material_name, b.specification as sub_specification, b.quantity_per_inner_box as sub_quantity_per_inner_box, b.quantity_unit as sub_quantity_unit, b.length as sub_length, b.width as sub_width, b.height as sub_height, b.size_unit as sub_size_unit, b.material_code as sub_material_code, b.remark as sub_remark, b.creator as sub_creator, b.creation_date as sub_creation_date, b.modifier as sub_modifier, b.modification_date as sub_modification_date
+        from size_book a
+                 left join packaging_material b on b.size_book_id = a.id
+        where a.id = #{id}
+    </select>
+
+    <insert id="insertSizeBook" parameterType="SizeBook" useGeneratedKeys="true" keyProperty="id">
+        insert into size_book
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="materialMasterId != null">material_master_id,</if>
+            <if test="oldProductNo != null">old_product_no,</if>
+            <if test="productNo != null">product_no,</if>
+            <if test="foreignConfigurationId != null">foreign_configuration_id,</if>
+            <if test="foreignCode != null">foreign_code,</if>
+            <if test="foreignName != null">foreign_name,</if>
+            <if test="foreignEnglishName != null">foreign_english_name,</if>
+            <if test="customerId != null">customer_id,</if>
+            <if test="customerCode != null">customer_code,</if>
+            <if test="customerChineseName != null">customer_chinese_name,</if>
+            <if test="specialPackaging != null">special_packaging,</if>
+            <if test="sequenceNumber != null">sequence_number,</if>
+            <if test="innerBoxLength != null">inner_box_length,</if>
+            <if test="innerBoxWidth != null">inner_box_width,</if>
+            <if test="innerBoxHeight != null">inner_box_height,</if>
+            <if test="innerBoxBranches != null">inner_box_branches,</if>
+            <if test="boxesPerInnerBox != null">boxes_per_inner_box,</if>
+            <if test="innerBoxPaperQualityGround != null">inner_box_paper_quality_ground,</if>
+            <if test="innerBoxPaperQualityTop != null">inner_box_paper_quality_top,</if>
+            <if test="innerBoxHasOuterBox != null">inner_box_has_outer_box,</if>
+            <if test="isInnerBox != null">is_inner_box,</if>
+            <if test="innerBoxRemark != null">inner_box_remark,</if>
+            <if test="outerBoxLength != null">outer_box_length,</if>
+            <if test="outerBoxWidth != null">outer_box_width,</if>
+            <if test="outerBoxHeight != null">outer_box_height,</if>
+            <if test="outerBoxPaperQuality != null">outer_box_paper_quality,</if>
+            <if test="outerBoxBranches != null">outer_box_branches,</if>
+            <if test="outerBoxRemark != null">outer_box_remark,</if>
+            <if test="lengthUnit != null">length_unit,</if>
+            <if test="cubicFeet != null">cubic_feet,</if>
+            <if test="grossWeightKg != null">gross_weight_kg,</if>
+            <if test="netWeightKg != null">net_weight_kg,</if>
+            <if test="grossWeightP != null">gross_weight_p,</if>
+            <if test="netWeightP != null">net_weight_p,</if>
+            <if test="netWeightPerDozen != null">net_weight_per_dozen,</if>
+            <if test="mixedLoad != null">mixed_load,</if>
+            <if test="colorPicture != null">color_picture,</if>
+            <if test="remark != null">remark,</if>
+            <if test="englishDescription != null">english_description,</if>
+            <if test="remark1 != null">remark1,</if>
+            <if test="labelInstructions != null">label_instructions,</if>
+            <if test="materialComposition != null">material_composition,</if>
+            <if test="remark2 != null">remark2,</if>
+            <if test="formStatus != null">form_status,</if>
+            <if test="approver != null">approver,</if>
+            <if test="approvalDate != null">approval_date,</if>
+            <if test="creator != null">creator,</if>
+            <if test="creationDate != null">creation_date,</if>
+            <if test="modifier != null">modifier,</if>
+            <if test="modificationDate != null">modification_date,</if>
+            <if test="salesItemNumber != null">sales_item_number,</if>
+            <if test="materialImagePath != null">material_image_path,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="materialMasterId != null">#{materialMasterId},</if>
+            <if test="oldProductNo != null">#{oldProductNo},</if>
+            <if test="productNo != null">#{productNo},</if>
+            <if test="foreignConfigurationId != null">#{foreignConfigurationId},</if>
+            <if test="foreignCode != null">#{foreignCode},</if>
+            <if test="foreignName != null">#{foreignName},</if>
+            <if test="foreignEnglishName != null">#{foreignEnglishName},</if>
+            <if test="customerId != null">#{customerId},</if>
+            <if test="customerCode != null">#{customerCode},</if>
+            <if test="customerChineseName != null">#{customerChineseName},</if>
+            <if test="specialPackaging != null">#{specialPackaging},</if>
+            <if test="sequenceNumber != null">#{sequenceNumber},</if>
+            <if test="innerBoxLength != null">#{innerBoxLength},</if>
+            <if test="innerBoxWidth != null">#{innerBoxWidth},</if>
+            <if test="innerBoxHeight != null">#{innerBoxHeight},</if>
+            <if test="innerBoxBranches != null">#{innerBoxBranches},</if>
+            <if test="boxesPerInnerBox != null">#{boxesPerInnerBox},</if>
+            <if test="innerBoxPaperQualityGround != null">#{innerBoxPaperQualityGround},</if>
+            <if test="innerBoxPaperQualityTop != null">#{innerBoxPaperQualityTop},</if>
+            <if test="innerBoxHasOuterBox != null">#{innerBoxHasOuterBox},</if>
+            <if test="isInnerBox != null">#{isInnerBox},</if>
+            <if test="innerBoxRemark != null">#{innerBoxRemark},</if>
+            <if test="outerBoxLength != null">#{outerBoxLength},</if>
+            <if test="outerBoxWidth != null">#{outerBoxWidth},</if>
+            <if test="outerBoxHeight != null">#{outerBoxHeight},</if>
+            <if test="outerBoxPaperQuality != null">#{outerBoxPaperQuality},</if>
+            <if test="outerBoxBranches != null">#{outerBoxBranches},</if>
+            <if test="outerBoxRemark != null">#{outerBoxRemark},</if>
+            <if test="lengthUnit != null">#{lengthUnit},</if>
+            <if test="cubicFeet != null">#{cubicFeet},</if>
+            <if test="grossWeightKg != null">#{grossWeightKg},</if>
+            <if test="netWeightKg != null">#{netWeightKg},</if>
+            <if test="grossWeightP != null">#{grossWeightP},</if>
+            <if test="netWeightP != null">#{netWeightP},</if>
+            <if test="netWeightPerDozen != null">#{netWeightPerDozen},</if>
+            <if test="mixedLoad != null">#{mixedLoad},</if>
+            <if test="colorPicture != null">#{colorPicture},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="englishDescription != null">#{englishDescription},</if>
+            <if test="remark1 != null">#{remark1},</if>
+            <if test="labelInstructions != null">#{labelInstructions},</if>
+            <if test="materialComposition != null">#{materialComposition},</if>
+            <if test="remark2 != null">#{remark2},</if>
+            <if test="formStatus != null">#{formStatus},</if>
+            <if test="approver != null">#{approver},</if>
+            <if test="approvalDate != null">#{approvalDate},</if>
+            <if test="creator != null">#{creator},</if>
+            <if test="creationDate != null">#{creationDate},</if>
+            <if test="modifier != null">#{modifier},</if>
+            <if test="modificationDate != null">#{modificationDate},</if>
+            <if test="salesItemNumber != null">#{salesItemNumber},</if>
+            <if test="materialImagePath != null">#{materialImagePath},</if>
+        </trim>
+    </insert>
+
+    <update id="updateSizeBookWithoutNullCheck" parameterType="SizeBook">
+        update size_book
+        SET
+            material_master_id = #{materialMasterId},
+            old_product_no = #{oldProductNo},
+            product_no = #{productNo},
+            foreign_configuration_id = #{foreignConfigurationId},
+            foreign_code = #{foreignCode},
+            foreign_name = #{foreignName},
+            foreign_english_name = #{foreignEnglishName},
+            customer_id = #{customerId},
+            customer_code = #{customerCode},
+            customer_chinese_name = #{customerChineseName},
+            special_packaging = #{specialPackaging},
+            sequence_number = #{sequenceNumber},
+            inner_box_length = #{innerBoxLength},
+            inner_box_width = #{innerBoxWidth},
+            inner_box_height = #{innerBoxHeight},
+            inner_box_branches = #{innerBoxBranches},
+            boxes_per_inner_box = #{boxesPerInnerBox},
+            inner_box_paper_quality_ground = #{innerBoxPaperQualityGround},
+            inner_box_paper_quality_top = #{innerBoxPaperQualityTop},
+            inner_box_has_outer_box = #{innerBoxHasOuterBox},
+            is_inner_box = #{isInnerBox},
+            inner_box_remark = #{innerBoxRemark},
+            outer_box_length = #{outerBoxLength},
+            outer_box_width = #{outerBoxWidth},
+            outer_box_height = #{outerBoxHeight},
+            outer_box_paper_quality = #{outerBoxPaperQuality},
+            outer_box_branches = #{outerBoxBranches},
+            outer_box_remark = #{outerBoxRemark},
+            length_unit = #{lengthUnit},
+            cubic_feet = #{cubicFeet},
+            gross_weight_kg = #{grossWeightKg},
+            net_weight_kg = #{netWeightKg},
+            gross_weight_p = #{grossWeightP},
+            net_weight_p = #{netWeightP},
+            net_weight_per_dozen = #{netWeightPerDozen},
+            mixed_load = #{mixedLoad},
+            color_picture = #{colorPicture},
+            remark = #{remark},
+            english_description = #{englishDescription},
+            remark1 = #{remark1},
+            label_instructions = #{labelInstructions},
+            material_composition = #{materialComposition},
+            remark2 = #{remark2},
+            form_status = #{formStatus},
+            approver = #{approver},
+            approval_date = #{approvalDate},
+            creator = #{creator},
+            creation_date = #{creationDate},
+            modifier = #{modifier},
+            modification_date = #{modificationDate},
+            sales_item_number = #{salesItemNumber},
+            material_image_path = #{materialImagePath}
+        where id = #{id}
+    </update>
+
+
+    <select id="checkSequenceNumberExist" resultType="int">
+        SELECT COUNT(1)
+        FROM size_book
+        WHERE customer_code = #{customerCode}
+          AND product_no = #{productNo}
+          AND sequence_number = #{sequenceNumber}
+          AND id != #{excludeId}
+    </select>
+
+
+    <update id="updateSizeBook" parameterType="SizeBook">
+        update size_book
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="materialMasterId != null">material_master_id = #{materialMasterId},</if>
+            <if test="oldProductNo != null">old_product_no = #{oldProductNo},</if>
+            <if test="productNo != null">product_no = #{productNo},</if>
+            <if test="foreignConfigurationId != null">foreign_configuration_id = #{foreignConfigurationId},</if>
+            <if test="foreignCode != null">foreign_code = #{foreignCode},</if>
+            <if test="foreignName != null">foreign_name = #{foreignName},</if>
+            <if test="foreignEnglishName != null">foreign_english_name = #{foreignEnglishName},</if>
+            <if test="customerId != null">customer_id = #{customerId},</if>
+            <if test="customerCode != null">customer_code = #{customerCode},</if>
+            <if test="customerChineseName != null">customer_chinese_name = #{customerChineseName},</if>
+            <if test="specialPackaging != null">special_packaging = #{specialPackaging},</if>
+            <if test="sequenceNumber != null">sequence_number = #{sequenceNumber},</if>
+            <if test="innerBoxLength != null">inner_box_length = #{innerBoxLength},</if>
+            <if test="innerBoxWidth != null">inner_box_width = #{innerBoxWidth},</if>
+            <if test="innerBoxHeight != null">inner_box_height = #{innerBoxHeight},</if>
+            <if test="innerBoxBranches != null">inner_box_branches = #{innerBoxBranches},</if>
+            <if test="boxesPerInnerBox != null">boxes_per_inner_box = #{boxesPerInnerBox},</if>
+            <if test="innerBoxPaperQualityGround != null">inner_box_paper_quality_ground = #{innerBoxPaperQualityGround},</if>
+            <if test="innerBoxPaperQualityTop != null">inner_box_paper_quality_top = #{innerBoxPaperQualityTop},</if>
+            <if test="innerBoxHasOuterBox != null">inner_box_has_outer_box = #{innerBoxHasOuterBox},</if>
+            <if test="isInnerBox != null">is_inner_box = #{isInnerBox},</if>
+            <if test="innerBoxRemark != null">inner_box_remark = #{innerBoxRemark},</if>
+            <if test="outerBoxLength != null">outer_box_length = #{outerBoxLength},</if>
+            <if test="outerBoxWidth != null">outer_box_width = #{outerBoxWidth},</if>
+            <if test="outerBoxHeight != null">outer_box_height = #{outerBoxHeight},</if>
+            <if test="outerBoxPaperQuality != null">outer_box_paper_quality = #{outerBoxPaperQuality},</if>
+            <if test="outerBoxBranches != null">outer_box_branches = #{outerBoxBranches},</if>
+            <if test="outerBoxRemark != null">outer_box_remark = #{outerBoxRemark},</if>
+            <if test="lengthUnit != null">length_unit = #{lengthUnit},</if>
+            <if test="cubicFeet != null">cubic_feet = #{cubicFeet},</if>
+            <if test="grossWeightKg != null">gross_weight_kg = #{grossWeightKg},</if>
+            <if test="netWeightKg != null">net_weight_kg = #{netWeightKg},</if>
+            <if test="grossWeightP != null">gross_weight_p = #{grossWeightP},</if>
+            <if test="netWeightP != null">net_weight_p = #{netWeightP},</if>
+            <if test="netWeightPerDozen != null">net_weight_per_dozen = #{netWeightPerDozen},</if>
+            <if test="mixedLoad != null">mixed_load = #{mixedLoad},</if>
+            <if test="colorPicture != null">color_picture = #{colorPicture},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="englishDescription != null">english_description = #{englishDescription},</if>
+            <if test="remark1 != null">remark1 = #{remark1},</if>
+            <if test="labelInstructions != null">label_instructions = #{labelInstructions},</if>
+            <if test="materialComposition != null">material_composition = #{materialComposition},</if>
+            <if test="remark2 != null">remark2 = #{remark2},</if>
+            <if test="formStatus != null">form_status = #{formStatus},</if>
+            <if test="approver != null">approver = #{approver},</if>
+            <if test="approvalDate != null">approval_date = #{approvalDate},</if>
+            <if test="creator != null">creator = #{creator},</if>
+            <if test="creationDate != null">creation_date = #{creationDate},</if>
+            <if test="modifier != null">modifier = #{modifier},</if>
+            <if test="modificationDate != null">modification_date = #{modificationDate},</if>
+            <if test="salesItemNumber != null">sales_item_number = #{salesItemNumber},</if>
+            <if test="materialImagePath != null">material_image_path = #{materialImagePath},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteSizeBookById" parameterType="Long">
+        delete from size_book where id = #{id}
+    </delete>
+
+    <delete id="deleteSizeBookByIds" parameterType="String">
+        delete from size_book where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+    
+    <delete id="deletePackagingMaterialBySizeBookIds" parameterType="String">
+        delete from packaging_material where size_book_id in 
+        <foreach item="sizeBookId" collection="array" open="(" separator="," close=")">
+            #{sizeBookId}
+        </foreach>
+    </delete>
+
+    <delete id="deletePackagingMaterialBySizeBookId" parameterType="Long">
+        delete from packaging_material where size_book_id = #{sizeBookId}
+    </delete>
+
+    <delete id="deleteSizeBookRouteBySizeBookId">
+        DELETE FROM size_book_route
+        WHERE size_book_id = #{sizeBookId}
+    </delete>
+
+    <insert id="batchPackagingMaterial">
+        insert into packaging_material( id, size_book_id, size_sequence_number, packaging_code, packaging_category, packaging_subcategory, material, specification, quantity_per_inner_box, quantity_unit, length, width, height, size_unit, material_code, remark, material_name, creator, creation_date, modifier, modification_date) values
+		<foreach item="item" index="index" collection="list" separator=",">
+            ( #{item.id}, #{item.sizeBookId}, #{item.sizeSequenceNumber}, #{item.packagingCode}, #{item.packagingCategory}, #{item.packagingSubcategory}, #{item.material}, #{item.specification}, #{item.quantityPerInnerBox}, #{item.quantityUnit}, #{item.length}, #{item.width}, #{item.height}, #{item.sizeUnit}, #{item.materialCode}, #{item.remark}, #{item.materialName}, #{item.creator}, #{item.creationDate}, #{item.modifier}, #{item.modificationDate})
+        </foreach>
+    </insert>
+
+    <insert id="insertPackagingMaterial">
+        insert into packaging_material( id, size_book_id, size_sequence_number, packaging_code, packaging_category, packaging_subcategory, material, specification, quantity_per_inner_box, quantity_unit, length, width, height, size_unit, material_code, remark, material_name, creator, creation_date, modifier, modification_date) values
+            ( #{id}, #{sizeBookId}, #{sizeSequenceNumber}, #{packagingCode}, #{packagingCategory}, #{packagingSubcategory}, #{material}, #{specification}, #{quantityPerInnerBox}, #{quantityUnit}, #{length}, #{width}, #{height}, #{sizeUnit}, #{materialCode}, #{remark}, #{materialName}, #{creator}, #{creationDate}, #{modifier}, #{modificationDate})
+    </insert>
+
+    <update id="updatePackagingMaterialFields">
+        UPDATE packaging_material
+        SET
+            material_name = #{materialName},
+            packaging_category = #{materialCategory},
+            packaging_subcategory = #{subMaterialCategory},
+            quantity_unit = #{basicUnit}
+        WHERE material_code = #{materialCode}
+    </update>
+
+
+</mapper>

@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.stock.mapper.InventoryManagementMapper">
+
+    <resultMap type="InventoryManagement" id="InventoryManagementResult">
+        <result property="id"    column="id"    />
+        <result property="branchFactory"    column="branch_factory"    />
+        <result property="warehouseType"    column="warehouse_type"    />
+        <result property="warehouseCode"    column="warehouse_code"    />
+        <result property="warehouseName"    column="warehouse_name"    />
+        <result property="materialId"    column="material_id"    />
+        <result property="materialCode"    column="material_code"    />
+        <result property="materialDescription"    column="material_description"    />
+        <result property="materialType"    column="material_type"    />
+        <result property="materialCategory"    column="material_category"    />
+        <result property="subMaterialCategory"    column="sub_material_category"    />
+        <result property="materialImagePath"    column="material_image_path"    />
+        <result property="unit"    column="unit"    />
+        <result property="inventoryQuantity"    column="inventory_quantity"    />
+        <result property="totalInboundQuantity"    column="total_inbound_quantity"    />
+        <result property="totalOutboundQuantity"    column="total_outbound_quantity"    />
+        <result property="remark"    column="remark"    />
+        <result property="transferOutboundQuantity"    column="transfer_outbound_quantity"    />
+        <result property="transferInboundQuantity"    column="transfer_inbound_quantity"    />
+        <result property="formStatus"    column="form_status"    />
+        <result property="approver"    column="approver"    />
+        <result property="approvalDate"    column="approval_date"    />
+        <result property="creator"    column="creator"    />
+        <result property="creationTime"    column="creation_time"    />
+        <result property="modifier"    column="modifier"    />
+        <result property="modificationTime"    column="modification_time"    />
+    </resultMap>
+
+    <sql id="selectInventoryManagementVo">
+        select a.id, a.branch_factory, a.warehouse_type, a.warehouse_code, a.warehouse_name, a.material_id, a.material_code, a.material_description, a.material_type, a.material_category, a.sub_material_category, a.material_image_path, a.unit, a.inventory_quantity, a.total_inbound_quantity, a.total_outbound_quantity, a.remark, a.form_status, a.transfer_outbound_quantity, a.transfer_inbound_quantity, a.approver, a.approval_date, a.creator, a.creation_time, a.modifier, a.modification_time from inventory_management a
+    </sql>
+
+    <select id="selectInventoryManagementList" parameterType="InventoryManagement"  resultMap="InventoryManagementResult" >
+        <include refid="selectInventoryManagementVo"/>
+        <where>
+            <if test="warehouseType != null  and warehouseType != ''"> and a.warehouse_type = #{warehouseType}</if>
+            <if test="warehouseName != null  and warehouseName != ''"> and a.warehouse_name like concat('%', #{warehouseName}, '%')</if>
+            <if test="materialCode != null  and materialCode != ''"> and a.material_code like concat('%', #{materialCode}, '%')</if>
+            <if test="materialDescription != null  and materialDescription != ''"> and a.material_description like concat('%', #{materialDescription}, '%')</if>
+            <if test="materialType != null  and materialType != ''"> and a.material_type = #{materialType}</if>
+            <if test="materialCategory != null  and materialCategory != ''"> and a.material_category = #{materialCategory}</if>
+            <if test="subMaterialCategory != null  and subMaterialCategory != ''"> and a.sub_material_category = #{subMaterialCategory}</if>
+            <if test="materialImagePath != null  and materialImagePath != ''"> and a.material_image_path = #{materialImagePath}</if>
+            <if test="transferOutboundQuantity != null "> and a.transfer_outbound_quantity = #{transferOutboundQuantity}</if>
+            <if test="transferInboundQuantity != null "> and a.transfer_inbound_quantity = #{transferInboundQuantity}</if>
+            <if test="params.hasInventory != null and params.hasInventory == 'has'"> <![CDATA[ and a.inventory_quantity > 0 ]]></if>
+            <if test="params.hasInventory != null and params.hasInventory == 'no'"> and (a.inventory_quantity is null or a.inventory_quantity= 0) </if>
+        </where>
+        order by a.id desc
+    </select>
+
+    <select id="selectInventoryManagementWarehouseInfo" parameterType="Long" resultMap="InventoryManagementResult" >
+        <include refid="selectInventoryManagementVo"/>
+        where a.material_id = #{materialId}
+        <![CDATA[ and a.inventory_quantity > 0 ]]>
+    </select>
+
+    <select id="selectInventoryManagementById" parameterType="Long" resultMap="InventoryManagementResult">
+        <include refid="selectInventoryManagementVo"/>
+        where id = #{id}
+    </select>
+
+    <select id="selectInventoryManagementByMaterial" resultMap="InventoryManagementResult">
+        <include refid="selectInventoryManagementVo"/>
+        where material_id = #{materialId}
+          and warehouse_code = #{warehouseCode}
+    </select>
+
+    <select id="selectInventoryManagementByMaterialWarehouse" resultMap="InventoryManagementResult">
+        <include refid="selectInventoryManagementVo"/>
+        where material_id = #{materialId}
+        and (warehouse_code = #{inWarehouseCode} or warehouse_code = #{outWarehouseCode})
+    </select>
+
+
+    <insert id="insertInventoryManagement" parameterType="InventoryManagement" useGeneratedKeys="true" keyProperty="id">
+        insert into inventory_management
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="branchFactory != null">branch_factory,</if>
+            <if test="warehouseType != null">warehouse_type,</if>
+            <if test="warehouseCode != null">warehouse_code,</if>
+            <if test="warehouseName != null">warehouse_name,</if>
+            <if test="materialId != null">material_id,</if>
+            <if test="materialCode != null">material_code,</if>
+            <if test="materialDescription != null">material_description,</if>
+            <if test="materialType != null">material_type,</if>
+            <if test="materialCategory != null">material_category,</if>
+            <if test="subMaterialCategory != null">sub_material_category,</if>
+            <if test="materialImagePath != null">material_image_path,</if>
+            <if test="unit != null">unit,</if>
+            <if test="inventoryQuantity != null">inventory_quantity,</if>
+            <if test="totalInboundQuantity != null">total_inbound_quantity,</if>
+            <if test="totalOutboundQuantity != null">total_outbound_quantity,</if>
+            <if test="remark != null">remark,</if>
+            <if test="transferOutboundQuantity != null">transfer_outbound_quantity,</if>
+            <if test="formStatus != null">form_status,</if>
+            <if test="approver != null">approver,</if>
+            <if test="transferInboundQuantity != null">transfer_inbound_quantity,</if>
+            <if test="approvalDate != null">approval_date,</if>
+            <if test="creator != null">creator,</if>
+            <if test="creationTime != null">creation_time,</if>
+            <if test="modifier != null">modifier,</if>
+            <if test="modificationTime != null">modification_time,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="branchFactory != null">#{branchFactory},</if>
+            <if test="warehouseType != null">#{warehouseType},</if>
+            <if test="warehouseCode != null">#{warehouseCode},</if>
+            <if test="warehouseName != null">#{warehouseName},</if>
+            <if test="materialId != null">#{materialId},</if>
+            <if test="materialCode != null">#{materialCode},</if>
+            <if test="materialDescription != null">#{materialDescription},</if>
+            <if test="materialType != null">#{materialType},</if>
+            <if test="materialCategory != null">#{materialCategory},</if>
+            <if test="subMaterialCategory != null">#{subMaterialCategory},</if>
+            <if test="materialImagePath != null">#{materialImagePath},</if>
+            <if test="unit != null">#{unit},</if>
+            <if test="inventoryQuantity != null">#{inventoryQuantity},</if>
+            <if test="totalInboundQuantity != null">#{totalInboundQuantity},</if>
+            <if test="totalOutboundQuantity != null">#{totalOutboundQuantity},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="transferOutboundQuantity != null">#{transferOutboundQuantity},</if>
+            <if test="formStatus != null">#{formStatus},</if>
+            <if test="approver != null">#{approver},</if>
+            <if test="transferInboundQuantity != null">#{transferInboundQuantity},</if>
+            <if test="approvalDate != null">#{approvalDate},</if>
+            <if test="creator != null">#{creator},</if>
+            <if test="creationTime != null">#{creationTime},</if>
+            <if test="modifier != null">#{modifier},</if>
+            <if test="modificationTime != null">#{modificationTime},</if>
+        </trim>
+    </insert>
+
+
+    <update id="updateInventoryManagementWithoutNullCheck" parameterType="InventoryManagement">
+        update inventory_management
+        <trim prefix="SET" suffixOverrides=",">
+            branch_factory = #{branchFactory},
+            warehouse_type = #{warehouseType},
+            warehouse_code = #{warehouseCode},
+            warehouse_name = #{warehouseName},
+            material_id = #{materialId},
+            material_code = #{materialCode},
+            material_description = #{materialDescription},
+            material_type = #{materialType},
+            material_category = #{materialCategory},
+            sub_material_category = #{subMaterialCategory},
+            material_image_path = #{materialImagePath},
+            unit = #{unit},
+            inventory_quantity = #{inventoryQuantity},
+            total_inbound_quantity = #{totalInboundQuantity},
+            total_outbound_quantity = #{totalOutboundQuantity},
+            remark = #{remark},
+            transfer_outbound_quantity = #{transferOutboundQuantity},
+            form_status = #{formStatus},
+            approver = #{approver},
+            transfer_inbound_quantity = #{transferInboundQuantity},
+            approval_date = #{approvalDate},
+            modifier = #{modifier},
+            modification_time = #{modificationTime},
+        </trim>
+        where id = #{id}
+    </update>
+
+    <update id="updateInventoryManagement" parameterType="InventoryManagement">
+        update inventory_management
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="branchFactory != null">branch_factory = #{branchFactory},</if>
+            <if test="warehouseType != null">warehouse_type = #{warehouseType},</if>
+            <if test="warehouseCode != null">warehouse_code = #{warehouseCode},</if>
+            <if test="warehouseName != null">warehouse_name = #{warehouseName},</if>
+            <if test="materialId != null">material_id = #{materialId},</if>
+            <if test="materialCode != null">material_code = #{materialCode},</if>
+            <if test="materialDescription != null">material_description = #{materialDescription},</if>
+            <if test="materialType != null">material_type = #{materialType},</if>
+            <if test="materialCategory != null">material_category = #{materialCategory},</if>
+            <if test="subMaterialCategory != null">sub_material_category = #{subMaterialCategory},</if>
+            <if test="materialImagePath != null">material_image_path = #{materialImagePath},</if>
+            <if test="unit != null">unit = #{unit},</if>
+            <if test="inventoryQuantity != null">inventory_quantity = #{inventoryQuantity},</if>
+            <if test="totalInboundQuantity != null">total_inbound_quantity = #{totalInboundQuantity},</if>
+            <if test="totalOutboundQuantity != null">total_outbound_quantity = #{totalOutboundQuantity},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="transferOutboundQuantity != null">transfer_outbound_quantity = #{transferOutboundQuantity},</if>
+            <if test="formStatus != null">form_status = #{formStatus},</if>
+            <if test="approver != null">approver = #{approver},</if>
+            <if test="transferInboundQuantity != null">transfer_inbound_quantity = #{transferInboundQuantity},</if>
+            <if test="approvalDate != null">approval_date = #{approvalDate},</if>
+            <if test="creator != null">creator = #{creator},</if>
+            <if test="creationTime != null">creation_time = #{creationTime},</if>
+            <if test="modifier != null">modifier = #{modifier},</if>
+            <if test="modificationTime != null">modification_time = #{modificationTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteInventoryManagementById" parameterType="Long">
+        delete from inventory_management where id = #{id}
+    </delete>
+
+    <delete id="deleteInventoryManagementByIds" parameterType="String">
+        delete from inventory_management where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

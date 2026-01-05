@@ -1,0 +1,409 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.stock.mapper.SalesDetailMapper">
+    
+    <resultMap type="SalesDetail" id="SalesDetailResult">
+        <result property="id"    column="id"    />
+        <result property="salesMainId"    column="sales_main_id"    />
+        <result property="bomId"    column="bom_id"    />
+        <result property="standardOrder"    column="standard_order"    />
+        <result property="projectNumber"    column="project_number"    />
+        <result property="factory"    column="factory"    />
+        <result property="materialImagePath"    column="material_image_path"    />
+        <result property="materialName"    column="material_name"    />
+        <result property="customerItemNumber"    column="customer_item_number"    />
+        <result property="customerName"    column="customer_name"    />
+        <result property="customerNumber"    column="customer_number"    />
+        <result property="customerMaterialColor"    column="customer_material_color"    />
+        <result property="salesItemNumber"    column="sales_item_number"    />
+        <result property="productItemNumber"    column="product_item_number"    />
+        <result property="productName"    column="product_name"    />
+        <result property="grossWeight"    column="gross_weight"    />
+        <result property="netWeight"    column="net_weight"    />
+        <result property="color"    column="color"    />
+        <result property="quantity"    column="quantity"    />
+        <result property="unit"    column="unit"    />
+        <result property="unshippedAmount"    column="unshipped_amount"    />
+        <result property="unitPrice"    column="unit_price"    />
+        <result property="shippedAmount"    column="shipped_amount"    />
+        <result property="unshippedQuantity"    column="unshipped_quantity"    />
+        <result property="amount"    column="amount"    />
+        <result property="shippedQuantity"    column="shipped_quantity"    />
+        <result property="currency"    column="currency"    />
+        <result property="cartonNumber"    column="carton_number"    />
+        <result property="cartonRange"    column="carton_range"    />
+        <result property="pressNumber"    column="press_number"    />
+        <result property="packingRate"    column="packing_rate"    />
+        <result property="volumeCubicFeet"    column="volume_cubic_feet"    />
+        <result property="totalVolumeCubicFeet"    column="total_volume_cubic_feet"    />
+        <result property="sizeSequence"    column="size_sequence"    />
+        <result property="printingSilverCode"    column="printing_silver_code"    />
+        <result property="labelInstructions"    column="label_instructions"    />
+        <result property="deliveryDate"    column="delivery_date"    />
+        <result property="ironFixedShipDate"    column="iron_fixed_ship_date"    />
+        <result property="inspectionDate"    column="inspection_date"    />
+        <result property="factoryDataAuditStatus"    column="factory_data_audit_status"    />
+        <result property="englishDescription"    column="english_description"    />
+        <result property="chineseDescription"    column="chinese_description"    />
+        <result property="formStatus"    column="form_status"    />
+        <result property="approvalDate"    column="approval_date"    />
+        <result property="approver"    column="approver"    />
+        <result property="creator"    column="creator"    />
+        <result property="creationTime"    column="creation_time"    />
+        <result property="modifier"    column="modifier"    />
+        <result property="modificationTime"    column="modification_time"    />
+        <result property="innerOrder"    column="inner_order"    />
+        <result property="outerBoxBranches"    column="outer_box_branches"    />
+    </resultMap>
+
+    <resultMap id="SalesDetailsVOResult" type="SalesDetailVO" extends="SalesDetailResult">
+        <result property="contractNumber"    column="contract_number"    />
+        <result property="foreignFirmNumber"    column="foreign_firm_number"    />
+        <result property="foreignFirmName"    column="foreign_firm_name"    />
+        <result property="customerNumber"    column="main_customer_number"    />
+        <result property="customerName"    column="main_customer_name"    />
+        <result property="destinationCountry"    column="destination_country"    />
+        <result property="customerOrderNumber"    column="customer_order_number"    />
+        <result property="approvalDate"    column="main_approval_date"    />
+        <result property="approver"    column="main_approver"    />
+        <result property="currency"    column="main_currency"    />
+        <result property="formStatus"    column="main_form_status"    />
+        <result property="markName"    column="mark_name"    />
+    </resultMap>
+
+
+    <sql id="selectSalesDetailVo">
+        select a.*,
+        b.contract_number, b.foreign_firm_number, b.foreign_firm_name, b.customer_number as main_customer_number, b.customer_name as main_customer_name, b.destination_country, b.customer_order_number, b.mark_name, b.approval_date as main_approval_date, b.approver as main_approver, b.form_status as main_form_status, b.`currency` as main_currency from sales_detail a left join sales_main b on a.sales_main_id = b.id
+    </sql>
+
+
+
+    <select id="selectSampleHistoryList" parameterType="SalesDetailVO" resultMap="SalesDetailsVOResult">
+        <include refid="selectSalesDetailVo"/> left join bom_main m on a.product_item_number = m.material_code
+        <where>
+            and m.source_from like 'sample_info%'
+            <if test="id != null "> and a.id = #{id}</if>
+            <if test="salesMainId != null "> and a.sales_main_id = #{salesMainId}</if>
+            <if test="standardOrder != null  and standardOrder != ''"> and a.standard_order = #{standardOrder}</if>
+            <if test="projectNumber != null  and projectNumber != ''"> and a.project_number = #{projectNumber}</if>
+            <if test="factory != null  and factory != ''"> and a.factory = #{factory}</if>
+            <if test="customerItemNumber != null  and customerItemNumber != ''"> and a.customer_item_number = #{customerItemNumber}</if>
+            <if test="salesItemNumber != null  and salesItemNumber != ''"> and a.sales_item_number = #{salesItemNumber}</if>
+            <if test="productItemNumber != null  and productItemNumber != ''"> and a.product_item_number = #{productItemNumber}</if>
+            <if test="productName != null  and productName != ''"> and a.product_name like concat('%', #{productName}, '%')</if>
+            <if test="grossWeight != null "> and a.gross_weight = #{grossWeight}</if>
+            <if test="netWeight != null "> and a.net_weight = #{netWeight}</if>
+            <if test="color != null  and color != ''"> and a.color = #{color}</if>
+            <if test="quantity != null "> and a.quantity = #{quantity}</if>
+            <if test="unit != null  and unit != ''"> and a.unit = #{unit}</if>
+            <if test="unitPrice != null "> and a.unit_price = #{unitPrice}</if>
+            <if test="amount != null "> and a.amount = #{amount}</if>
+            <if test="currency != null  and currency != ''"> and a.currency = #{currency}</if>
+            <if test="cartonNumber != null "> and a.carton_number = #{cartonNumber}</if>
+            <if test="cartonRange != null  and cartonRange != ''"> and a.carton_range = #{cartonRange}</if>
+            <if test="pressNumber != null "> and a.press_number = #{pressNumber}</if>
+            <if test="packingRate != null "> and a.packing_rate = #{packingRate}</if>
+            <if test="volumeCubicFeet != null "> and a.volume_cubic_feet = #{volumeCubicFeet}</if>
+            <if test="totalVolumeCubicFeet != null "> and a.total_volume_cubic_feet = #{totalVolumeCubicFeet}</if>
+            <if test="sizeSequence != null "> and a.size_sequence = #{sizeSequence}</if>
+            <if test="printingSilverCode != null  and printingSilverCode != ''"> and a.printing_silver_code = #{printingSilverCode}</if>
+            <if test="labelInstructions != null  and labelInstructions != ''"> and a.label_instructions = #{labelInstructions}</if>
+            <if test="deliveryDate != null "> and a.delivery_date = #{deliveryDate}</if>
+            <if test="ironFixedShipDate != null "> and a.iron_fixed_ship_date = #{ironFixedShipDate}</if>
+            <if test="inspectionDate != null "> and a.inspection_date = #{inspectionDate}</if>
+            <if test="factoryDataAuditStatus != null "> and a.factory_data_audit_status = #{factoryDataAuditStatus}</if>
+            <if test="englishDescription != null  and englishDescription != ''"> and a.english_description like concat('%', #{englishDescription}, '%')</if>
+            <if test="chineseDescription != null  and chineseDescription != ''"> and a.chinese_description like concat('%', #{chineseDescription}, '%')</if>
+            <if test="formStatus != null "> and a.form_status = #{formStatus}</if>
+            <if test="approvalDate != null "> and a.approval_date = #{approvalDate}</if>
+            <if test="approver != null  and approver != ''"> and a.approver = #{approver}</if>
+            <if test="creator != null  and creator != ''"> and a.creator = #{creator}</if>
+            <if test="creationTime != null "> and a.creation_time = #{creationTime}</if>
+            <if test="modifier != null  and modifier != ''"> and a.modifier = #{modifier}</if>
+            <if test="modificationTime != null "> and a.modification_time = #{modificationTime}</if>
+            <if test="markName != null  and markName != ''"> and b.markName like concat('%', #{markName}, '%')</if>
+            <if test="contractNumber != null  and contractNumber != ''"> and b.contract_number like concat('%', #{contractNumber}, '%')</if>
+            <if test="foreignFirmNumber != null  and foreignFirmNumber != ''"> and b.foreign_firm_number like concat('%', #{foreignFirmNumber}, '%')</if>
+            <if test="foreignFirmName != null  and foreignFirmName != ''"> and b.foreign_firm_name like concat('%', #{foreignFirmName}, '%')</if>
+            <if test="customerNumber != null  and customerNumber != ''"> and b.customer_number = #{customerNumber}</if>
+            <if test="customerName != null  and customerName != ''"> and b.customer_name like concat('%', #{customerName}, '%')</if>
+            <if test="customerOrderNumber != null  and customerOrderNumber != ''"> and b.customer_order_number like concat('%', #{customerOrderNumber}, '%')</if>
+            <if test="params.beginCreationTime != null and params.beginCreationTime != '' and params.endCreationTime != null and params.endCreationTime != ''"> and b.creation_time between #{params.beginCreationTime} and #{params.endCreationTime}</if>
+            <if test="innerOrder != null"> and a.inner_order = #{innerOrder}</if>
+        </where>
+    </select>
+
+    <select id="selectSalesDetailList" parameterType="SalesDetail" resultMap="SalesDetailsVOResult">
+        <include refid="selectSalesDetailVo"/>
+        <where>  
+            <if test="salesMainId != null "> and a.sales_main_id = #{salesMainId}</if>
+            <if test="standardOrder != null  and standardOrder.indexOf(',') == -1">
+             and a.standard_order like concat('%', #{standardOrder}, '%')
+            </if>
+            <if test="standardOrder != null  and standardOrder.indexOf(',') != -1">
+                and a.standard_order in
+                <foreach item="id" collection="multiStandardOrder" open="(" separator="," close=")">
+                    #{id}
+                </foreach>
+            </if>
+            <if test="projectNumber != null  and projectNumber != ''"> and a.project_number like concat('%', #{projectNumber}, '%')</if>
+            <if test="factory != null  and factory != ''"> and a.factory = #{factory}</if>
+            <if test="materialImagePath != null  and materialImagePath != ''"> and a.material_image_path = #{materialImagePath}</if>
+            <if test="materialName != null  and materialName != ''"> and a.material_name like concat('%', #{materialName}, '%')</if>
+            <if test="customerItemNumber != null  and customerItemNumber != ''"> and a.customer_item_number like concat('%', #{customerItemNumber}, '%')</if>
+            <if test="salesItemNumber != null  and salesItemNumber != ''"> and a.sales_item_number like concat('%', #{salesItemNumber}, '%') </if>
+            <if test="productItemNumber != null  and productItemNumber != ''"> and a.product_item_number like concat('%', #{productItemNumber}, '%') </if>
+            <if test="productName != null  and productName != ''"> and a.product_name like concat('%', #{productName}, '%')</if>
+            <if test="grossWeight != null "> and a.gross_weight = #{grossWeight}</if>
+            <if test="netWeight != null "> and a.net_weight = #{netWeight}</if>
+            <if test="color != null  and color != ''"> and a.color = #{color}</if>
+            <if test="quantity != null "> and a.quantity = #{quantity}</if>
+            <if test="unit != null  and unit != ''"> and a.unit = #{unit}</if>
+            <if test="unitPrice != null "> and a.unit_price = #{unitPrice}</if>
+            <if test="amount != null "> and a.amount = #{amount}</if>
+            <if test="currency != null  and currency != ''"> and a.currency = #{currency}</if>
+            <if test="cartonNumber != null "> and a.carton_number = #{cartonNumber}</if>
+            <if test="cartonRange != null  and cartonRange != ''"> and a.carton_range = #{cartonRange}</if>
+            <if test="pressNumber != null "> and a.press_number = #{pressNumber}</if>
+            <if test="packingRate != null "> and a.packing_rate = #{packingRate}</if>
+            <if test="volumeCubicFeet != null "> and a.volume_cubic_feet = #{volumeCubicFeet}</if>
+            <if test="totalVolumeCubicFeet != null "> and a.total_volume_cubic_feet = #{totalVolumeCubicFeet}</if>
+            <if test="sizeSequence != null "> and a.size_sequence = #{sizeSequence}</if>
+            <if test="printingSilverCode != null  and printingSilverCode != ''"> and a.printing_silver_code = #{printingSilverCode}</if>
+            <if test="labelInstructions != null  and labelInstructions != ''"> and a.label_instructions = #{labelInstructions}</if>
+            <if test="deliveryDate != null "> and a.delivery_date = #{deliveryDate}</if>
+            <if test="ironFixedShipDate != null "> and a.iron_fixed_ship_date = #{ironFixedShipDate}</if>
+            <if test="inspectionDate != null "> and a.inspection_date = #{inspectionDate}</if>
+            <if test="factoryDataAuditStatus != null "> and a.factory_data_audit_status = #{factoryDataAuditStatus}</if>
+            <if test="englishDescription != null  and englishDescription != ''"> and a.english_description like concat('%', #{englishDescription}, '%') </if>
+            <if test="chineseDescription != null  and chineseDescription != ''"> and a.chinese_description like concat('%', #{chineseDescription}, '%') </if>
+            <if test="formStatus != null "> and b.form_status = #{formStatus}</if>
+            <if test="approvalDate != null "> and a.approval_date = #{approvalDate}</if>
+            <if test="approver != null  and approver != ''"> and a.approver = #{approver}</if>
+            <if test="creator != null  and creator != ''"> and a.creator = #{creator}</if>
+            <if test="creationTime != null "> and a.creation_time = #{creationTime}</if>
+            <if test="modifier != null  and modifier != ''"> and a.modifier = #{modifier}</if>
+            <if test="modificationTime != null "> and a.modification_time = #{modificationTime}</if>
+            <if test="innerOrder != null "> and a.inner_order = #{innerOrder}</if>
+            <if test="markName != null  and markName != ''"> and b.mark_name like concat('%', #{markName}, '%')</if>
+            <if test="contractNumber != null  and contractNumber != ''"> and b.contract_number like concat('%', #{contractNumber}, '%')</if>
+            <if test="foreignFirmNumber != null  and foreignFirmNumber != ''"> and b.foreign_firm_number like concat('%', #{foreignFirmNumber}, '%') </if>
+            <if test="foreignFirmName != null  and foreignFirmName != ''"> and b.foreign_firm_name like concat('%', #{foreignFirmName}, '%')</if>
+            <if test="customerNumber != null  and customerNumber != ''"> and b.customer_number = #{customerNumber}</if>
+            <if test="customerName != null  and customerName != ''"> and b.customer_name like concat('%', #{customerName}, '%')</if>
+            <if test="customerOrderNumber != null  and customerOrderNumber != ''"> and b.customer_order_number like concat('%', #{customerOrderNumber}, '%')</if>
+            <if test="params.beginApprovalDate != null and params.beginApprovalDate != '' and params.endApprovalDate != null and params.endApprovalDate != ''"> and b.approval_date between #{params.beginApprovalDate} and #{params.endApprovalDate}</if>
+            <if test="params.beginContractShipDate != null and params.beginContractShipDate != '' and params.endContractShipDate != null and params.endContractShipDate != ''"> and b.contract_ship_date between #{params.beginContractShipDate} and #{params.endContractShipDate}</if>
+            <if test="params.beginInspectionDate != null and params.beginInspectionDate != '' and params.endInspectionDate != null and params.endInspectionDate != ''"> and a.inspection_date between #{params.beginInspectionDate} and #{params.endInspectionDate}</if>
+        </where>
+    </select>
+    
+    <select id="selectSalesDetailById" parameterType="Long" resultMap="SalesDetailResult">
+        <include refid="selectSalesDetailVo"/>
+        where a.id = #{id}
+    </select>
+        
+    <insert id="insertSalesDetail" parameterType="SalesDetail" useGeneratedKeys="true" keyProperty="id">
+        insert into sales_detail
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="salesMainId != null">sales_main_id,</if>
+            <if test="bomId != null">bom_id,</if>
+            <if test="standardOrder != null">standard_order,</if>
+            <if test="projectNumber != null">project_number,</if>
+            <if test="factory != null">factory,</if>
+            <if test="materialImagePath != null">material_image_path,</if>
+            <if test="materialName != null">material_name,</if>
+            <if test="customerItemNumber != null">customer_item_number,</if>
+            <if test="customerName != null">customer_name,</if>
+            <if test="customerNumber != null">customer_number,</if>
+            <if test="customerMaterialColor != null">customer_material_color,</if>
+            <if test="salesItemNumber != null">sales_item_number,</if>
+            <if test="productItemNumber != null">product_item_number,</if>
+            <if test="productName != null">product_name,</if>
+            <if test="grossWeight != null">gross_weight,</if>
+            <if test="netWeight != null">net_weight,</if>
+            <if test="color != null">color,</if>
+            <if test="quantity != null">quantity,</if>
+            <if test="unit != null">unit,</if>
+            <if test="unshippedAmount != null">unshipped_amount,</if>
+            <if test="unitPrice != null">unit_price,</if>
+            <if test="shippedAmount != null">shipped_amount,</if>
+            <if test="unshippedQuantity != null">unshipped_quantity,</if>
+            <if test="amount != null">amount,</if>
+            <if test="shippedQuantity != null">shipped_quantity,</if>
+            <if test="currency != null">currency,</if>
+            <if test="cartonNumber != null">carton_number,</if>
+            <if test="cartonRange != null">carton_range,</if>
+            <if test="pressNumber != null">press_number,</if>
+            <if test="packingRate != null">packing_rate,</if>
+            <if test="volumeCubicFeet != null">volume_cubic_feet,</if>
+            <if test="totalVolumeCubicFeet != null">total_volume_cubic_feet,</if>
+            <if test="sizeSequence != null">size_sequence,</if>
+            <if test="printingSilverCode != null">printing_silver_code,</if>
+            <if test="labelInstructions != null">label_instructions,</if>
+            <if test="deliveryDate != null">delivery_date,</if>
+            <if test="ironFixedShipDate != null">iron_fixed_ship_date,</if>
+            <if test="inspectionDate != null">inspection_date,</if>
+            <if test="factoryDataAuditStatus != null">factory_data_audit_status,</if>
+            <if test="englishDescription != null">english_description,</if>
+            <if test="chineseDescription != null">chinese_description,</if>
+            <if test="formStatus != null">form_status,</if>
+            <if test="approvalDate != null">approval_date,</if>
+            <if test="approver != null">approver,</if>
+            <if test="creator != null">creator,</if>
+            <if test="creationTime != null">creation_time,</if>
+            <if test="modifier != null">modifier,</if>
+            <if test="modificationTime != null">modification_time,</if>
+            <if test="innerOrder != null">inner_order,</if>
+            <if test="outerBoxBranches != null">outer_box_branches,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="salesMainId != null">#{salesMainId},</if>
+            <if test="bomId != null">#{bomId},</if>
+            <if test="standardOrder != null">#{standardOrder},</if>
+            <if test="projectNumber != null">#{projectNumber},</if>
+            <if test="factory != null">#{factory},</if>
+            <if test="materialImagePath != null">#{materialImagePath},</if>
+            <if test="materialName != null">#{materialName},</if>
+            <if test="customerItemNumber != null">#{customerItemNumber},</if>
+            <if test="customerName != null">#{customerName},</if>
+            <if test="customerNumber != null">#{customerNumber},</if>
+            <if test="customerMaterialColor != null">#{customerMaterialColor},</if>
+            <if test="salesItemNumber != null">#{salesItemNumber},</if>
+            <if test="productItemNumber != null">#{productItemNumber},</if>
+            <if test="productName != null">#{productName},</if>
+            <if test="grossWeight != null">#{grossWeight},</if>
+            <if test="netWeight != null">#{netWeight},</if>
+            <if test="color != null">#{color},</if>
+            <if test="quantity != null">#{quantity},</if>
+            <if test="unit != null">#{unit},</if>
+            <if test="unshippedAmount != null">#{unshippedAmount},</if>
+            <if test="unitPrice != null">#{unitPrice},</if>
+            <if test="shippedAmount != null">#{shippedAmount},</if>
+            <if test="unshippedQuantity != null">#{unshippedQuantity},</if>
+            <if test="amount != null">#{amount},</if>
+            <if test="shippedQuantity != null">#{shippedQuantity},</if>
+            <if test="currency != null">#{currency},</if>
+            <if test="cartonNumber != null">#{cartonNumber},</if>
+            <if test="cartonRange != null">#{cartonRange},</if>
+            <if test="pressNumber != null">#{pressNumber},</if>
+            <if test="packingRate != null">#{packingRate},</if>
+            <if test="volumeCubicFeet != null">#{volumeCubicFeet},</if>
+            <if test="totalVolumeCubicFeet != null">#{totalVolumeCubicFeet},</if>
+            <if test="sizeSequence != null">#{sizeSequence},</if>
+            <if test="printingSilverCode != null">#{printingSilverCode},</if>
+            <if test="labelInstructions != null">#{labelInstructions},</if>
+            <if test="deliveryDate != null">#{deliveryDate},</if>
+            <if test="ironFixedShipDate != null">#{ironFixedShipDate},</if>
+            <if test="inspectionDate != null">#{inspectionDate},</if>
+            <if test="factoryDataAuditStatus != null">#{factoryDataAuditStatus},</if>
+            <if test="englishDescription != null">#{englishDescription},</if>
+            <if test="chineseDescription != null">#{chineseDescription},</if>
+            <if test="formStatus != null">#{formStatus},</if>
+            <if test="approvalDate != null">#{approvalDate},</if>
+            <if test="approver != null">#{approver},</if>
+            <if test="creator != null">#{creator},</if>
+            <if test="creationTime != null">#{creationTime},</if>
+            <if test="modifier != null">#{modifier},</if>
+            <if test="modificationTime != null">#{modificationTime},</if>
+            <if test="innerOrder != null">#{innerOrder},</if>
+            <if test="outerBoxBranches != null">#{outerBoxBranches},</if>
+        </trim>
+    </insert>
+
+    <update id="updateSalesDetail" parameterType="SalesDetail">
+        update sales_detail
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="salesMainId != null">sales_main_id = #{salesMainId},</if>
+            <if test="bomId != null">bom_id = #{bomId},</if>
+            <if test="standardOrder != null">standard_order = #{standardOrder},</if>
+            <if test="projectNumber != null">project_number = #{projectNumber},</if>
+            <if test="factory != null">factory = #{factory},</if>
+            <if test="materialImagePath != null">material_image_path = #{materialImagePath},</if>
+            <if test="materialName != null">material_name = #{materialName},</if>
+            <if test="customerItemNumber != null">customer_item_number = #{customerItemNumber},</if>
+            <if test="customerName != null">customer_name = #{customerName},</if>
+            <if test="customerNumber != null">customer_number = #{customerNumber},</if>
+            <if test="customerMaterialColor != null">customer_material_color = #{customerMaterialColor},</if>
+            <if test="salesItemNumber != null">sales_item_number = #{salesItemNumber},</if>
+            <if test="productItemNumber != null">product_item_number = #{productItemNumber},</if>
+            <if test="productName != null">product_name = #{productName},</if>
+            <if test="grossWeight != null">gross_weight = #{grossWeight},</if>
+            <if test="netWeight != null">net_weight = #{netWeight},</if>
+            <if test="color != null">color = #{color},</if>
+            <if test="quantity != null">quantity = #{quantity},</if>
+            <if test="unit != null">unit = #{unit},</if>
+            <if test="unshippedAmount != null">unshipped_amount = #{unshippedAmount},</if>
+            <if test="unitPrice != null">unit_price = #{unitPrice},</if>
+            <if test="shippedAmount != null">shipped_amount = #{shippedAmount},</if>
+            <if test="unshippedQuantity != null">unshipped_quantity = #{unshippedQuantity},</if>
+            <if test="amount != null">amount = #{amount},</if>
+            <if test="shippedQuantity != null">shipped_quantity = #{shippedQuantity},</if>
+            <if test="currency != null">currency = #{currency},</if>
+            <if test="cartonNumber != null">carton_number = #{cartonNumber},</if>
+            <if test="cartonRange != null">carton_range = #{cartonRange},</if>
+            <if test="pressNumber != null">press_number = #{pressNumber},</if>
+            <if test="packingRate != null">packing_rate = #{packingRate},</if>
+            <if test="volumeCubicFeet != null">volume_cubic_feet = #{volumeCubicFeet},</if>
+            <if test="totalVolumeCubicFeet != null">total_volume_cubic_feet = #{totalVolumeCubicFeet},</if>
+            <if test="sizeSequence != null">size_sequence = #{sizeSequence},</if>
+            <if test="printingSilverCode != null">printing_silver_code = #{printingSilverCode},</if>
+            <if test="labelInstructions != null">label_instructions = #{labelInstructions},</if>
+            <if test="deliveryDate != null">delivery_date = #{deliveryDate},</if>
+            <if test="ironFixedShipDate != null">iron_fixed_ship_date = #{ironFixedShipDate},</if>
+            <if test="inspectionDate != null">inspection_date = #{inspectionDate},</if>
+            <if test="factoryDataAuditStatus != null">factory_data_audit_status = #{factoryDataAuditStatus},</if>
+            <if test="englishDescription != null">english_description = #{englishDescription},</if>
+            <if test="chineseDescription != null">chinese_description = #{chineseDescription},</if>
+            <if test="formStatus != null">form_status = #{formStatus},</if>
+            <if test="approvalDate != null">approval_date = #{approvalDate},</if>
+            <if test="approver != null">approver = #{approver},</if>
+            <if test="creator != null">creator = #{creator},</if>
+            <if test="creationTime != null">creation_time = #{creationTime},</if>
+            <if test="modifier != null">modifier = #{modifier},</if>
+            <if test="modificationTime != null">modification_time = #{modificationTime},</if>
+            <if test="innerOrder != null">inner_order = #{innerOrder},</if>
+            <if test="outerBoxBranches != null">outer_box_branches = #{outerBoxBranches},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteSalesDetailById" parameterType="Long">
+        delete from sales_detail where id = #{id}
+    </delete>
+
+    <delete id="deleteSalesDetailByIds" parameterType="String">
+        delete from sales_detail where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <select id="existsStandardOrderElsewhere" resultType="int">
+        SELECT COUNT(1)
+        FROM sales_detail
+        WHERE standard_order = #{standardOrder}
+          AND (sales_main_id != #{salesMainId} OR #{salesMainId} IS NULL)
+    </select>
+
+    <select id="existsStandardOrdersElsewhere" resultType="int">
+        SELECT
+        CASE
+        WHEN EXISTS (
+        SELECT 1
+        FROM sales_detail
+        WHERE standard_order IN <foreach item="so" collection="standardOrders" open="(" separator="," close=")">
+        #{so}
+    </foreach>
+        AND (sales_main_id != #{salesMainId} OR #{salesMainId} IS NULL)
+        LIMIT 1
+        ) THEN 1 ELSE 0 END
+    </select>
+
+
+</mapper>

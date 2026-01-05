@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.stock.mapper.SalesPackagingProductRelationMapper">
+    
+    <resultMap type="SalesPackagingProductRelation" id="SalesPackagingProductRelationResult">
+        <result property="id"    column="id"    />
+        <result property="salesPackagingId"    column="sales_packaging_id"    />
+        <result property="materialMainId"    column="material_main_id"    />
+        <result property="oldProductNo"    column="old_product_no"    />
+        <result property="materialCode"    column="material_code"    />
+        <result property="materialName"    column="material_name"    />
+        <result property="productColorNumber"    column="product_color_number"    />
+        <result property="materialImagePath"    column="material_image_path"    />
+        <result property="basicUnit"    column="basic_unit"    />
+        <result property="productionUnit"    column="production_unit"    />
+        <result property="salesColor"    column="sales_color"    />
+        <result property="productNumber"    column="product_number"    />
+        <result property="salesNumber"    column="sales_number"    />
+        <result property="quantity"    column="quantity"    />
+        <result property="branchFactory"    column="branch_factory"    />
+        <result property="creator"    column="creator"    />
+        <result property="creationDate"    column="creation_date"    />
+        <result property="modifier"    column="modifier"    />
+        <result property="modificationDate"    column="modification_date"    />
+    </resultMap>
+
+    <sql id="selectSalesPackagingProductRelationVo">
+         select a.id, a.sales_packaging_id, a.material_main_id, a.old_product_no, a.material_code, a.material_name, a.product_color_number, a.material_image_path, a.basic_unit, a.production_unit, a.sales_color, a.product_number, a.sales_number, a.quantity, a.branch_factory, a.creator, a.creation_date, a.modifier, a.modification_date from sales_packaging_product_relation a
+    </sql>
+
+    <select id="selectSalesPackagingProductRelationList" parameterType="SalesPackagingProductRelation" resultMap="SalesPackagingProductRelationResult">
+        <include refid="selectSalesPackagingProductRelationVo"/>
+        <where>  
+            <if test="salesPackagingId != null "> and a.sales_packaging_id = #{salesPackagingId}</if>
+            <if test="materialMainId != null "> and a.material_main_id = #{materialMainId}</if>
+            <if test="oldProductNo != null  and oldProductNo != ''"> and a.old_product_no = #{oldProductNo}</if>
+            <if test="materialCode != null  and materialCode != ''"> and a.material_code = #{materialCode}</if>
+            <if test="materialName != null  and materialName != ''"> and a.material_name like concat('%', #{materialName}, '%')</if>
+            <if test="productColorNumber != null  and productColorNumber != ''"> and a.product_color_number = #{productColorNumber}</if>
+            <if test="materialImagePath != null  and materialImagePath != ''"> and a.material_image_path = #{materialImagePath}</if>
+            <if test="basicUnit != null  and basicUnit != ''"> and a.basic_unit = #{basicUnit}</if>
+            <if test="productionUnit != null  and productionUnit != ''"> and a.production_unit = #{productionUnit}</if>
+            <if test="salesColor != null  and salesColor != ''"> and a.sales_color = #{salesColor}</if>
+            <if test="productNumber != null  and productNumber != ''"> and a.product_number = #{productNumber}</if>
+            <if test="salesNumber != null  and salesNumber != ''"> and a.sales_number = #{salesNumber}</if>
+            <if test="quantity != null "> and a.quantity = #{quantity}</if>
+            <if test="branchFactory != null  and branchFactory != ''"> and a.branch_factory = #{branchFactory}</if>
+            <if test="creator != null  and creator != ''"> and a.creator = #{creator}</if>
+            <if test="creationDate != null "> and a.creation_date = #{creationDate}</if>
+            <if test="modifier != null  and modifier != ''"> and a.modifier = #{modifier}</if>
+            <if test="modificationDate != null "> and a.modification_date = #{modificationDate}</if>
+        </where>
+        order by a.id desc
+    </select>
+    
+    <select id="selectSalesPackagingProductRelationById" parameterType="Long" resultMap="SalesPackagingProductRelationResult">
+        <include refid="selectSalesPackagingProductRelationVo"/>
+        where id = #{id}
+    </select>
+
+    <select id="selectSalesPackagingProductRelationBySalesPackagingIds" parameterType="String" resultMap="SalesPackagingProductRelationResult">
+        <include refid="selectSalesPackagingProductRelationVo"/>
+        where sales_packaging_id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </select>
+        
+    <insert id="insertSalesPackagingProductRelation" parameterType="SalesPackagingProductRelation" useGeneratedKeys="true" keyProperty="id">
+        insert into sales_packaging_product_relation
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="salesPackagingId != null">sales_packaging_id,</if>
+            <if test="materialMainId != null">material_main_id,</if>
+            <if test="oldProductNo != null">old_product_no,</if>
+            <if test="materialCode != null">material_code,</if>
+            <if test="materialName != null and materialName != ''">material_name,</if>
+            <if test="productColorNumber != null">product_color_number,</if>
+            <if test="materialImagePath != null">material_image_path,</if>
+            <if test="basicUnit != null">basic_unit,</if>
+            <if test="productionUnit != null">production_unit,</if>
+            <if test="salesColor != null">sales_color,</if>
+            <if test="productNumber != null">product_number,</if>
+            <if test="salesNumber != null">sales_number,</if>
+            <if test="quantity != null">quantity,</if>
+            <if test="branchFactory != null">branch_factory,</if>
+            <if test="creator != null">creator,</if>
+            <if test="creationDate != null">creation_date,</if>
+            <if test="modifier != null">modifier,</if>
+            <if test="modificationDate != null">modification_date,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="salesPackagingId != null">#{salesPackagingId},</if>
+            <if test="materialMainId != null">#{materialMainId},</if>
+            <if test="oldProductNo != null">#{oldProductNo},</if>
+            <if test="materialCode != null">#{materialCode},</if>
+            <if test="materialName != null and materialName != ''">#{materialName},</if>
+            <if test="productColorNumber != null">#{productColorNumber},</if>
+            <if test="materialImagePath != null">#{materialImagePath},</if>
+            <if test="basicUnit != null">#{basicUnit},</if>
+            <if test="productionUnit != null">#{productionUnit},</if>
+            <if test="salesColor != null">#{salesColor},</if>
+            <if test="productNumber != null">#{productNumber},</if>
+            <if test="salesNumber != null">#{salesNumber},</if>
+            <if test="quantity != null">#{quantity},</if>
+            <if test="branchFactory != null">#{branchFactory},</if>
+            <if test="creator != null">#{creator},</if>
+            <if test="creationDate != null">#{creationDate},</if>
+            <if test="modifier != null">#{modifier},</if>
+            <if test="modificationDate != null">#{modificationDate},</if>
+         </trim>
+    </insert>
+
+    <update id="updateSalesPackagingProductRelation" parameterType="SalesPackagingProductRelation">
+        update sales_packaging_product_relation
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="salesPackagingId != null">sales_packaging_id = #{salesPackagingId},</if>
+            <if test="materialMainId != null">material_main_id = #{materialMainId},</if>
+            <if test="oldProductNo != null">old_product_no = #{oldProductNo},</if>
+            <if test="materialCode != null">material_code = #{materialCode},</if>
+            <if test="materialName != null and materialName != ''">material_name = #{materialName},</if>
+            <if test="productColorNumber != null">product_color_number = #{productColorNumber},</if>
+            <if test="materialImagePath != null">material_image_path = #{materialImagePath},</if>
+            <if test="basicUnit != null">basic_unit = #{basicUnit},</if>
+            <if test="productionUnit != null">production_unit = #{productionUnit},</if>
+            <if test="salesColor != null">sales_color = #{salesColor},</if>
+            <if test="productNumber != null">product_number = #{productNumber},</if>
+            <if test="salesNumber != null">sales_number = #{salesNumber},</if>
+            <if test="quantity != null">quantity = #{quantity},</if>
+            <if test="branchFactory != null">branch_factory = #{branchFactory},</if>
+            <if test="creator != null">creator = #{creator},</if>
+            <if test="creationDate != null">creation_date = #{creationDate},</if>
+            <if test="modifier != null">modifier = #{modifier},</if>
+            <if test="modificationDate != null">modification_date = #{modificationDate},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteSalesPackagingProductRelationById" parameterType="Long">
+        delete from sales_packaging_product_relation where id = #{id}
+    </delete>
+
+    <delete id="deleteSalesPackagingProductRelationByIds" parameterType="String">
+        delete from sales_packaging_product_relation where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

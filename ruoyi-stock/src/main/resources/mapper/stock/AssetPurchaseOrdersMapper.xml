@@ -1,0 +1,373 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.stock.mapper.AssetPurchaseOrdersMapper">
+    
+    <resultMap type="AssetPurchaseOrders" id="AssetPurchaseOrdersResult">
+        <result property="id"    column="id"    />
+        <result property="purchaseOrderNumber"    column="purchase_order_number"    />
+        <result property="supplierCode"    column="supplier_code"    />
+        <result property="supplierName"    column="supplier_name"    />
+        <result property="orderDate"    column="order_date"    />
+        <result property="deliveryDate"    column="delivery_date"    />
+        <result property="standardOrderNumber"    column="standard_order_number"    />
+        <result property="salesMainId"    column="sales_main_id"    />
+        <result property="salesDetailId"    column="sales_detail_id"    />
+        <result property="contractNumber"    column="contract_number"    />
+        <result property="totalPurchaseQuantity"    column="total_purchase_quantity"    />
+        <result property="totalPurchaseAmount"    column="total_purchase_amount"    />
+        <result property="totalTaxInclusiveAmount"    column="total_tax_inclusive_amount"    />
+        <result property="totalPurchaseDemand"    column="total_purchase_demand"    />
+        <result property="totalPurchasedQuantity"    column="total_purchased_quantity"    />
+        <result property="remainingToPurchaseQuantity"    column="remaining_to_purchase_quantity"    />
+        <result property="purchaseType"    column="purchase_type"    />
+        <result property="totalReceivedQuantity"    column="total_received_quantity"    />
+        <result property="remainingToReceiveQuantity"    column="remaining_to_receive_quantity"    />
+        <result property="attachmentPath"    column="attachment_path"    />
+        <result property="formStatus"    column="form_status"    />
+        <result property="approver"    column="approver"    />
+        <result property="approvalDate"    column="approval_date"    />
+        <result property="creator"    column="creator"    />
+        <result property="creationTime"    column="creation_time"    />
+        <result property="modifier"    column="modifier"    />
+        <result property="modificationTime"    column="modification_time"    />
+    </resultMap>
+
+    <resultMap id="AssetPurchaseOrdersAssetPurchaseOrderDetailsResult" type="AssetPurchaseOrders" extends="AssetPurchaseOrdersResult">
+        <collection property="assetPurchaseOrderDetailsList" notNullColumn="sub_id" javaType="java.util.List" resultMap="AssetPurchaseOrderDetailsResult" />
+    </resultMap>
+
+    <resultMap type="AssetPurchaseOrderDetails" id="AssetPurchaseOrderDetailsResult">
+        <result property="id"    column="sub_id"    />
+        <result property="assetPurchaseOrdersId"    column="sub_asset_purchase_orders_id"    />
+        <result property="supplierCode"    column="sub_supplier_code"    />
+        <result property="supplierName"    column="sub_supplier_name"    />
+        <result property="assetId"    column="sub_asset_id"    />
+        <result property="assetCode"    column="sub_asset_code"    />
+        <result property="assetName"    column="sub_asset_name"    />
+        <result property="targetUnitPrice"    column="sub_target_unit_price"    />
+        <result property="assetImagePath"    column="sub_asset_image_path"    />
+        <result property="purchaseUnitPrice"    column="sub_purchase_unit_price"    />
+        <result property="taxRate"    column="sub_tax_rate"    />
+        <result property="taxInclusiveUnitPrice"    column="sub_tax_inclusive_unit_price"    />
+        <result property="unit"    column="sub_unit"    />
+        <result property="purchaseDemand"    column="sub_purchase_demand"    />
+        <result property="totalPurchasedDemand"    column="sub_total_purchased_demand"    />
+        <result property="purchaseQuantity"    column="sub_purchase_quantity"    />
+        <result property="returnFactoryQuantity"    column="sub_return_factory_quantity"    />
+        <result property="purchaseAmount"    column="sub_purchase_amount"    />
+        <result property="taxInclusivePurchaseAmount"    column="sub_tax_inclusive_purchase_amount"    />
+        <result property="totalReceivedQuantity"    column="sub_total_received_quantity"    />
+        <result property="inventoryQuantity"    column="sub_inventory_quantity"    />
+        <result property="remainingToReceiveQuantity"    column="sub_remaining_to_receive_quantity"    />
+        <result property="paymentedQuantity"    column="sub_paymented_quantity"    />
+        <result property="paymentedAmount"    column="sub_paymented_amount"    />
+        <result property="deliveryDate"    column="sub_delivery_date"    />
+        <result property="remarks"    column="sub_remarks"    />
+        <result property="formStatus"    column="sub_form_status"    />
+        <result property="creator"    column="sub_creator"    />
+        <result property="creationTime"    column="sub_creation_time"    />
+        <result property="modifier"    column="sub_modifier"    />
+        <result property="modificationTime"    column="sub_modification_time"    />
+        <result property="singleWeight"    column="sub_single_weight"    />
+    </resultMap>
+
+    <resultMap type="AssetPurchaseOrderDetails" id="AssetPurchaseOrderDetailsResultVO">
+        <result property="id"    column="id"    />
+        <result property="assetPurchaseOrdersId"    column="asset_purchase_orders_id"    />
+        <result property="supplierCode"    column="supplier_code"    />
+        <result property="supplierName"    column="supplier_name"    />
+        <result property="assetId"    column="asset_id"    />
+        <result property="assetCode"    column="asset_code"    />
+        <result property="assetName"    column="asset_name"    />
+        <result property="assetImagePath"    column="asset_image_path"    />
+        <result property="targetUnitPrice"    column="target_unit_price"    />
+        <result property="purchaseUnitPrice"    column="purchase_unit_price"    />
+        <result property="taxRate"    column="tax_rate"    />
+        <result property="taxInclusiveUnitPrice"    column="tax_inclusive_unit_price"    />
+        <result property="unit"    column="unit"    />
+        <result property="purchaseDemand"    column="purchase_demand"    />
+        <result property="totalPurchasedDemand"    column="total_purchased_demand"    />
+        <result property="returnFactoryQuantity"    column="return_factory_quantity"    />
+        <result property="purchaseQuantity"    column="purchase_quantity"    />
+        <result property="purchaseAmount"    column="purchase_amount"    />
+        <result property="taxInclusivePurchaseAmount"    column="tax_inclusive_purchase_amount"    />
+        <result property="inventoryQuantity"    column="inventory_quantity"    />
+        <result property="totalReceivedQuantity"    column="total_received_quantity"    />
+        <result property="remainingToReceiveQuantity"    column="remaining_to_receive_quantity"    />
+        <result property="paymentedQuantity"    column="paymented_quantity"    />
+        <result property="paymentedAmount"    column="paymented_amount"    />
+        <result property="deliveryDate"    column="delivery_date"    />
+        <result property="remarks"    column="remarks"    />
+        <result property="formStatus"    column="form_status"    />
+        <result property="creator"    column="creator"    />
+        <result property="creationTime"    column="creation_time"    />
+        <result property="modifier"    column="modifier"    />
+        <result property="modificationTime"    column="modification_time"    />
+        <result property="singleWeight"    column="single_weight"    />
+    </resultMap>
+
+
+    <sql id="selectAssetPurchaseOrdersVo">
+         select a.id, a.purchase_order_number, a.supplier_code, a.supplier_name, a.order_date, a.delivery_date, a.standard_order_number, a.sales_main_id, a.sales_detail_id, a.contract_number, a.total_purchase_quantity, a.total_purchase_amount, a.total_tax_inclusive_amount, a.total_purchase_demand, a.total_purchased_quantity, a.remaining_to_purchase_quantity, a.purchase_type, a.total_received_quantity, a.remaining_to_receive_quantity, a.attachment_path, a.form_status, a.approver, a.approval_date, a.creator, a.creation_time, a.modifier, a.modification_time  from asset_purchase_orders a
+    </sql>
+
+    <sql id="selectAssetPurchasePaymentDetailVo">
+        select a.id, a.asset_purchase_payment_bill_id, a.asset_purchase_orders_id, a.asset_purchase_orders_details_id, a.asset_purchase_order_number, a.purchase_task_number, a.standard_order, a.material_id, a.material_type, a.material_code, a.material_description, a.unit, a.currency, a.target_unit_price, a.purchase_unit_price, a.tax_rate, a.tax_inclusive_unit_price, a.purchase_demand, a.total_purchased_demand, a.purchase_quantity, a.purchase_amount, a.tax_inclusive_purchase_amount, a.received_quantity, a.remaining_to_receive_quantity, a.payment_quantity, a.payment_amount, a.current_payment_quantity, a.current_payment_amount, a.payment_description, a.form_status, a.creator, a.creation_time, a.modifier, a.modification_time from asset_purchase_payment_detail a
+    </sql>
+
+    <sql id="selectAssetPurchaseOrderDetailsVo">
+        select a.id, a.asset_purchase_orders_id, a.supplier_code, a.supplier_name, a.asset_id, a.asset_code, a.asset_name, a.asset_image_path, a.target_unit_price, a.purchase_unit_price, a.tax_rate, a.tax_inclusive_unit_price, a.unit, a.purchase_demand, a.total_purchased_demand, a.return_factory_quantity, a.purchase_quantity, a.purchase_amount, a.tax_inclusive_purchase_amount, a.inventory_quantity, a.total_received_quantity, a.remaining_to_receive_quantity, a.delivery_date, a.remarks, a.form_status, a.creator, a.creation_time, a.modifier, a.modification_time, a.single_weight, a.paymented_amount, a.paymented_quantity from asset_purchase_order_details a
+    </sql>
+
+    <select id="selectAssetPurchaseOrdersList" parameterType="AssetPurchaseOrders"  resultMap="AssetPurchaseOrdersResult" >
+        <include refid="selectAssetPurchaseOrdersVo"/>
+        <where>  
+            <if test="purchaseOrderNumber != null  and purchaseOrderNumber != ''"> and a.purchase_order_number = #{purchaseOrderNumber}</if>
+            <if test="supplierCode != null  and supplierCode != ''"> and a.supplier_code = #{supplierCode}</if>
+            <if test="supplierName != null  and supplierName != ''"> and a.supplier_name like concat('%', #{supplierName}, '%')</if>
+            <if test="orderDate != null "> and a.order_date = #{orderDate}</if>
+            <if test="deliveryDate != null "> and a.delivery_date = #{deliveryDate}</if>
+            <if test="standardOrderNumber != null  and standardOrderNumber != ''"> and a.standard_order_number = #{standardOrderNumber}</if>
+            <if test="salesMainId != null "> and a.sales_main_id = #{salesMainId}</if>
+            <if test="salesDetailId != null "> and a.sales_detail_id = #{salesDetailId}</if>
+            <if test="contractNumber != null  and contractNumber != ''"> and a.contract_number = #{contractNumber}</if>
+            <if test="totalPurchaseQuantity != null "> and a.total_purchase_quantity = #{totalPurchaseQuantity}</if>
+            <if test="totalPurchaseAmount != null "> and a.total_purchase_amount = #{totalPurchaseAmount}</if>
+            <if test="totalTaxInclusiveAmount != null "> and a.total_tax_inclusive_amount = #{totalTaxInclusiveAmount}</if>
+            <if test="totalPurchaseDemand != null "> and a.total_purchase_demand = #{totalPurchaseDemand}</if>
+            <if test="totalPurchasedQuantity != null "> and a.total_purchased_quantity = #{totalPurchasedQuantity}</if>
+            <if test="remainingToPurchaseQuantity != null "> and a.remaining_to_purchase_quantity = #{remainingToPurchaseQuantity}</if>
+            <if test="purchaseType != null  and purchaseType != ''"> and a.purchase_type = #{purchaseType}</if>
+            <if test="totalReceivedQuantity != null "> and a.total_received_quantity = #{totalReceivedQuantity}</if>
+            <if test="remainingToReceiveQuantity != null "> and a.remaining_to_receive_quantity = #{remainingToReceiveQuantity}</if>
+            <if test="attachmentPath != null  and attachmentPath != ''"> and a.attachment_path = #{attachmentPath}</if>
+            <if test="formStatus != null  and formStatus != ''"> and a.form_status = #{formStatus}</if>
+            <if test="approver != null  and approver != ''"> and a.approver = #{approver}</if>
+            <if test="approvalDate != null "> and a.approval_date = #{approvalDate}</if>
+            <if test="creator != null  and creator != ''"> and a.creator = #{creator}</if>
+            <if test="creationTime != null "> and a.creation_time = #{creationTime}</if>
+            <if test="modifier != null  and modifier != ''"> and a.modifier = #{modifier}</if>
+            <if test="modificationTime != null "> and a.modification_time = #{modificationTime}</if>
+            <if test="params.assetCode != null  and params.assetCode != ''">
+                and exists (select 1 from asset_purchase_order_details d where d.asset_purchase_orders_id = a.id and d.asset_code like concat(#{params.assetCode}, '%'))
+            </if>
+            <if test="params.assetName != null  and params.assetName != ''">
+                and exists (select 1 from asset_purchase_order_details d where d.asset_purchase_orders_id = a.id and d.asset_name like concat(#{params.assetName}, '%'))
+            </if>
+        </where>
+        order by a.id desc
+    </select>
+    
+    <select id="selectAssetPurchaseOrdersById" parameterType="Long" resultMap="AssetPurchaseOrdersAssetPurchaseOrderDetailsResult">
+        select a.id, a.purchase_order_number, a.supplier_code, a.supplier_name, a.order_date, a.delivery_date, a.standard_order_number, a.sales_main_id, a.sales_detail_id, a.contract_number, a.total_purchase_quantity, a.total_purchase_amount, a.total_tax_inclusive_amount, a.total_purchase_demand, a.total_purchased_quantity, a.remaining_to_purchase_quantity, a.purchase_type, a.total_received_quantity, a.remaining_to_receive_quantity, a.attachment_path, a.form_status, a.approver, a.approval_date, a.creator, a.creation_time, a.modifier, a.modification_time,
+               b.id as sub_id, b.asset_purchase_orders_id as sub_asset_purchase_orders_id, b.supplier_code as sub_supplier_code, b.supplier_name as sub_supplier_name, b.asset_id as sub_asset_id, b.asset_code as sub_asset_code, b.asset_name as sub_asset_name, b.target_unit_price as sub_target_unit_price, b.asset_image_path as sub_asset_image_path, b.purchase_unit_price as sub_purchase_unit_price, b.tax_rate as sub_tax_rate, b.tax_inclusive_unit_price as sub_tax_inclusive_unit_price, b.unit as sub_unit, b.purchase_demand as sub_purchase_demand, b.total_purchased_demand as sub_total_purchased_demand, b.purchase_quantity as sub_purchase_quantity, b.return_factory_quantity as sub_return_factory_quantity, b.purchase_amount as sub_purchase_amount, b.tax_inclusive_purchase_amount as sub_tax_inclusive_purchase_amount, b.total_received_quantity as sub_total_received_quantity,
+               b.remaining_to_receive_quantity as sub_remaining_to_receive_quantity, b.inventory_quantity as sub_inventory_quantity, b.delivery_date as sub_delivery_date, b.remarks as sub_remarks, b.form_status as sub_form_status, b.creator as sub_creator, b.creation_time as sub_creation_time, b.modifier as sub_modifier, b.modification_time as sub_modification_time, b.single_weight as sub_single_weight,
+               b.paymented_quantity as sub_paymented_quantity, b.paymented_amount as sub_paymented_amount
+        from asset_purchase_orders a
+                 left join asset_purchase_order_details b on b.asset_purchase_orders_id = a.id
+        where a.id = #{id}
+    </select>
+        
+    <insert id="insertAssetPurchaseOrders" parameterType="AssetPurchaseOrders" useGeneratedKeys="true" keyProperty="id">
+        insert into asset_purchase_orders
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="purchaseOrderNumber != null">purchase_order_number,</if>
+            <if test="supplierCode != null">supplier_code,</if>
+            <if test="supplierName != null">supplier_name,</if>
+            <if test="orderDate != null">order_date,</if>
+            <if test="deliveryDate != null">delivery_date,</if>
+            <if test="standardOrderNumber != null">standard_order_number,</if>
+            <if test="salesMainId != null">sales_main_id,</if>
+            <if test="salesDetailId != null">sales_detail_id,</if>
+            <if test="contractNumber != null and contractNumber != ''">contract_number,</if>
+            <if test="totalPurchaseQuantity != null">total_purchase_quantity,</if>
+            <if test="totalPurchaseAmount != null">total_purchase_amount,</if>
+            <if test="totalTaxInclusiveAmount != null">total_tax_inclusive_amount,</if>
+            <if test="totalPurchaseDemand != null">total_purchase_demand,</if>
+            <if test="totalPurchasedQuantity != null">total_purchased_quantity,</if>
+            <if test="remainingToPurchaseQuantity != null">remaining_to_purchase_quantity,</if>
+            <if test="purchaseType != null">purchase_type,</if>
+            <if test="totalReceivedQuantity != null">total_received_quantity,</if>
+            <if test="remainingToReceiveQuantity != null">remaining_to_receive_quantity,</if>
+            <if test="attachmentPath != null">attachment_path,</if>
+            <if test="formStatus != null">form_status,</if>
+            <if test="approver != null">approver,</if>
+            <if test="approvalDate != null">approval_date,</if>
+            <if test="creator != null">creator,</if>
+            <if test="creationTime != null">creation_time,</if>
+            <if test="modifier != null">modifier,</if>
+            <if test="modificationTime != null">modification_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="purchaseOrderNumber != null">#{purchaseOrderNumber},</if>
+            <if test="supplierCode != null">#{supplierCode},</if>
+            <if test="supplierName != null">#{supplierName},</if>
+            <if test="orderDate != null">#{orderDate},</if>
+            <if test="deliveryDate != null">#{deliveryDate},</if>
+            <if test="standardOrderNumber != null">#{standardOrderNumber},</if>
+            <if test="salesMainId != null">#{salesMainId},</if>
+            <if test="salesDetailId != null">#{salesDetailId},</if>
+            <if test="contractNumber != null and contractNumber != ''">#{contractNumber},</if>
+            <if test="totalPurchaseQuantity != null">#{totalPurchaseQuantity},</if>
+            <if test="totalPurchaseAmount != null">#{totalPurchaseAmount},</if>
+            <if test="totalTaxInclusiveAmount != null">#{totalTaxInclusiveAmount},</if>
+            <if test="totalPurchaseDemand != null">#{totalPurchaseDemand},</if>
+            <if test="totalPurchasedQuantity != null">#{totalPurchasedQuantity},</if>
+            <if test="remainingToPurchaseQuantity != null">#{remainingToPurchaseQuantity},</if>
+            <if test="purchaseType != null">#{purchaseType},</if>
+            <if test="totalReceivedQuantity != null">#{totalReceivedQuantity},</if>
+            <if test="remainingToReceiveQuantity != null">#{remainingToReceiveQuantity},</if>
+            <if test="attachmentPath != null">#{attachmentPath},</if>
+            <if test="formStatus != null">#{formStatus},</if>
+            <if test="approver != null">#{approver},</if>
+            <if test="approvalDate != null">#{approvalDate},</if>
+            <if test="creator != null">#{creator},</if>
+            <if test="creationTime != null">#{creationTime},</if>
+            <if test="modifier != null">#{modifier},</if>
+            <if test="modificationTime != null">#{modificationTime},</if>
+         </trim>
+    </insert>
+
+
+    <update id="updateAssetPurchaseOrdersWithoutNullCheck" parameterType="AssetPurchaseOrders">
+        update asset_purchase_orders
+        <trim prefix="SET" suffixOverrides=",">
+                purchase_order_number = #{purchaseOrderNumber},
+                supplier_code = #{supplierCode},
+                supplier_name = #{supplierName},
+                order_date = #{orderDate},
+                delivery_date = #{deliveryDate},
+                standard_order_number = #{standardOrderNumber},
+                sales_main_id = #{salesMainId},
+                sales_detail_id = #{salesDetailId},
+                contract_number = #{contractNumber},
+                total_purchase_quantity = #{totalPurchaseQuantity},
+                total_purchase_amount = #{totalPurchaseAmount},
+                total_tax_inclusive_amount = #{totalTaxInclusiveAmount},
+                total_purchase_demand = #{totalPurchaseDemand},
+                total_purchased_quantity = #{totalPurchasedQuantity},
+                remaining_to_purchase_quantity = #{remainingToPurchaseQuantity},
+                purchase_type = #{purchaseType},
+                total_received_quantity = #{totalReceivedQuantity},
+                remaining_to_receive_quantity = #{remainingToReceiveQuantity},
+                attachment_path = #{attachmentPath},
+                form_status = #{formStatus},
+                approver = #{approver},
+                approval_date = #{approvalDate},
+                modifier = #{modifier},
+                modification_time = #{modificationTime},
+        </trim>
+        where id = #{id}
+    </update>
+
+    <update id="updateAssetPurchaseOrders" parameterType="AssetPurchaseOrders">
+        update asset_purchase_orders
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="purchaseOrderNumber != null">purchase_order_number = #{purchaseOrderNumber},</if>
+            <if test="supplierCode != null">supplier_code = #{supplierCode},</if>
+            <if test="supplierName != null">supplier_name = #{supplierName},</if>
+            <if test="orderDate != null">order_date = #{orderDate},</if>
+            <if test="deliveryDate != null">delivery_date = #{deliveryDate},</if>
+            <if test="standardOrderNumber != null">standard_order_number = #{standardOrderNumber},</if>
+            <if test="salesMainId != null">sales_main_id = #{salesMainId},</if>
+            <if test="salesDetailId != null">sales_detail_id = #{salesDetailId},</if>
+            <if test="contractNumber != null and contractNumber != ''">contract_number = #{contractNumber},</if>
+            <if test="totalPurchaseQuantity != null">total_purchase_quantity = #{totalPurchaseQuantity},</if>
+            <if test="totalPurchaseAmount != null">total_purchase_amount = #{totalPurchaseAmount},</if>
+            <if test="totalTaxInclusiveAmount != null">total_tax_inclusive_amount = #{totalTaxInclusiveAmount},</if>
+            <if test="totalPurchaseDemand != null">total_purchase_demand = #{totalPurchaseDemand},</if>
+            <if test="totalPurchasedQuantity != null">total_purchased_quantity = #{totalPurchasedQuantity},</if>
+            <if test="remainingToPurchaseQuantity != null">remaining_to_purchase_quantity = #{remainingToPurchaseQuantity},</if>
+            <if test="purchaseType != null">purchase_type = #{purchaseType},</if>
+            <if test="totalReceivedQuantity != null">total_received_quantity = #{totalReceivedQuantity},</if>
+            <if test="remainingToReceiveQuantity != null">remaining_to_receive_quantity = #{remainingToReceiveQuantity},</if>
+            <if test="attachmentPath != null">attachment_path = #{attachmentPath},</if>
+            <if test="payedAmount != null">payed_amount = #{payedAmount},</if>
+            <if test="nonPayAmount != null">non_pay_amount = #{nonPayAmount},</if>
+            <if test="formStatus != null">form_status = #{formStatus},</if>
+            <if test="approver != null">approver = #{approver},</if>
+            <if test="approvalDate != null">approval_date = #{approvalDate},</if>
+            <if test="creator != null">creator = #{creator},</if>
+            <if test="creationTime != null">creation_time = #{creationTime},</if>
+            <if test="modifier != null">modifier = #{modifier},</if>
+            <if test="modificationTime != null">modification_time = #{modificationTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <update id="updateAssetPurchaseOrderDetails" parameterType="AssetPurchaseOrderDetails">
+        update asset_purchase_order_details
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="assetPurchaseOrdersId != null">asset_purchase_orders_id = #{assetPurchaseOrdersId},</if>
+            <if test="supplierCode != null">supplier_code = #{supplierCode},</if>
+            <if test="supplierName != null">supplier_name = #{supplierName},</if>
+            <if test="assetId != null">asset_id = #{assetId},</if>
+            <if test="assetCode != null">asset_code = #{assetCode},</if>
+            <if test="assetName != null">asset_name = #{assetName},</if>
+            <if test="assetImagePath != null">asset_image_path = #{assetImagePath},</if>
+            <if test="targetUnitPrice != null">target_unit_price = #{targetUnitPrice},</if>
+            <if test="purchaseUnitPrice != null">purchase_unit_price = #{purchaseUnitPrice},</if>
+            <if test="taxRate != null">tax_rate = #{taxRate},</if>
+            <if test="taxInclusiveUnitPrice != null">tax_inclusive_unit_price = #{taxInclusiveUnitPrice},</if>
+            <if test="unit != null">unit = #{unit},</if>
+            <if test="purchaseDemand != null">purchase_demand = #{purchaseDemand},</if>
+            <if test="totalPurchasedDemand != null">total_purchased_demand = #{totalPurchasedDemand},</if>
+            <if test="returnFactoryQuantity != null">return_factory_quantity = #{returnFactoryQuantity},</if>
+            <if test="purchaseQuantity != null">purchase_quantity = #{purchaseQuantity},</if>
+            <if test="purchaseAmount != null">purchase_amount = #{purchaseAmount},</if>
+            <if test="paymentedQuantity != null">paymented_quantity = #{paymentedQuantity},</if>
+            <if test="paymentedAmount != null">paymented_amount = #{paymentedAmount},</if>
+            <if test="taxInclusivePurchaseAmount != null">tax_inclusive_purchase_amount = #{taxInclusivePurchaseAmount},</if>
+            <if test="inventoryQuantity != null">inventory_quantity = #{inventoryQuantity},</if>
+            <if test="totalReceivedQuantity != null">total_received_quantity = #{totalReceivedQuantity},</if>
+            <if test="remainingToReceiveQuantity != null">remaining_to_receive_quantity = #{remainingToReceiveQuantity},</if>
+            <if test="deliveryDate != null">delivery_date = #{deliveryDate},</if>
+            <if test="remarks != null">remarks = #{remarks},</if>
+            <if test="formStatus != null">form_status = #{formStatus},</if>
+            <if test="creator != null">creator = #{creator},</if>
+            <if test="creationTime != null">creation_time = #{creationTime},</if>
+            <if test="modifier != null">modifier = #{modifier},</if>
+            <if test="modificationTime != null">modification_time = #{modificationTime},</if>
+            <if test="singleWeight != null">single_weight = #{singleWeight},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteAssetPurchaseOrdersById" parameterType="Long">
+        delete from asset_purchase_orders where id = #{id}
+    </delete>
+
+    <delete id="deleteAssetPurchaseOrdersByIds" parameterType="String">
+        delete from asset_purchase_orders where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+    
+    <delete id="deleteAssetPurchaseOrderDetailsByAssetPurchaseOrdersIds" parameterType="String">
+        delete from asset_purchase_order_details where asset_purchase_orders_id in 
+        <foreach item="assetPurchaseOrdersId" collection="array" open="(" separator="," close=")">
+            #{assetPurchaseOrdersId}
+        </foreach>
+    </delete>
+
+    <delete id="deleteAssetPurchaseOrderDetailsByAssetPurchaseOrdersId" parameterType="Long">
+        delete from asset_purchase_order_details where asset_purchase_orders_id = #{assetPurchaseOrdersId}
+    </delete>
+
+    <insert id="batchAssetPurchaseOrderDetails">
+        insert into asset_purchase_order_details( id, asset_purchase_orders_id, supplier_code, supplier_name, asset_id, asset_code, asset_name, target_unit_price, asset_image_path, purchase_unit_price, tax_rate, tax_inclusive_unit_price, unit, purchase_demand, total_purchased_demand, purchase_quantity, return_factory_quantity, purchase_amount, tax_inclusive_purchase_amount, total_received_quantity, remaining_to_receive_quantity, inventory_quantity, delivery_date, remarks, form_status, creator, creation_time, modifier, modification_time, single_weight) values
+        <foreach item="item" index="index" collection="list" separator=",">
+            ( #{item.id}, #{item.assetPurchaseOrdersId}, #{item.supplierCode}, #{item.supplierName}, #{item.assetId}, #{item.assetCode}, #{item.assetName}, #{item.targetUnitPrice}, #{item.assetImagePath}, #{item.purchaseUnitPrice}, #{item.taxRate}, #{item.taxInclusiveUnitPrice}, #{item.unit}, #{item.purchaseDemand}, #{item.totalPurchasedDemand}, #{item.purchaseQuantity}, #{item.returnFactoryQuantity}, #{item.purchaseAmount}, #{item.taxInclusivePurchaseAmount}, #{item.totalReceivedQuantity}, #{item.remainingToReceiveQuantity}, #{item.inventoryQuantity}, #{item.deliveryDate}, #{item.remarks}, #{item.formStatus}, #{item.creator}, #{item.creationTime}, #{item.modifier}, #{item.modificationTime}, #{item.singleWeight})
+        </foreach>
+    </insert>
+
+
+    <select id="selectAssetPurchaseOrderDetailsById" parameterType="Long" resultMap="AssetPurchaseOrderDetailsResultVO">
+        <include refid="selectAssetPurchaseOrderDetailsVo"/>
+        where id = #{id}
+    </select>
+
+</mapper>

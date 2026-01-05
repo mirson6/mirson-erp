@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.stock.mapper.WarehouseConfigurationMapper">
+    
+    <resultMap type="WarehouseConfiguration" id="WarehouseConfigurationResult">
+        <result property="id"    column="id"    />
+        <result property="warehouseCode"    column="warehouse_code"    />
+        <result property="warehouseName"    column="warehouse_name"    />
+        <result property="warehouseType"    column="warehouse_type"    />
+        <result property="factory"    column="factory"    />
+        <result property="remarks"    column="remarks"    />
+        <result property="formStatus"    column="form_status"    />
+        <result property="approver"    column="approver"    />
+        <result property="approvalDate"    column="approval_date"    />
+        <result property="creator"    column="creator"    />
+        <result property="creationTime"    column="creation_time"    />
+        <result property="modifier"    column="modifier"    />
+        <result property="modificationTime"    column="modification_time"    />
+    </resultMap>
+
+    <sql id="selectWarehouseConfigurationVo">
+         select a.id, a.warehouse_code, a.warehouse_name, a.warehouse_type, a.factory, a.remarks, a.form_status, a.approver, a.approval_date, a.creator, a.creation_time, a.modifier, a.modification_time from warehouse_configuration a
+    </sql>
+
+    <select id="selectWarehouseConfigurationList" parameterType="WarehouseConfiguration"  resultMap="WarehouseConfigurationResult" >
+        <include refid="selectWarehouseConfigurationVo"/>
+        <where>  
+            <if test="warehouseCode != null  and warehouseCode != ''"> and a.warehouse_code like concat('%', #{warehouseCode}, '%')</if>
+            <if test="warehouseName != null  and warehouseName != ''"> and a.warehouse_name like concat('%', #{warehouseName}, '%')</if>
+            <if test="warehouseType != null  and warehouseType != ''"> and a.warehouse_type = #{warehouseType}</if>
+            <if test="factory != null  and factory != ''"> and a.factory = #{factory}</if>
+        </where>
+        order by a.id desc
+    </select>
+    
+    <select id="selectWarehouseConfigurationById" parameterType="Long" resultMap="WarehouseConfigurationResult">
+        <include refid="selectWarehouseConfigurationVo"/>
+        where id = #{id}
+    </select>
+
+    <select id="selectWarehouseConfigurationByCode" parameterType="String" resultMap="WarehouseConfigurationResult">
+        <include refid="selectWarehouseConfigurationVo"/>
+        where warehouse_code = #{warehouseCode}
+    </select>
+
+    <select id="selectWarehouseConfigurationByNameAndFactory"  resultMap="WarehouseConfigurationResult">
+        <include refid="selectWarehouseConfigurationVo"/>
+        where warehouse_name = #{warehouseName}
+          and factory = #{factory}
+    </select>
+        
+    <insert id="insertWarehouseConfiguration" parameterType="WarehouseConfiguration" useGeneratedKeys="true" keyProperty="id">
+        insert into warehouse_configuration
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="warehouseCode != null">warehouse_code,</if>
+            <if test="warehouseName != null">warehouse_name,</if>
+            <if test="warehouseType != null">warehouse_type,</if>
+            <if test="factory != null">factory,</if>
+            <if test="remarks != null">remarks,</if>
+            <if test="formStatus != null">form_status,</if>
+            <if test="approver != null">approver,</if>
+            <if test="approvalDate != null">approval_date,</if>
+            <if test="creator != null">creator,</if>
+            <if test="creationTime != null">creation_time,</if>
+            <if test="modifier != null">modifier,</if>
+            <if test="modificationTime != null">modification_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="warehouseCode != null">#{warehouseCode},</if>
+            <if test="warehouseName != null">#{warehouseName},</if>
+            <if test="warehouseType != null">#{warehouseType},</if>
+            <if test="factory != null">#{factory},</if>
+            <if test="remarks != null">#{remarks},</if>
+            <if test="formStatus != null">#{formStatus},</if>
+            <if test="approver != null">#{approver},</if>
+            <if test="approvalDate != null">#{approvalDate},</if>
+            <if test="creator != null">#{creator},</if>
+            <if test="creationTime != null">#{creationTime},</if>
+            <if test="modifier != null">#{modifier},</if>
+            <if test="modificationTime != null">#{modificationTime},</if>
+         </trim>
+    </insert>
+
+
+    <update id="updateWarehouseConfigurationWithoutNullCheck" parameterType="WarehouseConfiguration">
+        update warehouse_configuration
+        <trim prefix="SET" suffixOverrides=",">
+                warehouse_code = #{warehouseCode},
+                warehouse_name = #{warehouseName},
+                warehouse_type = #{warehouseType},
+                factory = #{factory},
+                remarks = #{remarks},
+                form_status = #{formStatus},
+                approver = #{approver},
+                approval_date = #{approvalDate},
+                modifier = #{modifier},
+                modification_time = #{modificationTime},
+        </trim>
+        where id = #{id}
+    </update>
+
+    <update id="updateWarehouseConfiguration" parameterType="WarehouseConfiguration">
+        update warehouse_configuration
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="warehouseCode != null">warehouse_code = #{warehouseCode},</if>
+            <if test="warehouseName != null">warehouse_name = #{warehouseName},</if>
+            <if test="warehouseType != null">warehouse_type = #{warehouseType},</if>
+            <if test="factory != null">factory = #{factory},</if>
+            <if test="remarks != null">remarks = #{remarks},</if>
+            <if test="formStatus != null">form_status = #{formStatus},</if>
+            <if test="approver != null">approver = #{approver},</if>
+            <if test="approvalDate != null">approval_date = #{approvalDate},</if>
+            <if test="creator != null">creator = #{creator},</if>
+            <if test="creationTime != null">creation_time = #{creationTime},</if>
+            <if test="modifier != null">modifier = #{modifier},</if>
+            <if test="modificationTime != null">modification_time = #{modificationTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteWarehouseConfigurationById" parameterType="Long">
+        delete from warehouse_configuration where id = #{id}
+    </delete>
+
+    <delete id="deleteWarehouseConfigurationByIds" parameterType="String">
+        delete from warehouse_configuration where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

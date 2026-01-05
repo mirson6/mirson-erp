@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.stock.mapper.MaterialDefectConfigurationMapper">
+    
+    <resultMap type="MaterialDefectConfiguration" id="MaterialDefectConfigurationResult">
+        <result property="id"    column="id"    />
+        <result property="materialType"    column="material_type"    />
+        <result property="materialCategory"    column="material_category"    />
+        <result property="defectDescription1"    column="defect_description_1"    />
+        <result property="defectDescription2"    column="defect_description_2"    />
+        <result property="defectDescription3"    column="defect_description_3"    />
+        <result property="defectDescription4"    column="defect_description_4"    />
+        <result property="defectDescription5"    column="defect_description_5"    />
+        <result property="defectDescription6"    column="defect_description_6"    />
+        <result property="defectDescription7"    column="defect_description_7"    />
+        <result property="defectDescription8"    column="defect_description_8"    />
+        <result property="defectDescription9"    column="defect_description_9"    />
+        <result property="defectDescription10"    column="defect_description_10"    />
+        <result property="formStatus"    column="form_status"    />
+        <result property="remarks"    column="remarks"    />
+        <result property="creator"    column="creator"    />
+        <result property="creationTime"    column="creation_time"    />
+        <result property="modifier"    column="modifier"    />
+        <result property="modificationTime"    column="modification_time"    />
+    </resultMap>
+
+    <sql id="selectMaterialDefectConfigurationVo">
+         select a.id, a.material_type, a.material_category, a.defect_description_1, a.defect_description_2, a.defect_description_3, a.defect_description_4, a.defect_description_5, a.defect_description_6, a.defect_description_7, a.defect_description_8, a.defect_description_9, a.defect_description_10, a.form_status, a.remarks, a.creator, a.creation_time, a.modifier, a.modification_time from material_defect_configuration a
+    </sql>
+
+    <select id="selectMaterialDefectConfigurationList" parameterType="MaterialDefectConfiguration"  resultMap="MaterialDefectConfigurationResult" >
+        <include refid="selectMaterialDefectConfigurationVo"/>
+        <where>  
+            <if test="materialType != null  and materialType != ''"> and a.material_type = #{materialType}</if>
+            <if test="materialCategory != null  and materialCategory != ''"> and a.material_category = #{materialCategory}</if>
+            <if test="params.beginCreationTime != null and params.beginCreationTime != '' and params.endCreationTime != null and params.endCreationTime != ''"> and a.creation_time between #{params.beginCreationTime} and #{params.endCreationTime}</if>
+            <if test="params.beginModificationTime != null and params.beginModificationTime != '' and params.endModificationTime != null and params.endModificationTime != ''"> and a.modification_time between #{params.beginModificationTime} and #{params.endModificationTime}</if>
+        </where>
+        order by a.id desc
+    </select>
+    
+    <select id="selectMaterialDefectConfigurationById" parameterType="Long" resultMap="MaterialDefectConfigurationResult">
+        <include refid="selectMaterialDefectConfigurationVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertMaterialDefectConfiguration" parameterType="MaterialDefectConfiguration" useGeneratedKeys="true" keyProperty="id">
+        insert into material_defect_configuration
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="materialType != null">material_type,</if>
+            <if test="materialCategory != null">material_category,</if>
+            <if test="defectDescription1 != null">defect_description_1,</if>
+            <if test="defectDescription2 != null">defect_description_2,</if>
+            <if test="defectDescription3 != null">defect_description_3,</if>
+            <if test="defectDescription4 != null">defect_description_4,</if>
+            <if test="defectDescription5 != null">defect_description_5,</if>
+            <if test="defectDescription6 != null">defect_description_6,</if>
+            <if test="defectDescription7 != null">defect_description_7,</if>
+            <if test="defectDescription8 != null">defect_description_8,</if>
+            <if test="defectDescription9 != null">defect_description_9,</if>
+            <if test="defectDescription10 != null">defect_description_10,</if>
+            <if test="formStatus != null">form_status,</if>
+            <if test="remarks != null">remarks,</if>
+            <if test="creator != null">creator,</if>
+            <if test="creationTime != null">creation_time,</if>
+            <if test="modifier != null">modifier,</if>
+            <if test="modificationTime != null">modification_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="materialType != null">#{materialType},</if>
+            <if test="materialCategory != null">#{materialCategory},</if>
+            <if test="defectDescription1 != null">#{defectDescription1},</if>
+            <if test="defectDescription2 != null">#{defectDescription2},</if>
+            <if test="defectDescription3 != null">#{defectDescription3},</if>
+            <if test="defectDescription4 != null">#{defectDescription4},</if>
+            <if test="defectDescription5 != null">#{defectDescription5},</if>
+            <if test="defectDescription6 != null">#{defectDescription6},</if>
+            <if test="defectDescription7 != null">#{defectDescription7},</if>
+            <if test="defectDescription8 != null">#{defectDescription8},</if>
+            <if test="defectDescription9 != null">#{defectDescription9},</if>
+            <if test="defectDescription10 != null">#{defectDescription10},</if>
+            <if test="formStatus != null">#{formStatus},</if>
+            <if test="remarks != null">#{remarks},</if>
+            <if test="creator != null">#{creator},</if>
+            <if test="creationTime != null">#{creationTime},</if>
+            <if test="modifier != null">#{modifier},</if>
+            <if test="modificationTime != null">#{modificationTime},</if>
+         </trim>
+    </insert>
+
+
+    <update id="updateMaterialDefectConfigurationWithoutNullCheck" parameterType="MaterialDefectConfiguration">
+        update material_defect_configuration
+        <trim prefix="SET" suffixOverrides=",">
+                material_type = #{materialType},
+                material_category = #{materialCategory},
+                defect_description_1 = #{defectDescription1},
+                defect_description_2 = #{defectDescription2},
+                defect_description_3 = #{defectDescription3},
+                defect_description_4 = #{defectDescription4},
+                defect_description_5 = #{defectDescription5},
+                defect_description_6 = #{defectDescription6},
+                defect_description_7 = #{defectDescription7},
+                defect_description_8 = #{defectDescription8},
+                defect_description_9 = #{defectDescription9},
+                defect_description_10 = #{defectDescription10},
+                form_status = #{formStatus},
+                remarks = #{remarks},
+                modifier = #{modifier},
+                modification_time = #{modificationTime},
+        </trim>
+        where id = #{id}
+    </update>
+
+    <update id="updateMaterialDefectConfiguration" parameterType="MaterialDefectConfiguration">
+        update material_defect_configuration
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="materialType != null">material_type = #{materialType},</if>
+            <if test="materialCategory != null">material_category = #{materialCategory},</if>
+            <if test="defectDescription1 != null">defect_description_1 = #{defectDescription1},</if>
+            <if test="defectDescription2 != null">defect_description_2 = #{defectDescription2},</if>
+            <if test="defectDescription3 != null">defect_description_3 = #{defectDescription3},</if>
+            <if test="defectDescription4 != null">defect_description_4 = #{defectDescription4},</if>
+            <if test="defectDescription5 != null">defect_description_5 = #{defectDescription5},</if>
+            <if test="defectDescription6 != null">defect_description_6 = #{defectDescription6},</if>
+            <if test="defectDescription7 != null">defect_description_7 = #{defectDescription7},</if>
+            <if test="defectDescription8 != null">defect_description_8 = #{defectDescription8},</if>
+            <if test="defectDescription9 != null">defect_description_9 = #{defectDescription9},</if>
+            <if test="defectDescription10 != null">defect_description_10 = #{defectDescription10},</if>
+            <if test="formStatus != null">form_status = #{formStatus},</if>
+            <if test="remarks != null">remarks = #{remarks},</if>
+            <if test="creator != null">creator = #{creator},</if>
+            <if test="creationTime != null">creation_time = #{creationTime},</if>
+            <if test="modifier != null">modifier = #{modifier},</if>
+            <if test="modificationTime != null">modification_time = #{modificationTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteMaterialDefectConfigurationById" parameterType="Long">
+        delete from material_defect_configuration where id = #{id}
+    </delete>
+
+    <delete id="deleteMaterialDefectConfigurationByIds" parameterType="String">
+        delete from material_defect_configuration where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

@@ -1,0 +1,286 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.stock.mapper.QuotationDetailsMapper">
+
+    <resultMap type="QuotationDetails" id="QuotationDetailsResult">
+        <result property="id"    column="id"    />
+        <result property="productId"    column="product_id"    />
+        <result property="quotationId"    column="quotation_id"    />
+        <result property="materialImagePath"    column="material_image_path"    />
+        <result property="productNumber"    column="product_number"    />
+        <result property="materialDescription"    column="material_description"    />
+        <result property="oldMaterialNumber"    column="old_material_number"    />
+        <result property="englishDescription"    column="english_description"    />
+        <result property="productColorNumber"    column="product_color_number"    />
+        <result property="materialId"    column="material_id"    />
+        <result property="unit"    column="unit"    />
+        <result property="materialType"    column="material_type"    />
+        <result property="unitPrice"    column="unit_price"    />
+        <result property="discount"    column="discount"    />
+        <result property="orderUnitPrice"    column="order_unit_price"    />
+        <result property="orderQuantity"    column="order_quantity"    />
+        <result property="orderAmount"    column="order_amount"    />
+        <result property="minimumOrderQuantity"    column="minimum_order_quantity"    />
+        <result property="usDollarPrice"    column="us_dollar_price"    />
+        <result property="innerBoxQuantity"    column="inner_box_quantity"    />
+        <result property="outerBoxQuantity"    column="outer_box_quantity"    />
+        <result property="baseUnit"    column="base_unit"    />
+        <result property="innerBoxLength"    column="inner_box_length"    />
+        <result property="innerBoxWidth"    column="inner_box_width"    />
+        <result property="innerBoxHeight"    column="inner_box_height"    />
+        <result property="outerBoxLength"    column="outer_box_length"    />
+        <result property="outerBoxWidth"    column="outer_box_width"    />
+        <result property="outerBoxHeight"    column="outer_box_height"    />
+        <result property="moqQuantity"    column="moq_quantity"    />
+        <result property="moqCases"    column="moq_cases"    />
+        <result property="cubicFoot"    column="cubic_foot"    />
+        <result property="remarks"    column="remarks"    />
+        <result property="formStatus"    column="form_status"    />
+        <result property="approvalDate"    column="approval_date"    />
+        <result property="approver"    column="approver"    />
+        <result property="creator"    column="creator"    />
+        <result property="creationTime"    column="creation_time"    />
+        <result property="modifier"    column="modifier"    />
+        <result property="modificationTime"    column="modification_time"    />
+    </resultMap>
+
+    <sql id="selectQuotationDetailsVo">
+        select a.id, a.product_id, a.quotation_id, a.material_image_path, a.product_number, a.material_description, a.old_material_number, a.english_description, a.product_color_number, a.material_id, a.unit, a.material_type, a.unit_price, a.discount, a.order_unit_price, a.order_quantity, a.order_amount, a.minimum_order_quantity, a.us_dollar_price, a.inner_box_quantity, a.outer_box_quantity, a.base_unit, a.inner_box_length, a.inner_box_width, a.inner_box_height, a.outer_box_length, a.outer_box_width, a.outer_box_height, a.moq_quantity, a.moq_cases, a.cubic_foot, a.remarks, a.form_status, a.approval_date, a.approver, a.creator, a.creation_time, a.modifier, a.modification_time from quotation_details a
+    </sql>
+
+    <select id="selectQuotationDetailsList" parameterType="QuotationDetails"  resultMap="QuotationDetailsResult" >
+        <include refid="selectQuotationDetailsVo"/>
+        <where>
+            <if test="productId != null "> and a.product_id = #{productId}</if>
+            <if test="quotationId != null "> and a.quotation_id = #{quotationId}</if>
+            <if test="materialImagePath != null  and materialImagePath != ''"> and a.material_image_path = #{materialImagePath}</if>
+            <if test="productNumber != null  and productNumber != ''"> and a.product_number like concat('%', #{productNumber}, '%')</if>
+            <if test="materialDescription != null  and materialDescription != ''"> and a.material_description like concat('%', #{materialDescription}, '%')</if>
+            <if test="oldMaterialNumber != null  and oldMaterialNumber != ''"> and a.old_material_number = #{oldMaterialNumber}</if>
+            <if test="englishDescription != null  and englishDescription != ''"> and a.english_description like concat('%', #{englishDescription}, '%')</if>
+            <if test="productColorNumber != null  and productColorNumber != ''"> and a.product_color_number like concat('%', #{productColorNumber}, '%')</if>
+            <if test="materialId != null "> and a.material_id = #{materialId}</if>
+            <if test="unit != null  and unit != ''"> and a.unit = #{unit}</if>
+            <if test="materialType != null  and materialType != ''"> and a.material_type = #{materialType}</if>
+            <if test="unitPrice != null "> and a.unit_price = #{unitPrice}</if>
+            <if test="discount != null "> and a.discount = #{discount}</if>
+            <if test="orderUnitPrice != null "> and a.order_unit_price = #{orderUnitPrice}</if>
+            <if test="orderQuantity != null "> and a.order_quantity = #{orderQuantity}</if>
+            <if test="orderAmount != null "> and a.order_amount = #{orderAmount}</if>
+            <if test="minimumOrderQuantity != null "> and a.minimum_order_quantity = #{minimumOrderQuantity}</if>
+            <if test="usDollarPrice != null "> and a.us_dollar_price = #{usDollarPrice}</if>
+            <if test="innerBoxQuantity != null "> and a.inner_box_quantity = #{innerBoxQuantity}</if>
+            <if test="outerBoxQuantity != null "> and a.outer_box_quantity = #{outerBoxQuantity}</if>
+            <if test="baseUnit != null  and baseUnit != ''"> and a.base_unit = #{baseUnit}</if>
+            <if test="innerBoxLength != null "> and a.inner_box_length = #{innerBoxLength}</if>
+            <if test="innerBoxWidth != null "> and a.inner_box_width = #{innerBoxWidth}</if>
+            <if test="innerBoxHeight != null "> and a.inner_box_height = #{innerBoxHeight}</if>
+            <if test="outerBoxLength != null "> and a.outer_box_length = #{outerBoxLength}</if>
+            <if test="outerBoxWidth != null "> and a.outer_box_width = #{outerBoxWidth}</if>
+            <if test="outerBoxHeight != null "> and a.outer_box_height = #{outerBoxHeight}</if>
+            <if test="moqQuantity != null "> and a.moq_quantity = #{moqQuantity}</if>
+            <if test="moqCases != null "> and a.moq_cases = #{moqCases}</if>
+            <if test="cubicFoot != null "> and a.cubic_foot = #{cubicFoot}</if>
+            <if test="remarks != null  and remarks != ''"> and a.remarks = #{remarks}</if>
+            <if test="formStatus != null  and formStatus != ''"> and a.form_status = #{formStatus}</if>
+            <if test="params.beginApprovalDate != null and params.beginApprovalDate != '' and params.endApprovalDate != null and params.endApprovalDate != ''"> and a.approval_date between #{params.beginApprovalDate} and #{params.endApprovalDate}</if>
+            <if test="approver != null  and approver != ''"> and a.approver = #{approver}</if>
+            <if test="creator != null  and creator != ''"> and a.creator = #{creator}</if>
+            <if test="params.beginCreationTime != null and params.beginCreationTime != '' and params.endCreationTime != null and params.endCreationTime != ''"> and a.creation_time between #{params.beginCreationTime} and #{params.endCreationTime}</if>
+            <if test="modifier != null  and modifier != ''"> and a.modifier = #{modifier}</if>
+            <if test="modificationTime != null "> and a.modification_time = #{modificationTime}</if>
+        </where>
+        order by a.id desc
+    </select>
+
+    <select id="selectQuotationDetailsById" parameterType="Long" resultMap="QuotationDetailsResult">
+        <include refid="selectQuotationDetailsVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertQuotationDetails" parameterType="QuotationDetails" useGeneratedKeys="true" keyProperty="id">
+        insert into quotation_details
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="productId != null">product_id,</if>
+            <if test="quotationId != null">quotation_id,</if>
+            <if test="materialImagePath != null">material_image_path,</if>
+            <if test="productNumber != null">product_number,</if>
+            <if test="materialDescription != null">material_description,</if>
+            <if test="oldMaterialNumber != null">old_material_number,</if>
+            <if test="englishDescription != null">english_description,</if>
+            <if test="productColorNumber != null">product_color_number,</if>
+            <if test="materialId != null">material_id,</if>
+            <if test="unit != null">unit,</if>
+            <if test="materialType != null">material_type,</if>
+            <if test="unitPrice != null">unit_price,</if>
+            <if test="discount != null">discount,</if>
+            <if test="orderUnitPrice != null">order_unit_price,</if>
+            <if test="orderQuantity != null">order_quantity,</if>
+            <if test="orderAmount != null">order_amount,</if>
+            <if test="minimumOrderQuantity != null">minimum_order_quantity,</if>
+            <if test="usDollarPrice != null">us_dollar_price,</if>
+            <if test="innerBoxQuantity != null">inner_box_quantity,</if>
+            <if test="outerBoxQuantity != null">outer_box_quantity,</if>
+            <if test="baseUnit != null">base_unit,</if>
+            <if test="innerBoxLength != null">inner_box_length,</if>
+            <if test="innerBoxWidth != null">inner_box_width,</if>
+            <if test="innerBoxHeight != null">inner_box_height,</if>
+            <if test="outerBoxLength != null">outer_box_length,</if>
+            <if test="outerBoxWidth != null">outer_box_width,</if>
+            <if test="outerBoxHeight != null">outer_box_height,</if>
+            <if test="moqQuantity != null">moq_quantity,</if>
+            <if test="moqCases != null">moq_cases,</if>
+            <if test="cubicFoot != null">cubic_foot,</if>
+            <if test="remarks != null">remarks,</if>
+            <if test="formStatus != null">form_status,</if>
+            <if test="approvalDate != null">approval_date,</if>
+            <if test="approver != null">approver,</if>
+            <if test="creator != null">creator,</if>
+            <if test="creationTime != null">creation_time,</if>
+            <if test="modifier != null">modifier,</if>
+            <if test="modificationTime != null">modification_time,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="productId != null">#{productId},</if>
+            <if test="quotationId != null">#{quotationId},</if>
+            <if test="materialImagePath != null">#{materialImagePath},</if>
+            <if test="productNumber != null">#{productNumber},</if>
+            <if test="materialDescription != null">#{materialDescription},</if>
+            <if test="oldMaterialNumber != null">#{oldMaterialNumber},</if>
+            <if test="englishDescription != null">#{englishDescription},</if>
+            <if test="productColorNumber != null">#{productColorNumber},</if>
+            <if test="materialId != null">#{materialId},</if>
+            <if test="unit != null">#{unit},</if>
+            <if test="materialType != null">#{materialType},</if>
+            <if test="unitPrice != null">#{unitPrice},</if>
+            <if test="discount != null">#{discount},</if>
+            <if test="orderUnitPrice != null">#{orderUnitPrice},</if>
+            <if test="orderQuantity != null">#{orderQuantity},</if>
+            <if test="orderAmount != null">#{orderAmount},</if>
+            <if test="minimumOrderQuantity != null">#{minimumOrderQuantity},</if>
+            <if test="usDollarPrice != null">#{usDollarPrice},</if>
+            <if test="innerBoxQuantity != null">#{innerBoxQuantity},</if>
+            <if test="outerBoxQuantity != null">#{outerBoxQuantity},</if>
+            <if test="baseUnit != null">#{baseUnit},</if>
+            <if test="innerBoxLength != null">#{innerBoxLength},</if>
+            <if test="innerBoxWidth != null">#{innerBoxWidth},</if>
+            <if test="innerBoxHeight != null">#{innerBoxHeight},</if>
+            <if test="outerBoxLength != null">#{outerBoxLength},</if>
+            <if test="outerBoxWidth != null">#{outerBoxWidth},</if>
+            <if test="outerBoxHeight != null">#{outerBoxHeight},</if>
+            <if test="moqQuantity != null">#{moqQuantity},</if>
+            <if test="moqCases != null">#{moqCases},</if>
+            <if test="cubicFoot != null">#{cubicFoot},</if>
+            <if test="remarks != null">#{remarks},</if>
+            <if test="formStatus != null">#{formStatus},</if>
+            <if test="approvalDate != null">#{approvalDate},</if>
+            <if test="approver != null">#{approver},</if>
+            <if test="creator != null">#{creator},</if>
+            <if test="creationTime != null">#{creationTime},</if>
+            <if test="modifier != null">#{modifier},</if>
+            <if test="modificationTime != null">#{modificationTime},</if>
+        </trim>
+    </insert>
+
+
+    <update id="updateQuotationDetailsWithoutNullCheck" parameterType="QuotationDetails">
+        update quotation_details
+        <trim prefix="SET" suffixOverrides=",">
+            product_id = #{productId},
+            quotation_id = #{quotationId},
+            material_image_path = #{materialImagePath},
+            product_number = #{productNumber},
+            material_description = #{materialDescription},
+            old_material_number = #{oldMaterialNumber},
+            english_description = #{englishDescription},
+            product_color_number = #{productColorNumber},
+            material_id = #{materialId},
+            unit = #{unit},
+            material_type = #{materialType},
+            unit_price = #{unitPrice},
+            discount = #{discount},
+            order_unit_price = #{orderUnitPrice},
+            order_quantity = #{orderQuantity},
+            order_amount = #{orderAmount},
+            minimum_order_quantity = #{minimumOrderQuantity},
+            us_dollar_price = #{usDollarPrice},
+            inner_box_quantity = #{innerBoxQuantity},
+            outer_box_quantity = #{outerBoxQuantity},
+            base_unit = #{baseUnit},
+            inner_box_length = #{innerBoxLength},
+            inner_box_width = #{innerBoxWidth},
+            inner_box_height = #{innerBoxHeight},
+            outer_box_length = #{outerBoxLength},
+            outer_box_width = #{outerBoxWidth},
+            outer_box_height = #{outerBoxHeight},
+            moq_quantity = #{moqQuantity},
+            moq_cases = #{moqCases},
+            cubic_foot = #{cubicFoot},
+            remarks = #{remarks},
+            form_status = #{formStatus},
+            approval_date = #{approvalDate},
+            approver = #{approver},
+            modifier = #{modifier},
+            modification_time = #{modificationTime},
+        </trim>
+        where id = #{id}
+    </update>
+
+    <update id="updateQuotationDetails" parameterType="QuotationDetails">
+        update quotation_details
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="productId != null">product_id = #{productId},</if>
+            <if test="quotationId != null">quotation_id = #{quotationId},</if>
+            <if test="materialImagePath != null">material_image_path = #{materialImagePath},</if>
+            <if test="productNumber != null">product_number = #{productNumber},</if>
+            <if test="materialDescription != null">material_description = #{materialDescription},</if>
+            <if test="oldMaterialNumber != null">old_material_number = #{oldMaterialNumber},</if>
+            <if test="englishDescription != null">english_description = #{englishDescription},</if>
+            <if test="productColorNumber != null">product_color_number = #{productColorNumber},</if>
+            <if test="materialId != null">material_id = #{materialId},</if>
+            <if test="unit != null">unit = #{unit},</if>
+            <if test="materialType != null">material_type = #{materialType},</if>
+            <if test="unitPrice != null">unit_price = #{unitPrice},</if>
+            <if test="discount != null">discount = #{discount},</if>
+            <if test="orderUnitPrice != null">order_unit_price = #{orderUnitPrice},</if>
+            <if test="orderQuantity != null">order_quantity = #{orderQuantity},</if>
+            <if test="orderAmount != null">order_amount = #{orderAmount},</if>
+            <if test="minimumOrderQuantity != null">minimum_order_quantity = #{minimumOrderQuantity},</if>
+            <if test="usDollarPrice != null">us_dollar_price = #{usDollarPrice},</if>
+            <if test="innerBoxQuantity != null">inner_box_quantity = #{innerBoxQuantity},</if>
+            <if test="outerBoxQuantity != null">outer_box_quantity = #{outerBoxQuantity},</if>
+            <if test="baseUnit != null">base_unit = #{baseUnit},</if>
+            <if test="innerBoxLength != null">inner_box_length = #{innerBoxLength},</if>
+            <if test="innerBoxWidth != null">inner_box_width = #{innerBoxWidth},</if>
+            <if test="innerBoxHeight != null">inner_box_height = #{innerBoxHeight},</if>
+            <if test="outerBoxLength != null">outer_box_length = #{outerBoxLength},</if>
+            <if test="outerBoxWidth != null">outer_box_width = #{outerBoxWidth},</if>
+            <if test="outerBoxHeight != null">outer_box_height = #{outerBoxHeight},</if>
+            <if test="moqQuantity != null">moq_quantity = #{moqQuantity},</if>
+            <if test="moqCases != null">moq_cases = #{moqCases},</if>
+            <if test="cubicFoot != null">cubic_foot = #{cubicFoot},</if>
+            <if test="remarks != null">remarks = #{remarks},</if>
+            <if test="formStatus != null">form_status = #{formStatus},</if>
+            <if test="approvalDate != null">approval_date = #{approvalDate},</if>
+            <if test="approver != null">approver = #{approver},</if>
+            <if test="creator != null">creator = #{creator},</if>
+            <if test="creationTime != null">creation_time = #{creationTime},</if>
+            <if test="modifier != null">modifier = #{modifier},</if>
+            <if test="modificationTime != null">modification_time = #{modificationTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteQuotationDetailsById" parameterType="Long">
+        delete from quotation_details where id = #{id}
+    </delete>
+
+    <delete id="deleteQuotationDetailsByIds" parameterType="String">
+        delete from quotation_details where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

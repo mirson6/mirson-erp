@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.stock.mapper.HourlyUnitPriceMapper">
+    
+    <resultMap type="HourlyUnitPrice" id="HourlyUnitPriceResult">
+        <result property="id"    column="id"    />
+        <result property="branchFactory"    column="branch_factory"    />
+        <result property="workCenter"    column="work_center"    />
+        <result property="hourlyUnitPrice"    column="hourly_unit_price"    />
+        <result property="moldId"    column="mold_id"    />
+        <result property="moldCode"    column="mold_code"    />
+        <result property="moldName"    column="mold_name"    />
+        <result property="replaceMoldPrice"    column="replace_mold_price"    />
+        <result property="colorNumber"    column="color_number"    />
+        <result property="workPosition"    column="work_position"    />
+        <result property="employeeId"    column="employee_id"    />
+        <result property="employeeNo"    column="employee_no"    />
+        <result property="employeeName"    column="employee_name"    />
+        <result property="formStatus"    column="form_status"    />
+        <result property="remark"    column="remark"    />
+        <result property="approver"    column="approver"    />
+        <result property="approvalDate"    column="approval_date"    />
+        <result property="creator"    column="creator"    />
+        <result property="creationTime"    column="creation_time"    />
+        <result property="modifier"    column="modifier"    />
+        <result property="modificationTime"    column="modification_time"    />
+    </resultMap>
+
+    <sql id="selectHourlyUnitPriceVo">
+         select a.id, a.branch_factory, a.work_center, a.hourly_unit_price, a.mold_id, a.mold_code, a.mold_name, a.replace_mold_price, a.color_number, a.work_position, a.employee_id, a.employee_no, a.employee_name, a.form_status, a.remark, a.approver, a.approval_date, a.creator, a.creation_time, a.modifier, a.modification_time from hourly_unit_price a
+    </sql>
+
+    <select id="selectHourlyUnitPriceList" parameterType="HourlyUnitPrice"  resultMap="HourlyUnitPriceResult" >
+        <include refid="selectHourlyUnitPriceVo"/>
+        <where>  
+            <if test="branchFactory != null  and branchFactory != ''"> and a.branch_factory = #{branchFactory}</if>
+            <if test="workCenter != null  and workCenter != ''"> and a.work_center = #{workCenter}</if>
+            <if test="moldCode != null  and moldCode != ''"> and a.mold_code like concat('%', #{moldCode}, '%')</if>
+            <if test="workPosition != null  and workPosition != ''"> and a.work_position = #{workPosition}</if>
+            <if test="employeeName != null  and employeeName != ''"> and a.employee_name like concat('%', #{employeeName}, '%')</if>
+        </where>
+        order by a.id desc
+    </select>
+    
+    <select id="selectHourlyUnitPriceById" parameterType="Long" resultMap="HourlyUnitPriceResult">
+        <include refid="selectHourlyUnitPriceVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertHourlyUnitPrice" parameterType="HourlyUnitPrice" useGeneratedKeys="true" keyProperty="id">
+        insert into hourly_unit_price
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="branchFactory != null">branch_factory,</if>
+            <if test="workCenter != null">work_center,</if>
+            <if test="hourlyUnitPrice != null">hourly_unit_price,</if>
+            <if test="moldId != null">mold_id,</if>
+            <if test="moldCode != null">mold_code,</if>
+            <if test="moldName != null">mold_name,</if>
+            <if test="replaceMoldPrice != null">replace_mold_price,</if>
+            <if test="colorNumber != null">color_number,</if>
+            <if test="workPosition != null">work_position,</if>
+            <if test="employeeId != null">employee_id,</if>
+            <if test="employeeNo != null">employee_no,</if>
+            <if test="employeeName != null">employee_name,</if>
+            <if test="formStatus != null">form_status,</if>
+            <if test="remark != null">remark,</if>
+            <if test="approver != null">approver,</if>
+            <if test="approvalDate != null">approval_date,</if>
+            <if test="creator != null">creator,</if>
+            <if test="creationTime != null">creation_time,</if>
+            <if test="modifier != null">modifier,</if>
+            <if test="modificationTime != null">modification_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="branchFactory != null">#{branchFactory},</if>
+            <if test="workCenter != null">#{workCenter},</if>
+            <if test="hourlyUnitPrice != null">#{hourlyUnitPrice},</if>
+            <if test="moldId != null">#{moldId},</if>
+            <if test="moldCode != null">#{moldCode},</if>
+            <if test="moldName != null">#{moldName},</if>
+            <if test="replaceMoldPrice != null">#{replaceMoldPrice},</if>
+            <if test="colorNumber != null">#{colorNumber},</if>
+            <if test="workPosition != null">#{workPosition},</if>
+            <if test="employeeId != null">#{employeeId},</if>
+            <if test="employeeNo != null">#{employeeNo},</if>
+            <if test="employeeName != null">#{employeeName},</if>
+            <if test="formStatus != null">#{formStatus},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="approver != null">#{approver},</if>
+            <if test="approvalDate != null">#{approvalDate},</if>
+            <if test="creator != null">#{creator},</if>
+            <if test="creationTime != null">#{creationTime},</if>
+            <if test="modifier != null">#{modifier},</if>
+            <if test="modificationTime != null">#{modificationTime},</if>
+         </trim>
+    </insert>
+
+
+    <update id="updateHourlyUnitPriceWithoutNullCheck" parameterType="HourlyUnitPrice">
+        update hourly_unit_price
+        <trim prefix="SET" suffixOverrides=",">
+                branch_factory = #{branchFactory},
+                work_center = #{workCenter},
+                hourly_unit_price = #{hourlyUnitPrice},
+                mold_id = #{moldId},
+                mold_code = #{moldCode},
+                mold_name = #{moldName},
+                replace_mold_price = #{replaceMoldPrice},
+                color_number = #{colorNumber},
+                work_position = #{workPosition},
+                employee_id = #{employeeId},
+                employee_no = #{employeeNo},
+                employee_name = #{employeeName},
+                form_status = #{formStatus},
+                remark = #{remark},
+                approver = #{approver},
+                approval_date = #{approvalDate},
+                modifier = #{modifier},
+                modification_time = #{modificationTime},
+        </trim>
+        where id = #{id}
+    </update>
+
+    <update id="updateHourlyUnitPrice" parameterType="HourlyUnitPrice">
+        update hourly_unit_price
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="branchFactory != null">branch_factory = #{branchFactory},</if>
+            <if test="workCenter != null">work_center = #{workCenter},</if>
+            <if test="hourlyUnitPrice != null">hourly_unit_price = #{hourlyUnitPrice},</if>
+            <if test="moldId != null">mold_id = #{moldId},</if>
+            <if test="moldCode != null">mold_code = #{moldCode},</if>
+            <if test="moldName != null">mold_name = #{moldName},</if>
+            <if test="replaceMoldPrice != null">replace_mold_price = #{replaceMoldPrice},</if>
+            <if test="colorNumber != null">color_number = #{colorNumber},</if>
+            <if test="workPosition != null">work_position = #{workPosition},</if>
+            <if test="employeeId != null">employee_id = #{employeeId},</if>
+            <if test="employeeNo != null">employee_no = #{employeeNo},</if>
+            <if test="employeeName != null">employee_name = #{employeeName},</if>
+            <if test="formStatus != null">form_status = #{formStatus},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="approver != null">approver = #{approver},</if>
+            <if test="approvalDate != null">approval_date = #{approvalDate},</if>
+            <if test="creator != null">creator = #{creator},</if>
+            <if test="creationTime != null">creation_time = #{creationTime},</if>
+            <if test="modifier != null">modifier = #{modifier},</if>
+            <if test="modificationTime != null">modification_time = #{modificationTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteHourlyUnitPriceById" parameterType="Long">
+        delete from hourly_unit_price where id = #{id}
+    </delete>
+
+    <delete id="deleteHourlyUnitPriceByIds" parameterType="String">
+        delete from hourly_unit_price where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

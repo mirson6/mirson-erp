@@ -1,0 +1,312 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.stock.mapper.BomProcessPriceMaintenanceMapper">
+
+    <resultMap type="BomProcessPriceMaintenance" id="BomProcessPriceMaintenanceResult">
+        <result property="id"    column="id"    />
+        <result property="factory"    column="factory"    />
+        <result property="workCenter"    column="work_center"    />
+        <result property="materialId"    column="material_id"    />
+        <result property="materialCode"    column="material_code"    />
+        <result property="materialDescription"    column="material_description"    />
+        <result property="supplierCode"    column="supplier_code"    />
+        <result property="supplierName"    column="supplier_name"    />
+        <result property="position"    column="position"    />
+        <result property="employeeId"    column="employee_id"    />
+        <result property="employeeNo"    column="employee_no"    />
+        <result property="employeeName"    column="employee_name"    />
+        <result property="productionSequence"    column="production_sequence"    />
+        <result property="sizeIndex"    column="size_index"    />
+        <result property="processId"    column="process_id"    />
+        <result property="processName"    column="process_name"    />
+        <result property="operationProcess"    column="operation_process"    />
+        <result property="colorNumber"    column="color_number"    />
+        <result property="peColorNumber"    column="pe_color_number"    />
+        <result property="unitPrice"    column="unit_price"    />
+        <result property="unit"    column="unit"    />
+        <result property="usagePerBox"    column="usage_per_box"    />
+        <result property="manipulation"    column="manipulation"    />
+        <result property="accessoryName"    column="accessory_name"    />
+        <result property="accessoryUnit"    column="accessory_unit"    />
+        <result property="oldBomCode"    column="old_bom_code"    />
+        <result property="perOperateQuantity"    column="per_operate_quantity"    />
+        <result property="formStatus"    column="form_status"    />
+        <result property="perOperateTime"    column="per_operate_time"    />
+        <result property="remark"    column="remark"    />
+        <result property="moldNo"    column="mold_no"    />
+        <result property="approver"    column="approver"    />
+        <result property="oldMoldNo"    column="old_mold_no"    />
+        <result property="moldName"    column="mold_name"    />
+        <result property="approvalDate"    column="approval_date"    />
+        <result property="creator"    column="creator"    />
+        <result property="fabricCode"    column="fabric_code"    />
+        <result property="operationSequence"    column="operation_sequence"    />
+        <result property="creationTime"    column="creation_time"    />
+        <result property="colorNumberCode"    column="color_number_code"    />
+        <result property="modifier"    column="modifier"    />
+        <result property="modificationTime"    column="modification_time"    />
+        <result property="fabricName"    column="fabric_name"    />
+        <result property="processEncode" column="process_encode" />
+    </resultMap>
+
+    <sql id="selectBomProcessPriceMaintenanceVo">
+        select a.id, a.factory, a.work_center, a.material_id, a.material_code, a.material_description, a.supplier_code, a.supplier_name, a.position, a.employee_id, a.employee_no, a.employee_name, a.production_sequence, a.size_index, a.process_id, a.process_name, a.operation_process, a.color_number, a.pe_color_number, a.unit_price, a.unit, a.usage_per_box, a.manipulation, a.accessory_name, a.accessory_unit, a.old_bom_code, a.per_operate_quantity, a.form_status, a.per_operate_time, a.remark, a.mold_no, a.approver, a.old_mold_no, a.mold_name, a.approval_date, a.creator, a.fabric_code, a.operation_sequence, a.creation_time, a.color_number_code, a.modifier, a.modification_time, a.fabric_name, a.process_encode from bom_process_price_maintenance a
+    </sql>
+
+    <select id="selectBomProcessPriceMaintenanceList" parameterType="BomProcessPriceMaintenance"  resultMap="BomProcessPriceMaintenanceResult" >
+        <include refid="selectBomProcessPriceMaintenanceVo"/>
+        <where>
+            <if test="factory != null  and factory != ''"> and a.factory = #{factory}</if>
+            <if test="workCenter != null  and workCenter != ''"> and a.work_center = #{workCenter}</if>
+            <if test="materialCode != null  and materialCode != ''"> and a.material_code like concat('%', #{materialCode}, '%')</if>
+            <if test="materialDescription != null  and materialDescription != ''"> and a.material_description like concat('%', #{materialDescription}, '%')</if>
+            <if test="employeeNo != null  and employeeNo != ''"> and a.employee_no = #{employeeNo}</if>
+            <if test="colorNumber != null  and colorNumber != ''"> and a.color_number like concat('%', #{colorNumber}, '%')</if>
+            <if test="oldBomCode != null  and oldBomCode != ''"> and a.old_bom_code = #{oldBomCode}</if>
+            <if test="perOperateQuantity != null "> and a.per_operate_quantity = #{perOperateQuantity}</if>
+            <if test="formStatus != null  and formStatus != ''"> and a.form_status = #{formStatus}</if>
+            <if test="perOperateTime != null "> and a.per_operate_time = #{perOperateTime}</if>
+            <if test="moldNo != null  and moldNo != ''"> and a.mold_no like concat('%', #{moldNo}, '%') </if>
+            <if test="oldMoldNo != null  and oldMoldNo != ''"> and a.old_mold_no = #{oldMoldNo}</if>
+            <if test="moldName != null  and moldName != ''"> and a.mold_name like concat('%', #{moldName}, '%')</if>
+            <if test="fabricCode != null  and fabricCode != ''"> and a.fabric_code = #{fabricCode}</if>
+            <if test="operationSequence != null "> and a.operation_sequence = #{operationSequence}</if>
+            <if test="colorNumberCode != null  and colorNumberCode != ''"> and a.color_number_code = #{colorNumberCode}</if>
+            <if test="fabricName != null  and fabricName != ''"> and a.fabric_name like concat('%', #{fabricName}, '%')</if>
+        </where>
+        order by a.id desc
+    </select>
+
+    <select id="selectBomProcessPriceMaintenanceById" parameterType="Long" resultMap="BomProcessPriceMaintenanceResult">
+        <include refid="selectBomProcessPriceMaintenanceVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertBomProcessPriceMaintenance" parameterType="BomProcessPriceMaintenance" useGeneratedKeys="true" keyProperty="id">
+        insert into bom_process_price_maintenance
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="factory != null">factory,</if>
+            <if test="workCenter != null">work_center,</if>
+            <if test="materialId != null">material_id,</if>
+            <if test="materialCode != null">material_code,</if>
+            <if test="materialDescription != null">material_description,</if>
+            <if test="supplierCode != null">supplier_code,</if>
+            <if test="supplierName != null">supplier_name,</if>
+            <if test="position != null">position,</if>
+            <if test="employeeId != null">employee_id,</if>
+            <if test="employeeNo != null">employee_no,</if>
+            <if test="employeeName != null">employee_name,</if>
+            <if test="productionSequence != null">production_sequence,</if>
+            <if test="sizeIndex != null">size_index,</if>
+            <if test="processId != null">process_id,</if>
+            <if test="processName != null">process_name,</if>
+            <if test="operationProcess != null">operation_process,</if>
+            <if test="colorNumber != null">color_number,</if>
+            <if test="peColorNumber != null">pe_color_number,</if>
+            <if test="unitPrice != null">unit_price,</if>
+            <if test="unit != null">unit,</if>
+            <if test="usagePerBox != null">usage_per_box,</if>
+            <if test="manipulation != null">manipulation,</if>
+            <if test="accessoryName != null">accessory_name,</if>
+            <if test="accessoryUnit != null">accessory_unit,</if>
+            <if test="oldBomCode != null">old_bom_code,</if>
+            <if test="perOperateQuantity != null">per_operate_quantity,</if>
+            <if test="formStatus != null">form_status,</if>
+            <if test="perOperateTime != null">per_operate_time,</if>
+            <if test="remark != null">remark,</if>
+            <if test="moldNo != null">mold_no,</if>
+            <if test="approver != null">approver,</if>
+            <if test="oldMoldNo != null">old_mold_no,</if>
+            <if test="moldName != null">mold_name,</if>
+            <if test="approvalDate != null">approval_date,</if>
+            <if test="creator != null">creator,</if>
+            <if test="fabricCode != null">fabric_code,</if>
+            <if test="operationSequence != null">operation_sequence,</if>
+            <if test="creationTime != null">creation_time,</if>
+            <if test="colorNumberCode != null">color_number_code,</if>
+            <if test="modifier != null">modifier,</if>
+            <if test="modificationTime != null">modification_time,</if>
+            <if test="fabricName != null">fabric_name,</if>
+            <if test="processEncode != null">process_encode,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="factory != null">#{factory},</if>
+            <if test="workCenter != null">#{workCenter},</if>
+            <if test="materialId != null">#{materialId},</if>
+            <if test="materialCode != null">#{materialCode},</if>
+            <if test="materialDescription != null">#{materialDescription},</if>
+            <if test="supplierCode != null">#{supplierCode},</if>
+            <if test="supplierName != null">#{supplierName},</if>
+            <if test="position != null">#{position},</if>
+            <if test="employeeId != null">#{employeeId},</if>
+            <if test="employeeNo != null">#{employeeNo},</if>
+            <if test="employeeName != null">#{employeeName},</if>
+            <if test="productionSequence != null">#{productionSequence},</if>
+            <if test="sizeIndex != null">#{sizeIndex},</if>
+            <if test="processId != null">#{processId},</if>
+            <if test="processName != null">#{processName},</if>
+            <if test="operationProcess != null">#{operationProcess},</if>
+            <if test="colorNumber != null">#{colorNumber},</if>
+            <if test="peColorNumber != null">#{peColorNumber},</if>
+            <if test="unitPrice != null">#{unitPrice},</if>
+            <if test="unit != null">#{unit},</if>
+            <if test="usagePerBox != null">#{usagePerBox},</if>
+            <if test="manipulation != null">#{manipulation},</if>
+            <if test="accessoryName != null">#{accessoryName},</if>
+            <if test="accessoryUnit != null">#{accessoryUnit},</if>
+            <if test="oldBomCode != null">#{oldBomCode},</if>
+            <if test="perOperateQuantity != null">#{perOperateQuantity},</if>
+            <if test="formStatus != null">#{formStatus},</if>
+            <if test="perOperateTime != null">#{perOperateTime},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="moldNo != null">#{moldNo},</if>
+            <if test="approver != null">#{approver},</if>
+            <if test="oldMoldNo != null">#{oldMoldNo},</if>
+            <if test="moldName != null">#{moldName},</if>
+            <if test="approvalDate != null">#{approvalDate},</if>
+            <if test="creator != null">#{creator},</if>
+            <if test="fabricCode != null">#{fabricCode},</if>
+            <if test="operationSequence != null">#{operationSequence},</if>
+            <if test="creationTime != null">#{creationTime},</if>
+            <if test="colorNumberCode != null">#{colorNumberCode},</if>
+            <if test="modifier != null">#{modifier},</if>
+            <if test="modificationTime != null">#{modificationTime},</if>
+            <if test="fabricName != null">#{fabricName},</if>
+            <if test="processEncode != null">#{processEncode},</if>
+        </trim>
+    </insert>
+
+
+    <update id="updateBomProcessPriceMaintenanceWithoutNullCheck" parameterType="BomProcessPriceMaintenance">
+        update bom_process_price_maintenance
+        <trim prefix="SET" suffixOverrides=",">
+            factory = #{factory},
+            work_center = #{workCenter},
+            material_id = #{materialId},
+            material_code = #{materialCode},
+            material_description = #{materialDescription},
+            supplier_code = #{supplierCode},
+            supplier_name = #{supplierName},
+            position = #{position},
+            employee_id = #{employeeId},
+            employee_no = #{employeeNo},
+            employee_name = #{employeeName},
+            production_sequence = #{productionSequence},
+            size_index = #{sizeIndex},
+            process_id = #{processId},
+            process_name = #{processName},
+            operation_process = #{operationProcess},
+            color_number = #{colorNumber},
+            pe_color_number = #{peColorNumber},
+            unit_price = #{unitPrice},
+            unit = #{unit},
+            usage_per_box = #{usagePerBox},
+            manipulation = #{manipulation},
+            accessory_name = #{accessoryName},
+            accessory_unit = #{accessoryUnit},
+            old_bom_code = #{oldBomCode},
+            per_operate_quantity = #{perOperateQuantity},
+            form_status = #{formStatus},
+            per_operate_time = #{perOperateTime},
+            remark = #{remark},
+            mold_no = #{moldNo},
+            approver = #{approver},
+            old_mold_no = #{oldMoldNo},
+            mold_name = #{moldName},
+            approval_date = #{approvalDate},
+            fabric_code = #{fabricCode},
+            operation_sequence = #{operationSequence},
+            color_number_code = #{colorNumberCode},
+            modifier = #{modifier},
+            modification_time = #{modificationTime},
+            fabric_name = #{fabricName},
+            process_encode = #{processEncode},
+        </trim>
+        where id = #{id}
+    </update>
+
+    <update id="updateBomProcessPriceMaintenance" parameterType="BomProcessPriceMaintenance">
+        update bom_process_price_maintenance
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="factory != null">factory = #{factory},</if>
+            <if test="workCenter != null">work_center = #{workCenter},</if>
+            <if test="materialId != null">material_id = #{materialId},</if>
+            <if test="materialCode != null">material_code = #{materialCode},</if>
+            <if test="materialDescription != null">material_description = #{materialDescription},</if>
+            <if test="supplierCode != null">supplier_code = #{supplierCode},</if>
+            <if test="supplierName != null">supplier_name = #{supplierName},</if>
+            <if test="position != null">position = #{position},</if>
+            <if test="employeeId != null">employee_id = #{employeeId},</if>
+            <if test="employeeNo != null">employee_no = #{employeeNo},</if>
+            <if test="employeeName != null">employee_name = #{employeeName},</if>
+            <if test="productionSequence != null">production_sequence = #{productionSequence},</if>
+            <if test="sizeIndex != null">size_index = #{sizeIndex},</if>
+            <if test="processId != null">process_id = #{processId},</if>
+            <if test="processName != null">process_name = #{processName},</if>
+            <if test="operationProcess != null">operation_process = #{operationProcess},</if>
+            <if test="colorNumber != null">color_number = #{colorNumber},</if>
+            <if test="peColorNumber != null">pe_color_number = #{peColorNumber},</if>
+            <if test="unitPrice != null">unit_price = #{unitPrice},</if>
+            <if test="unit != null">unit = #{unit},</if>
+            <if test="usagePerBox != null">usage_per_box = #{usagePerBox},</if>
+            <if test="manipulation != null">manipulation = #{manipulation},</if>
+            <if test="accessoryName != null">accessory_name = #{accessoryName},</if>
+            <if test="accessoryUnit != null">accessory_unit = #{accessoryUnit},</if>
+            <if test="oldBomCode != null">old_bom_code = #{oldBomCode},</if>
+            <if test="perOperateQuantity != null">per_operate_quantity = #{perOperateQuantity},</if>
+            <if test="formStatus != null">form_status = #{formStatus},</if>
+            <if test="perOperateTime != null">per_operate_time = #{perOperateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="moldNo != null">mold_no = #{moldNo},</if>
+            <if test="approver != null">approver = #{approver},</if>
+            <if test="oldMoldNo != null">old_mold_no = #{oldMoldNo},</if>
+            <if test="moldName != null">mold_name = #{moldName},</if>
+            <if test="approvalDate != null">approval_date = #{approvalDate},</if>
+            <if test="creator != null">creator = #{creator},</if>
+            <if test="fabricCode != null">fabric_code = #{fabricCode},</if>
+            <if test="operationSequence != null">operation_sequence = #{operationSequence},</if>
+            <if test="creationTime != null">creation_time = #{creationTime},</if>
+            <if test="colorNumberCode != null">color_number_code = #{colorNumberCode},</if>
+            <if test="modifier != null">modifier = #{modifier},</if>
+            <if test="modificationTime != null">modification_time = #{modificationTime},</if>
+            <if test="fabricName != null">fabric_name = #{fabricName},</if>
+            <if test="processEncode != null">process_encode = #{processEncode},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteBomProcessPriceMaintenanceById" parameterType="Long">
+        delete from bom_process_price_maintenance where id = #{id}
+    </delete>
+
+    <delete id="deleteBomProcessPriceMaintenanceByIds" parameterType="String">
+        delete from bom_process_price_maintenance where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <!-- 新增精确查询SQL -->
+    <select id="selectByMaterialAndConditions" parameterType="BomProcessPriceMaintenance" resultMap="BomProcessPriceMaintenanceResult">
+        <include refid="selectBomProcessPriceMaintenanceVo"/>
+        <where>
+            and a.material_code = #{materialCode}
+            and a.factory = #{factory}
+            and a.work_center = #{workCenter}
+            and a.process_name = #{processName}
+        </where>
+        limit 1
+    </select>
+
+    <select id="selectByBomRouteId" parameterType="BomProcessPriceMaintenance" resultMap="BomProcessPriceMaintenanceResult">
+        <include refid="selectBomProcessPriceMaintenanceVo"/>
+        <where>
+            and a.factory = #{factory}
+            and a.work_center = #{workCenter}
+            and a.process_id = #{processId}
+        </where>
+        limit 1
+    </select>
+</mapper>

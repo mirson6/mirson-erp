@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.stock.mapper.CustomerMapper">
+
+    <resultMap type="Customer" id="CustomerResult">
+        <result property="id"    column="id"    />
+        <result property="customerCode"    column="customer_code"    />
+        <result property="customerName"    column="customer_name"    />
+        <result property="customerType"    column="customer_type"    />
+        <result property="markName"    column="mark_name"    />
+        <result property="foreignCompanyCode"    column="foreign_company_code"    />
+        <result property="foreignCompanyName"    column="foreign_company_name"    />
+        <result property="destinationCountry"    column="destination_country"    />
+        <result property="customerLevel"    column="customer_level"    />
+        <result property="minimumOrderQuantity"    column="minimum_order_quantity"    />
+        <result property="salesDiscount"    column="sales_discount"    />
+        <result property="payType"    column="pay_type"    />
+        <result property="weightUnit"    column="weight_unit"    />
+        <result property="currency"    column="currency"    />
+        <result property="lengthUnit"    column="length_unit"    />
+        <result property="tradeTerms"    column="trade_terms"    />
+        <result property="buyerWarehouseNumber"    column="buyer_warehouse_number"    />
+        <result property="portOfDischarge"    column="port_of_discharge"    />
+        <result property="buyerWarehouseAddress"    column="buyer_warehouse_address"    />
+        <result property="remark"    column="remark"    />
+        <result property="billStatus"    column="bill_status"    />
+        <result property="approver"    column="approver"    />
+        <result property="approvalDate"    column="approval_date"    />
+        <result property="creator"    column="creator"    />
+        <result property="creationTime"    column="creation_time"    />
+        <result property="modifier"    column="modifier"    />
+        <result property="modificationTime"    column="modification_time"    />
+        <result property="foreignCompanyEngName"    column="foreign_company_eng_name"    />
+    </resultMap>
+
+    <sql id="selectCustomerVo">
+        select a.id, a.customer_code, a.customer_name, a.customer_type, a.mark_name, a.foreign_company_code, a.foreign_company_name, a.destination_country, a.customer_level, a.minimum_order_quantity, a.sales_discount, a.pay_type, a.weight_unit, a.currency, a.length_unit, a.trade_terms, a.buyer_warehouse_number, a.port_of_discharge, a.buyer_warehouse_address, a.remark, a.bill_status, a.approver, a.approval_date, a.creator, a.creation_time, a.modifier, a.modification_time, a.foreign_company_eng_name from customer a
+    </sql>
+
+    <select id="selectCustomerList" parameterType="Customer" resultMap="CustomerResult">
+        <include refid="selectCustomerVo"/>
+        <where>
+            <if test="customerCode != null  and customerCode != ''"> and a.customer_code like concat('%', #{customerCode}, '%')</if>
+            <if test="customerName != null  and customerName != ''"> and a.customer_name like concat('%', #{customerName}, '%')</if>
+            <if test="customerType != null  and customerType != ''"> and a.customer_type = #{customerType}</if>
+            <if test="markName != null  and markName != ''"> and a.mark_name like concat('%', #{markName}, '%')</if>
+            <if test="foreignCompanyCode != null  and foreignCompanyCode != ''"> and a.foreign_company_code like concat('%', #{foreignCompanyCode}, '%')</if>
+            <if test="foreignCompanyName != null  and foreignCompanyName != ''"> and a.foreign_company_name like concat('%', #{foreignCompanyName}, '%')</if>
+            <if test="destinationCountry != null  and destinationCountry != ''"> and a.destination_country = #{destinationCountry}</if>
+            <if test="customerLevel != null  and customerLevel != ''"> and a.customer_level = #{customerLevel}</if>
+            <if test="minimumOrderQuantity != null "> and a.minimum_order_quantity = #{minimumOrderQuantity}</if>
+            <if test="salesDiscount != null "> and a.sales_discount = #{salesDiscount}</if>
+            <if test="payType != null  and payType != ''"> and a.pay_type = #{payType}</if>
+            <if test="weightUnit != null  and weightUnit != ''"> and a.weight_unit = #{weightUnit}</if>
+            <if test="currency != null  and currency != ''"> and a.currency = #{currency}</if>
+            <if test="lengthUnit != null  and lengthUnit != ''"> and a.length_unit = #{lengthUnit}</if>
+            <if test="tradeTerms != null  and tradeTerms != ''"> and a.trade_terms = #{tradeTerms}</if>
+            <if test="buyerWarehouseNumber != null  and buyerWarehouseNumber != ''"> and a.buyer_warehouse_number = #{buyerWarehouseNumber}</if>
+            <if test="portOfDischarge != null  and portOfDischarge != ''"> and a.port_of_discharge = #{portOfDischarge}</if>
+            <if test="buyerWarehouseAddress != null  and buyerWarehouseAddress != ''"> and a.buyer_warehouse_address = #{buyerWarehouseAddress}</if>
+            <if test="billStatus != null  and billStatus != ''"> and a.bill_status = #{billStatus}</if>
+            <if test="approver != null  and approver != ''"> and a.approver = #{approver}</if>
+            <if test="approvalDate != null "> and a.approval_date = #{approvalDate}</if>
+            <if test="creator != null  and creator != ''"> and a.creator = #{creator}</if>
+            <if test="creationTime != null "> and a.creation_time = #{creationTime}</if>
+            <if test="modifier != null  and modifier != ''"> and a.modifier = #{modifier}</if>
+            <if test="modificationTime != null "> and a.modification_time = #{modificationTime}</if>
+            <if test="foreignCompanyEngName != null  and foreignCompanyEngName != ''"> and a.foreign_company_eng_name like concat('%', #{foreignCompanyEngName}, '%')</if>
+        </where>
+        order by a.id desc
+    </select>
+
+    <select id="selectCustomerById" parameterType="Long" resultMap="CustomerResult">
+        <include refid="selectCustomerVo"/>
+        where id = #{id}
+    </select>
+
+    <select id="selectCustomerByName" parameterType="String" resultMap="CustomerResult">
+        <include refid="selectCustomerVo"/>
+        where customer_name = #{customerName}
+        limit 1
+    </select>
+
+    <select id="selectCustomerByCode" parameterType="String" resultMap="CustomerResult">
+        <include refid="selectCustomerVo"/>
+        where customer_code = #{customerCode}
+        limit 1
+    </select>
+
+    <insert id="insertCustomer" parameterType="Customer" useGeneratedKeys="true" keyProperty="id">
+        insert into customer
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="customerCode != null and customerCode != ''">customer_code,</if>
+            <if test="customerName != null and customerName != ''">customer_name,</if>
+            <if test="customerType != null and customerType != ''">customer_type,</if>
+            <if test="markName != null">mark_name,</if>
+            <if test="foreignCompanyCode != null">foreign_company_code,</if>
+            <if test="foreignCompanyName != null">foreign_company_name,</if>
+            <if test="destinationCountry != null">destination_country,</if>
+            <if test="customerLevel != null">customer_level,</if>
+            <if test="minimumOrderQuantity != null">minimum_order_quantity,</if>
+            <if test="salesDiscount != null">sales_discount,</if>
+            <if test="payType != null">pay_type,</if>
+            <if test="weightUnit != null">weight_unit,</if>
+            <if test="currency != null">currency,</if>
+            <if test="lengthUnit != null">length_unit,</if>
+            <if test="tradeTerms != null">trade_terms,</if>
+            <if test="buyerWarehouseNumber != null">buyer_warehouse_number,</if>
+            <if test="portOfDischarge != null">port_of_discharge,</if>
+            <if test="buyerWarehouseAddress != null">buyer_warehouse_address,</if>
+            <if test="remark != null">remark,</if>
+            <if test="billStatus != null">bill_status,</if>
+            <if test="approver != null">approver,</if>
+            <if test="approvalDate != null">approval_date,</if>
+            <if test="creator != null">creator,</if>
+            <if test="creationTime != null">creation_time,</if>
+            <if test="modifier != null">modifier,</if>
+            <if test="modificationTime != null">modification_time,</if>
+            <if test="foreignCompanyEngName != null">foreign_company_eng_name,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="customerCode != null and customerCode != ''">#{customerCode},</if>
+            <if test="customerName != null and customerName != ''">#{customerName},</if>
+            <if test="customerType != null and customerType != ''">#{customerType},</if>
+            <if test="markName != null">#{markName},</if>
+            <if test="foreignCompanyCode != null">#{foreignCompanyCode},</if>
+            <if test="foreignCompanyName != null">#{foreignCompanyName},</if>
+            <if test="destinationCountry != null">#{destinationCountry},</if>
+            <if test="customerLevel != null">#{customerLevel},</if>
+            <if test="minimumOrderQuantity != null">#{minimumOrderQuantity},</if>
+            <if test="salesDiscount != null">#{salesDiscount},</if>
+            <if test="payType != null">#{payType},</if>
+            <if test="weightUnit != null">#{weightUnit},</if>
+            <if test="currency != null">#{currency},</if>
+            <if test="lengthUnit != null">#{lengthUnit},</if>
+            <if test="tradeTerms != null">#{tradeTerms},</if>
+            <if test="buyerWarehouseNumber != null">#{buyerWarehouseNumber},</if>
+            <if test="portOfDischarge != null">#{portOfDischarge},</if>
+            <if test="buyerWarehouseAddress != null">#{buyerWarehouseAddress},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="billStatus != null">#{billStatus},</if>
+            <if test="approver != null">#{approver},</if>
+            <if test="approvalDate != null">#{approvalDate},</if>
+            <if test="creator != null">#{creator},</if>
+            <if test="creationTime != null">#{creationTime},</if>
+            <if test="modifier != null">#{modifier},</if>
+            <if test="modificationTime != null">#{modificationTime},</if>
+            <if test="foreignCompanyEngName != null">#{foreignCompanyEngName},</if>
+        </trim>
+    </insert>
+
+    <update id="updateCustomer" parameterType="Customer">
+        update customer
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="customerCode != null and customerCode != ''">customer_code = #{customerCode},</if>
+            <if test="customerName != null and customerName != ''">customer_name = #{customerName},</if>
+            <if test="customerType != null and customerType != ''">customer_type = #{customerType},</if>
+            <if test="markName != null">mark_name = #{markName},</if>
+            <if test="foreignCompanyCode != null">foreign_company_code = #{foreignCompanyCode},</if>
+            <if test="foreignCompanyName != null">foreign_company_name = #{foreignCompanyName},</if>
+            <if test="destinationCountry != null">destination_country = #{destinationCountry},</if>
+            <if test="customerLevel != null">customer_level = #{customerLevel},</if>
+            <if test="minimumOrderQuantity != null">minimum_order_quantity = #{minimumOrderQuantity},</if>
+            <if test="salesDiscount != null">sales_discount = #{salesDiscount},</if>
+            <if test="payType != null">pay_type = #{payType},</if>
+            <if test="weightUnit != null">weight_unit = #{weightUnit},</if>
+            <if test="currency != null">currency = #{currency},</if>
+            <if test="lengthUnit != null">length_unit = #{lengthUnit},</if>
+            <if test="tradeTerms != null">trade_terms = #{tradeTerms},</if>
+            <if test="buyerWarehouseNumber != null">buyer_warehouse_number = #{buyerWarehouseNumber},</if>
+            <if test="portOfDischarge != null">port_of_discharge = #{portOfDischarge},</if>
+            <if test="buyerWarehouseAddress != null">buyer_warehouse_address = #{buyerWarehouseAddress},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="billStatus != null">bill_status = #{billStatus},</if>
+            <if test="approver != null">approver = #{approver},</if>
+            <if test="approvalDate != null">approval_date = #{approvalDate},</if>
+            <if test="creator != null">creator = #{creator},</if>
+            <if test="creationTime != null">creation_time = #{creationTime},</if>
+            <if test="modifier != null">modifier = #{modifier},</if>
+            <if test="modificationTime != null">modification_time = #{modificationTime},</if>
+            <if test="foreignCompanyEngName != null">foreign_company_eng_name = #{foreignCompanyEngName},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteCustomerById" parameterType="Long">
+        delete from customer where id = #{id}
+    </delete>
+
+    <delete id="deleteCustomerByIds" parameterType="String">
+        delete from customer where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

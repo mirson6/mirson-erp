@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.stock.mapper.SalesPackagingMaterialMapper">
+    
+    <resultMap type="SalesPackagingMaterial" id="SalesPackagingMaterialResult">
+        <result property="id"    column="id"    />
+        <result property="salesPackagingId"    column="sales_packaging_id"    />
+        <result property="packagingMaterialId"    column="packaging_material_id"    />
+        <result property="packagingCode"    column="packaging_code"    />
+        <result property="oldProductNo"    column="old_product_no"    />
+        <result property="boxCode"    column="box_code"    />
+        <result property="basicQuantity"    column="basic_quantity"    />
+        <result property="height"    column="height"    />
+        <result property="width"    column="width"    />
+        <result property="length"    column="length"    />
+        <result property="name"    column="name"    />
+        <result property="netWeightP"    column="net_weight_p"    />
+        <result property="lengthUnit"    column="length_unit"    />
+        <result property="grossWeightP"    column="gross_weight_p"    />
+        <result property="nameCode"    column="name_code"    />
+        <result property="boxColor"    column="box_color"    />
+        <result property="specification"    column="specification"    />
+        <result property="accessoryQuantity"    column="accessory_quantity"    />
+        <result property="remark"    column="remark"    />
+        <result property="creator"    column="creator"    />
+        <result property="creationDate"    column="creation_date"    />
+        <result property="modifier"    column="modifier"    />
+        <result property="modificationDate"    column="modification_date"    />
+    </resultMap>
+
+    <sql id="selectSalesPackagingMaterialVo">
+        select a.id, a.sales_packaging_id, a.packaging_material_id, a.packaging_code, a.old_product_no, a.box_code, a.basic_quantity, a.height, a.width, a.length, a.name, a.net_weight_p, a.length_unit, a.gross_weight_p, a.name_code, a.box_color, a.specification, a.accessory_quantity, a.remark, a.creator, a.creation_date, a.modifier, a.modification_date from sales_packaging_material a
+    </sql>
+
+    <select id="selectSalesPackagingMaterialList" parameterType="SalesPackagingMaterial" resultMap="SalesPackagingMaterialResult">
+        <include refid="selectSalesPackagingMaterialVo"/>
+        <where>  
+            <if test="salesPackagingId != null "> and a.sales_packaging_id = #{salesPackagingId}</if>
+            <if test="packagingMaterialId != null "> and a.packaging_material_id = #{packagingMaterialId}</if>
+            <if test="packagingCode != null  and packagingCode != ''"> and a.packaging_code = #{packagingCode}</if>
+            <if test="oldProductNo != null  and oldProductNo != ''"> and a.old_product_no = #{oldProductNo}</if>
+            <if test="boxCode != null  and boxCode != ''"> and a.box_code = #{boxCode}</if>
+            <if test="basicQuantity != null "> and a.basic_quantity = #{basicQuantity}</if>
+            <if test="height != null "> and a.height = #{height}</if>
+            <if test="width != null "> and a.width = #{width}</if>
+            <if test="length != null "> and a.length = #{length}</if>
+            <if test="name != null  and name != ''"> and a.name like concat('%', #{name}, '%')</if>
+            <if test="netWeightP != null "> and a.net_weight_p = #{netWeightP}</if>
+            <if test="lengthUnit != null  and lengthUnit != ''"> and a.length_unit = #{lengthUnit}</if>
+            <if test="grossWeightP != null "> and a.gross_weight_p = #{grossWeightP}</if>
+            <if test="nameCode != null  and nameCode != ''"> and a.name_code = #{nameCode}</if>
+            <if test="boxColor != null  and boxColor != ''"> and a.box_color = #{boxColor}</if>
+            <if test="specification != null  and specification != ''"> and a.specification = #{specification}</if>
+            <if test="accessoryQuantity != null "> and a.accessory_quantity = #{accessoryQuantity}</if>
+            <if test="creator != null  and creator != ''"> and a.creator = #{creator}</if>
+            <if test="creationDate != null "> and a.creation_date = #{creationDate}</if>
+            <if test="modifier != null  and modifier != ''"> and a.modifier = #{modifier}</if>
+            <if test="modificationDate != null "> and a.modification_date = #{modificationDate}</if>
+        </where>
+        order by a.id desc
+    </select>
+    
+    <select id="selectSalesPackagingMaterialById" parameterType="Long" resultMap="SalesPackagingMaterialResult">
+        <include refid="selectSalesPackagingMaterialVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertSalesPackagingMaterial" parameterType="SalesPackagingMaterial" useGeneratedKeys="true" keyProperty="id">
+        insert into sales_packaging_material
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="salesPackagingId != null">sales_packaging_id,</if>
+            <if test="packagingMaterialId != null">packaging_material_id,</if>
+            <if test="packagingCode != null">packaging_code,</if>
+            <if test="oldProductNo != null">old_product_no,</if>
+            <if test="boxCode != null">box_code,</if>
+            <if test="basicQuantity != null">basic_quantity,</if>
+            <if test="height != null">height,</if>
+            <if test="width != null">width,</if>
+            <if test="length != null">length,</if>
+            <if test="name != null">name,</if>
+            <if test="netWeightP != null">net_weight_p,</if>
+            <if test="lengthUnit != null">length_unit,</if>
+            <if test="grossWeightP != null">gross_weight_p,</if>
+            <if test="nameCode != null">name_code,</if>
+            <if test="boxColor != null">box_color,</if>
+            <if test="specification != null">specification,</if>
+            <if test="accessoryQuantity != null">accessory_quantity,</if>
+            <if test="remark != null">remark,</if>
+            <if test="creator != null">creator,</if>
+            <if test="creationDate != null">creation_date,</if>
+            <if test="modifier != null">modifier,</if>
+            <if test="modificationDate != null">modification_date,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="salesPackagingId != null">#{salesPackagingId},</if>
+            <if test="packagingMaterialId != null">#{packagingMaterialId},</if>
+            <if test="packagingCode != null">#{packagingCode},</if>
+            <if test="oldProductNo != null">#{oldProductNo},</if>
+            <if test="boxCode != null">#{boxCode},</if>
+            <if test="basicQuantity != null">#{basicQuantity},</if>
+            <if test="height != null">#{height},</if>
+            <if test="width != null">#{width},</if>
+            <if test="length != null">#{length},</if>
+            <if test="name != null">#{name},</if>
+            <if test="netWeightP != null">#{netWeightP},</if>
+            <if test="lengthUnit != null">#{lengthUnit},</if>
+            <if test="grossWeightP != null">#{grossWeightP},</if>
+            <if test="nameCode != null">#{nameCode},</if>
+            <if test="boxColor != null">#{boxColor},</if>
+            <if test="specification != null">#{specification},</if>
+            <if test="accessoryQuantity != null">#{accessoryQuantity},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="creator != null">#{creator},</if>
+            <if test="creationDate != null">#{creationDate},</if>
+            <if test="modifier != null">#{modifier},</if>
+            <if test="modificationDate != null">#{modificationDate},</if>
+         </trim>
+    </insert>
+
+
+    <update id="updateSalesPackagingMaterialWithoutNullCheck" parameterType="SalesPackagingMaterial">
+        update sales_packaging_material
+        <trim prefix="SET" suffixOverrides=",">
+            sales_packaging_id = #{salesPackagingId},
+            packaging_material_id = #{packagingMaterialId},
+            packaging_code = #{packagingCode},
+            old_product_no = #{oldProductNo},
+            box_code = #{boxCode},
+            basic_quantity = #{basicQuantity},
+            height = #{height},
+            width = #{width},
+            length = #{length},
+            name = #{name},
+            net_weight_p = #{netWeightP},
+            length_unit = #{lengthUnit},
+            gross_weight_p = #{grossWeightP},
+            name_code = #{nameCode},
+            box_color = #{boxColor},
+            specification = #{specification},
+            accessory_quantity = #{accessoryQuantity},
+            remark = #{remark},
+            modifier = #{modifier},
+            modification_date = #{modificationDate},
+        </trim>
+        where id = #{id}
+    </update>
+
+    <update id="updateSalesPackagingMaterial" parameterType="SalesPackagingMaterial">
+        update sales_packaging_material
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="salesPackagingId != null">sales_packaging_id = #{salesPackagingId},</if>
+            <if test="packagingMaterialId != null">packaging_material_id = #{packagingMaterialId},</if>
+            <if test="packagingCode != null">packaging_code = #{packagingCode},</if>
+            <if test="oldProductNo != null">old_product_no = #{oldProductNo},</if>
+            <if test="boxCode != null">box_code = #{boxCode},</if>
+            <if test="basicQuantity != null">basic_quantity = #{basicQuantity},</if>
+            <if test="height != null">height = #{height},</if>
+            <if test="width != null">width = #{width},</if>
+            <if test="length != null">length = #{length},</if>
+            <if test="name != null">name = #{name},</if>
+            <if test="netWeightP != null">net_weight_p = #{netWeightP},</if>
+            <if test="lengthUnit != null">length_unit = #{lengthUnit},</if>
+            <if test="grossWeightP != null">gross_weight_p = #{grossWeightP},</if>
+            <if test="nameCode != null">name_code = #{nameCode},</if>
+            <if test="boxColor != null">box_color = #{boxColor},</if>
+            <if test="specification != null">specification = #{specification},</if>
+            <if test="accessoryQuantity != null">accessory_quantity = #{accessoryQuantity},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="creator != null">creator = #{creator},</if>
+            <if test="creationDate != null">creation_date = #{creationDate},</if>
+            <if test="modifier != null">modifier = #{modifier},</if>
+            <if test="modificationDate != null">modification_date = #{modificationDate},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteSalesPackagingMaterialBySalesPackagingId" parameterType="java.lang.Long">
+        DELETE FROM sales_packaging_material
+        WHERE sales_packaging_id = #{salesPackagingId}
+    </delete>
+
+    <delete id="deleteSalesPackagingMaterialById" parameterType="Long">
+        delete from sales_packaging_material where id = #{id}
+    </delete>
+
+    <delete id="deleteSalesPackagingMaterialByIds" parameterType="String">
+        delete from sales_packaging_material where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <insert id="batchInsertSalesPackagingMaterial">
+        insert into sales_packaging_material
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            sales_packaging_id,
+            packaging_material_id,
+            packaging_code,
+            old_product_no,
+            box_code,
+            basic_quantity,
+            name,
+            length,
+            width,
+            height,
+            gross_weight_p,
+            length_unit,
+            net_weight_p,
+            name_code,
+            box_color,
+            specification,
+            accessory_quantity,
+            remark,
+            creator,
+            creation_date,
+            modifier,
+            modification_date
+        </trim>
+        values
+        <foreach item="item" index="index" collection="list" separator=",">
+            <trim prefix="(" suffix=")" suffixOverrides=",">
+                #{item.salesPackagingId},
+                #{item.packagingMaterialId},
+                #{item.packagingCode},
+                #{item.oldProductNo},
+                #{item.boxCode},
+                #{item.basicQuantity},
+                #{item.name},
+                #{item.length},
+                #{item.width},
+                #{item.height},
+                #{item.grossWeightP},
+                #{item.lengthUnit},
+                #{item.netWeightP},
+                #{item.nameCode},
+                #{item.boxColor},
+                #{item.specification},
+                #{item.accessoryQuantity},
+                #{item.remark},
+                #{item.creator},
+                #{item.creationDate},
+                #{item.modifier},
+                #{item.modificationDate}
+            </trim>
+        </foreach>
+    </insert>
+
+    <update id="updatePackagingMaterialByBomMain">
+        UPDATE sales_packaging_material
+        SET name = #{name},
+            box_color = #{boxColor},
+            basic_quantity = #{basicQuantity}
+        WHERE box_code = #{materialCode}
+    </update>
+
+</mapper>

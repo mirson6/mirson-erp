@@ -1,0 +1,302 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.stock.mapper.ProductionTaskTransferMapper">
+
+    <resultMap type="ProductionTaskTransfer" id="ProductionTaskTransferResult">
+        <result property="id"    column="id"    />
+        <result property="productionPlanId"    column="production_plan_id"    />
+        <result property="productionTaskDetailId"    column="production_task_detail_id"    />
+        <result property="approvalNumber"    column="approval_number"    />
+        <result property="standardOrder"    column="standard_order"    />
+        <result property="productionOrder"    column="production_order"    />
+        <result property="materialId"    column="material_id"    />
+        <result property="materialCode"    column="material_code"    />
+        <result property="materialType"    column="material_type"    />
+        <result property="bomRouteId"    column="bom_route_id"    />
+        <result property="bomRouteName"    column="bom_route_name"    />
+        <result property="splittingProcess"    column="splitting_process"    />
+        <result property="materialDescription"    column="material_description"    />
+        <result property="workCenter"    column="work_center"    />
+        <result property="transferWorkCenter"    column="transfer_work_center"    />
+        <result property="productNumber"    column="product_number"    />
+        <result property="moldNumber"    column="mold_number"    />
+        <result property="factory"    column="factory"    />
+        <result property="transferFactory"    column="transfer_factory"    />
+        <result property="totalOrderQuantity"    column="total_order_quantity"    />
+        <result property="unproducedQuantity"    column="unproduced_quantity"    />
+        <result property="transferQuantity"    column="transfer_quantity"    />
+        <result property="transferUnitPrice" column="transfer_unit_price"/>
+        <result property="transferAmount" column="transfer_amount"/>
+        <result property="remark"    column="remark"    />
+        <result property="documentStatus"    column="document_status"    />
+        <result property="approvalDate"    column="approval_date"    />
+        <result property="approver"    column="approver"    />
+        <result property="creator"    column="creator"    />
+        <result property="creationDate"    column="creation_date"    />
+        <result property="modifier"    column="modifier"    />
+        <result property="modificationDate"    column="modification_date"    />
+        <result property="color" column="color" />
+    </resultMap>
+
+    <resultMap id="ProductionTaskTransferProductionTaskTransferMaterialResult" type="ProductionTaskTransfer" extends="ProductionTaskTransferResult">
+        <collection property="productionTaskTransferMaterialList" notNullColumn="sub_id" javaType="java.util.List" resultMap="ProductionTaskTransferMaterialResult" />
+    </resultMap>
+
+    <resultMap type="ProductionTaskTransferMaterial" id="ProductionTaskTransferMaterialResult">
+        <result property="id"    column="sub_id"    />
+        <result property="productionTaskTransferId"    column="sub_production_task_transfer_id"    />
+        <result property="productionTaskDetailId"    column="sub_production_task_detail_id"    />
+        <result property="productionPlanMaterialId"    column="sub_production_plan_material_id"    />
+        <result property="transferOutboundQuantity"    column="sub_transfer_outbound_quantity"    />
+        <result property="transferProductionDemand"    column="sub_transfer_production_demand"    />
+        <result property="productionDemand"    column="sub_production_demand"    />
+        <result property="inventoryQuantity"    column="sub_inventory_quantity"    />
+        <result property="productionUnit"    column="sub_production_unit"    />
+        <result property="productionOrder"    column="sub_production_order"    />
+        <result property="productNumber"    column="sub_product_number"    />
+        <result property="materialId"    column="sub_material_id"    />
+        <result property="materialCode"    column="sub_material_code"    />
+        <result property="materialDescription"    column="sub_material_description"    />
+        <result property="unitConvertRate"    column="sub_unit_convert_rate"    />
+        <result property="perDemandQuantity"    column="sub_per_demand_quantity"    />
+        <result property="transferUnitPrice"    column="sub_transfer_unit_price"    />
+        <result property="transferAmount"    column="sub_transfer_amount"    />
+        <result property="workCenter"    column="sub_work_center"    />
+        <result property="factory"    column="sub_factory"    />
+        <result property="creator"    column="sub_creator"    />
+        <result property="creationDate"    column="sub_creation_date"    />
+        <result property="modifier"    column="sub_modifier"    />
+        <result property="modificationDate"    column="sub_modification_date"    />
+    </resultMap>
+
+    <sql id="selectProductionTaskTransferVo">
+        select a.id, a.production_plan_id, a.production_task_detail_id, a.standard_order, a.approval_number, a.production_order, a.material_id, a.material_code, a.material_type, 
+        a.bom_route_id, a.bom_route_name, a.splitting_process, a.material_description, a.work_center, a.transfer_work_center, a.product_number, a.mold_number, 
+        a.factory, a.transfer_factory, a.total_order_quantity, a.unproduced_quantity, a.transfer_quantity, a.transfer_unit_price, a.transfer_amount, 
+        a.remark, a.document_status, a.approval_date, a.approver, a.creator, a.creation_date, a.modifier, a.modification_date, a.color
+        from production_task_transfer a
+    </sql>
+
+    <select id="selectProductionTaskTransferList" parameterType="ProductionTaskTransfer"  resultMap="ProductionTaskTransferResult" >
+        <include refid="selectProductionTaskTransferVo"/>
+        <where>  
+            <if test="standardOrder != null  and standardOrder != ''"> and a.standard_order like concat('%', #{standardOrder}, '%')</if>
+            <if test="productionOrder != null  and productionOrder != ''"> and a.production_order like concat('%', #{productionOrder}, '%')</if>
+            <if test="materialCode != null  and materialCode != ''"> and a.material_code like concat('%', #{materialCode}, '%')</if>
+            <if test="bomRouteName != null  and bomRouteName != ''"> and a.bom_route_name like concat('%', #{bomRouteName}, '%')</if>
+            <if test="materialDescription != null  and materialDescription != ''"> and a.material_description like concat('%', #{materialDescription}, '%')</if>
+            <if test="workCenter != null  and workCenter != ''"> and a.work_center like concat('%', #{workCenter}, '%')</if>
+            <if test="productNumber != null  and productNumber != ''"> and a.product_number like concat('%', #{productNumber}, '%')</if>
+            <if test="moldNumber != null  and moldNumber != ''"> and a.mold_number like concat('%', #{moldNumber}, '%')</if>
+            <if test="factory != null  and factory != ''"> and a.factory like concat('%', #{factory}, '%')</if>
+            <if test="color != null  and color != ''"> and a.color like concat('%', #{color}, '%')</if>
+            <if test="documentStatus != null  and documentStatus != ''"> and a.document_status = #{documentStatus}</if>
+            <if test="approvalNumber != null  and approvalNumber != ''"> and a.approval_number = #{approvalNumber}</if>
+        </where>
+        order by a.id desc
+    </select>
+    
+    <select id="selectProductionTaskTransferById" parameterType="Long" resultMap="ProductionTaskTransferProductionTaskTransferMaterialResult">
+        select a.id, a.production_plan_id, a.production_task_detail_id, a.approval_number, a.standard_order, a.production_order, a.material_id, a.material_code, a.material_type, a.bom_route_id, a.bom_route_name, a.splitting_process, a.material_description, a.work_center, a.transfer_work_center, a.product_number, a.mold_number, a.factory, a.transfer_factory, a.total_order_quantity, a.unproduced_quantity, a.transfer_quantity, a.remark, a.document_status, a.approval_date, a.approver, a.creator, a.creation_date, a.modifier, a.modification_date, a.transfer_unit_price, a.transfer_amount, a.color,
+               b.id as sub_id, b.production_task_transfer_id as sub_production_task_transfer_id, b.production_task_detail_id as sub_production_task_detail_id, b.production_plan_material_id as sub_production_plan_material_id, b.transfer_outbound_quantity as sub_transfer_outbound_quantity, b.transfer_production_demand as sub_transfer_production_demand, b.production_demand as sub_production_demand, b.inventory_quantity as sub_inventory_quantity, b.production_unit as sub_production_unit, b.production_order as sub_production_order, b.product_number as sub_product_number, b.material_id as sub_material_id, b.material_code as sub_material_code, b.material_description as sub_material_description, b.unit_convert_rate as sub_unit_convert_rate, b.per_demand_quantity as sub_per_demand_quantity, b.work_center as sub_work_center, b.factory as sub_factory,
+               b.transfer_unit_price as sub_transfer_unit_price, b.transfer_amount as sub_transfer_amount, b.creator as sub_creator, b.creation_date as sub_creation_date, b.modifier as sub_modifier, b.modification_date as sub_modification_date
+        from production_task_transfer a
+        left join production_task_transfer_material b on b.production_task_transfer_id = a.id
+        where a.id = #{id}
+    </select>
+
+    <select id="selectProductionTaskTransferByProductionTaskDetailId" parameterType="Long" resultMap="ProductionTaskTransferProductionTaskTransferMaterialResult">
+        select a.id, a.production_plan_id, a.production_task_detail_id, a.standard_order, a.approval_number, a.production_order, a.material_id, a.material_code, a.material_type, a.bom_route_id, a.bom_route_name, a.splitting_process, a.material_description, a.work_center, a.transfer_work_center, a.product_number, a.mold_number, a.factory, a.transfer_factory, a.total_order_quantity, a.unproduced_quantity, a.transfer_quantity, a.remark, a.document_status, a.approval_date, a.approver, a.creator, a.creation_date, a.modifier, a.modification_date, a.transfer_unit_price, a.transfer_amount,  a.color,
+               b.id as sub_id, b.production_task_transfer_id as sub_production_task_transfer_id, b.production_task_detail_id as sub_production_task_detail_id, b.production_plan_material_id as sub_production_plan_material_id, b.transfer_outbound_quantity as sub_transfer_outbound_quantity, b.transfer_production_demand as sub_transfer_production_demand, b.production_demand as sub_production_demand, b.inventory_quantity as sub_inventory_quantity, b.production_unit as sub_production_unit, b.production_order as sub_production_order, b.product_number as sub_product_number, b.material_id as sub_material_id, b.material_code as sub_material_code, b.material_description as sub_material_description, b.unit_convert_rate as sub_unit_convert_rate, b.per_demand_quantity as sub_per_demand_quantity, b.work_center as sub_work_center, b.factory as sub_factory,
+               b.transfer_unit_price as sub_transfer_unit_price, b.transfer_amount as sub_transfer_amount, b.creator as sub_creator, b.creation_date as sub_creation_date, b.modifier as sub_modifier, b.modification_date as sub_modification_date
+        from production_task_transfer a
+                 left join production_task_transfer_material b on b.production_task_transfer_id = a.id
+        where a.production_task_detail_id = #{productionTaskDetailId}
+    </select>
+
+        
+    <insert id="insertProductionTaskTransfer" parameterType="ProductionTaskTransfer" useGeneratedKeys="true" keyProperty="id">
+        insert into production_task_transfer
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="productionPlanId != null">production_plan_id,</if>
+            <if test="productionTaskDetailId != null">production_task_detail_id,</if>
+            <if test="approvalNumber != null">approval_number,</if>
+            <if test="standardOrder != null">standard_order,</if>
+            <if test="productionOrder != null">production_order,</if>
+            <if test="materialId != null">material_id,</if>
+            <if test="materialCode != null">material_code,</if>
+            <if test="materialType != null">material_type,</if>
+            <if test="bomRouteId != null">bom_route_id,</if>
+            <if test="bomRouteName != null">bom_route_name,</if>
+            <if test="splittingProcess != null">splitting_process,</if>
+            <if test="materialDescription != null">material_description,</if>
+            <if test="workCenter != null">work_center,</if>
+            <if test="transferWorkCenter != null">transfer_work_center,</if>
+            <if test="productNumber != null">product_number,</if>
+            <if test="moldNumber != null">mold_number,</if>
+            <if test="factory != null">factory,</if>
+            <if test="transferFactory != null">transfer_factory,</if>
+            <if test="totalOrderQuantity != null">total_order_quantity,</if>
+            <if test="unproducedQuantity != null">unproduced_quantity,</if>
+            <if test="transferQuantity != null">transfer_quantity,</if>
+            <if test="transferUnitPrice != null">transfer_unit_price,</if>
+            <if test="transferAmount != null">transfer_amount,</if>
+            <if test="remark != null">remark,</if>
+            <if test="documentStatus != null">document_status,</if>
+            <if test="approvalDate != null">approval_date,</if>
+            <if test="approver != null">approver,</if>
+            <if test="creator != null">creator,</if>
+            <if test="creationDate != null">creation_date,</if>
+            <if test="modifier != null">modifier,</if>
+            <if test="modificationDate != null">modification_date,</if>
+            <if test="color != null">color,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="productionPlanId != null">#{productionPlanId},</if>
+            <if test="productionTaskDetailId != null">#{productionTaskDetailId},</if>
+            <if test="approvalNumber != null">#{approvalNumber},</if>
+            <if test="standardOrder != null">#{standardOrder},</if>
+            <if test="productionOrder != null">#{productionOrder},</if>
+            <if test="materialId != null">#{materialId},</if>
+            <if test="materialCode != null">#{materialCode},</if>
+            <if test="materialType != null">#{materialType},</if>
+            <if test="bomRouteId != null">#{bomRouteId},</if>
+            <if test="bomRouteName != null">#{bomRouteName},</if>
+            <if test="splittingProcess != null">#{splittingProcess},</if>
+            <if test="materialDescription != null">#{materialDescription},</if>
+            <if test="workCenter != null">#{workCenter},</if>
+            <if test="transferWorkCenter != null">#{transferWorkCenter},</if>
+            <if test="productNumber != null">#{productNumber},</if>
+            <if test="moldNumber != null">#{moldNumber},</if>
+            <if test="factory != null">#{factory},</if>
+            <if test="transferFactory != null">#{transferFactory},</if>
+            <if test="totalOrderQuantity != null">#{totalOrderQuantity},</if>
+            <if test="unproducedQuantity != null">#{unproducedQuantity},</if>
+            <if test="transferQuantity != null">#{transferQuantity},</if>
+            <if test="transferUnitPrice != null">#{transferUnitPrice},</if>
+            <if test="transferAmount != null">#{transferAmount},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="documentStatus != null">#{documentStatus},</if>
+            <if test="approvalDate != null">#{approvalDate},</if>
+            <if test="approver != null">#{approver},</if>
+            <if test="creator != null">#{creator},</if>
+            <if test="creationDate != null">#{creationDate},</if>
+            <if test="modifier != null">#{modifier},</if>
+            <if test="modificationDate != null">#{modificationDate},</if>
+            <if test="color != null">#{color},</if>
+         </trim>
+    </insert>
+
+
+    <update id="updateProductionTaskTransferWithoutNullCheck" parameterType="ProductionTaskTransfer">
+        update production_task_transfer
+        <trim prefix="SET" suffixOverrides=",">
+            production_plan_id = #{productionPlanId},
+            production_task_detail_id = #{productionTaskDetailId},
+            approval_number = #{approvalNumber},
+            standard_order = #{standardOrder},
+            production_order = #{productionOrder},
+            material_id = #{materialId},
+            material_code = #{materialCode},
+            material_type = #{materialType},
+            bom_route_id = #{bomRouteId},
+            bom_route_name = #{bomRouteName},
+            splitting_process = #{splittingProcess},
+            material_description = #{materialDescription},
+            work_center = #{workCenter},
+            transfer_work_center = #{transferWorkCenter},
+            product_number = #{productNumber},
+            mold_number = #{moldNumber},
+            factory = #{factory},
+            transfer_factory = #{transferFactory},
+            total_order_quantity = #{totalOrderQuantity},
+            unproduced_quantity = #{unproducedQuantity},
+            transfer_quantity = #{transferQuantity},
+            transfer_unit_price = #{transferUnitPrice},
+            transfer_amount = #{transferAmount},
+            remark = #{remark},
+            document_status = #{documentStatus},
+            approval_date = #{approvalDate},
+            approver = #{approver},
+            modifier = #{modifier},
+            modification_date = #{modificationDate},
+            color = #{color},
+        </trim>
+        where id = #{id}
+    </update>
+
+    <update id="updateProductionTaskTransfer" parameterType="ProductionTaskTransfer">
+        update production_task_transfer
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="productionPlanId != null">production_plan_id = #{productionPlanId},</if>
+            <if test="productionTaskDetailId != null">production_task_detail_id = #{productionTaskDetailId},</if>
+            <if test="approvalNumber != null">approval_number = #{approvalNumber},</if>
+            <if test="standardOrder != null">standard_order = #{standardOrder},</if>
+            <if test="productionOrder != null">production_order = #{productionOrder},</if>
+            <if test="materialId != null">material_id = #{materialId},</if>
+            <if test="materialCode != null">material_code = #{materialCode},</if>
+            <if test="materialType != null">material_type = #{materialType},</if>
+            <if test="bomRouteId != null">bom_route_id = #{bomRouteId},</if>
+            <if test="bomRouteName != null">bom_route_name = #{bomRouteName},</if>
+            <if test="splittingProcess != null">splitting_process = #{splittingProcess},</if>
+            <if test="materialDescription != null">material_description = #{materialDescription},</if>
+            <if test="workCenter != null">work_center = #{workCenter},</if>
+            <if test="transferWorkCenter != null">transfer_work_center = #{transferWorkCenter},</if>
+            <if test="productNumber != null">product_number = #{productNumber},</if>
+            <if test="moldNumber != null">mold_number = #{moldNumber},</if>
+            <if test="factory != null">factory = #{factory},</if>
+            <if test="transferFactory != null">transfer_factory = #{transferFactory},</if>
+            <if test="totalOrderQuantity != null">total_order_quantity = #{totalOrderQuantity},</if>
+            <if test="unproducedQuantity != null">unproduced_quantity = #{unproducedQuantity},</if>
+            <if test="transferQuantity != null">transfer_quantity = #{transferQuantity},</if>
+            <if test="transferUnitPrice != null">transfer_unit_price = #{transferUnitPrice},</if>
+            <if test="transferAmount != null">transfer_amount = #{transferAmount},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="documentStatus != null">document_status = #{documentStatus},</if>
+            <if test="approvalDate != null">approval_date = #{approvalDate},</if>
+            <if test="approver != null">approver = #{approver},</if>
+            <if test="creator != null">creator = #{creator},</if>
+            <if test="creationDate != null">creation_date = #{creationDate},</if>
+            <if test="modifier != null">modifier = #{modifier},</if>
+            <if test="modificationDate != null">modification_date = #{modificationDate},</if>
+            <if test="color != null">color = #{color},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteProductionTaskTransferById" parameterType="Long">
+        delete from production_task_transfer where id = #{id}
+    </delete>
+
+    <delete id="deleteProductionTaskTransferByIds" parameterType="String">
+        delete from production_task_transfer where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+    
+    <delete id="deleteProductionTaskTransferMaterialByProductionTaskTransferIds" parameterType="String">
+        delete from production_task_transfer_material where production_task_transfer_id in 
+        <foreach item="productionTaskTransferId" collection="array" open="(" separator="," close=")">
+            #{productionTaskTransferId}
+        </foreach>
+    </delete>
+
+    <delete id="deleteProductionTaskTransferMaterialByProductionTaskTransferId" parameterType="Long">
+        delete from production_task_transfer_material where production_task_transfer_id = #{productionTaskTransferId}
+    </delete>
+
+    <delete id="deleteProductionTaskTransferRouteByProductionTaskTransferId" parameterType="Long">
+        delete from production_task_transfer_route where production_task_transfer_id = #{productionTaskTransferId}
+    </delete>
+
+
+    <insert id="batchProductionTaskTransferMaterial">
+        insert into production_task_transfer_material( id, production_task_transfer_id, production_task_detail_id, production_plan_material_id, transfer_outbound_quantity, transfer_production_demand, production_demand, inventory_quantity, production_unit, production_order, product_number, material_id, material_code, material_description, unit_convert_rate, per_demand_quantity, work_center, factory, transfer_unit_price, transfer_amount, creator, creation_date, modifier, modification_date) values
+		<foreach item="item" index="index" collection="list" separator=",">
+            ( #{item.id}, #{item.productionTaskTransferId}, #{item.productionTaskDetailId}, #{item.productionPlanMaterialId}, #{item.transferOutboundQuantity}, #{item.transferProductionDemand}, #{item.productionDemand}, #{item.inventoryQuantity}, #{item.productionUnit}, #{item.productionOrder}, #{item.productNumber}, #{item.materialId}, #{item.materialCode}, #{item.materialDescription}, #{item.unitConvertRate},#{item.perDemandQuantity},#{item.workCenter}, #{item.factory}, #{item.transferUnitPrice}, #{item.transferAmount}, #{item.creator}, #{item.creationDate}, #{item.modifier}, #{item.modificationDate})
+        </foreach>
+    </insert>
+</mapper>

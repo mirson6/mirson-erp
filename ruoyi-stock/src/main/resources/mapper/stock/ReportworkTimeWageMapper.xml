@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.stock.mapper.ReportworkTimeWageMapper">
+    
+    <resultMap type="ReportworkTimeWage" id="ReportworkTimeWageResult">
+        <result property="id"    column="id"    />
+        <result property="reportworkNo"    column="reportwork_no"    />
+        <result property="standardOrder"    column="standard_order"    />
+        <result property="productionOrder"    column="production_order"    />
+        <result property="productionTaskDetailId"    column="production_task_detail_id"    />
+        <result property="factory"    column="factory"    />
+        <result property="workCenter"    column="work_center"    />
+        <result property="reportingDate"    column="reporting_date"    />
+        <result property="remarks"    column="remarks"    />
+        <result property="formStatus"    column="form_status"    />
+        <result property="approver"    column="approver"    />
+        <result property="approvalDate"    column="approval_date"    />
+        <result property="creator"    column="creator"    />
+        <result property="creationTime"    column="creation_time"    />
+        <result property="modifier"    column="modifier"    />
+        <result property="modificationTime"    column="modification_time"    />
+    </resultMap>
+
+    <resultMap id="ReportworkTimeWageReportworkTimeWageDetailsResult" type="ReportworkTimeWage" extends="ReportworkTimeWageResult">
+        <collection property="reportworkTimeWageDetailsList" notNullColumn="sub_id" javaType="java.util.List" resultMap="ReportworkTimeWageDetailsResult" />
+    </resultMap>
+
+    <resultMap type="ReportworkTimeWageDetails" id="ReportworkTimeWageDetailsResult">
+        <result property="id"    column="sub_id"    />
+        <result property="reportworkTimeWageId"    column="sub_reportwork_time_wage_id"    />
+        <result property="productionTaskDetailId"    column="sub_production_task_detail_id"    />
+        <result property="employeeId"    column="sub_employee_id"    />
+        <result property="employeeNo"    column="sub_employee_no"    />
+        <result property="employeeName"    column="sub_employee_name"    />
+        <result property="dailyWorkTime"    column="sub_daily_work_time"    />
+        <result property="dailyWorkOverTime"    column="sub_daily_work_over_time"    />
+        <result property="hourlyRate"    column="sub_hourly_rate"    />
+        <result property="moldChangeTimes"    column="sub_mold_change_times"    />
+        <result property="moldChangePrice"    column="sub_mold_change_price"    />
+        <result property="totalAmount"    column="sub_total_amount"    />
+        <result property="remarks"    column="sub_remarks"    />
+        <result property="documentStatus"    column="sub_document_status"    />
+        <result property="approvalDate"    column="sub_approval_date"    />
+        <result property="approver"    column="sub_approver"    />
+        <result property="creator"    column="sub_creator"    />
+        <result property="creationDate"    column="sub_creation_date"    />
+        <result property="modifier"    column="sub_modifier"    />
+        <result property="modificationDate"    column="sub_modification_date"    />
+    </resultMap>
+
+    <sql id="selectReportworkTimeWageVo">
+         select a.id, a.reportwork_no, a.standard_order, a.production_order, a.production_task_detail_id, a.factory, a.work_center, a.reporting_date, a.remarks, a.form_status, a.approver, a.approval_date, a.creator, a.creation_time, a.modifier, a.modification_time from reportwork_time_wage a
+    </sql>
+
+    <select id="selectReportworkTimeWageList" parameterType="ReportworkTimeWage"  resultMap="ReportworkTimeWageResult" >
+        <include refid="selectReportworkTimeWageVo"/>
+        <where>  
+            <if test="reportworkNo != null  and reportworkNo != ''"> and a.reportwork_no like concat('%', #{reportworkNo}, '%')</if>
+            <if test="standardOrder != null  and standardOrder != ''"> and a.standard_order = #{standardOrder}</if>
+            <if test="productionOrder != null  and productionOrder != ''"> and a.production_order = #{productionOrder}</if>
+            <if test="factory != null  and factory != ''"> and a.factory = #{factory}</if>
+            <if test="workCenter != null  and workCenter != ''"> and a.work_center = #{workCenter}</if>
+            <if test="params.beginReportingDate != null and params.beginReportingDate != '' and params.endReportingDate != null and params.endReportingDate != ''"> and a.reporting_date between #{params.beginReportingDate} and #{params.endReportingDate}</if>
+            <if test="remarks != null  and remarks != ''"> and a.remarks = #{remarks}</if>
+            <if test="formStatus != null  and formStatus != ''"> and a.form_status = #{formStatus}</if>
+            <if test="approver != null  and approver != ''"> and a.approver = #{approver}</if>
+            <if test="approvalDate != null "> and a.approval_date = #{approvalDate}</if>
+            <if test="creator != null  and creator != ''"> and a.creator = #{creator}</if>
+            <if test="creationTime != null "> and a.creation_time = #{creationTime}</if>
+            <if test="modifier != null  and modifier != ''"> and a.modifier = #{modifier}</if>
+            <if test="modificationTime != null "> and a.modification_time = #{modificationTime}</if>
+        </where>
+        order by a.id desc
+    </select>
+    
+    <select id="selectReportworkTimeWageById" parameterType="Long" resultMap="ReportworkTimeWageReportworkTimeWageDetailsResult">
+        select a.id, a.reportwork_no, a.standard_order, a.production_order, a.production_task_detail_id, a.factory, a.work_center, a.reporting_date, a.remarks, a.form_status, a.approver, a.approval_date, a.creator, a.creation_time, a.modifier, a.modification_time,
+ b.id as sub_id, b.reportwork_time_wage_id as sub_reportwork_time_wage_id, b.production_task_detail_id as sub_production_task_detail_id, b.employee_id as sub_employee_id, b.employee_no as sub_employee_no, b.employee_name as sub_employee_name, b.daily_work_time as sub_daily_work_time, b.daily_work_over_time as sub_daily_work_over_time, b.hourly_rate as sub_hourly_rate, b.mold_change_times as sub_mold_change_times, b.mold_change_price as sub_mold_change_price, b.total_amount as sub_total_amount, b.remarks as sub_remarks, b.document_status as sub_document_status, b.approval_date as sub_approval_date, b.approver as sub_approver, b.creator as sub_creator, b.creation_date as sub_creation_date, b.modifier as sub_modifier, b.modification_date as sub_modification_date
+        from reportwork_time_wage a
+        left join reportwork_time_wage_details b on b.reportwork_time_wage_id = a.id
+        where a.id = #{id}
+    </select>
+        
+    <insert id="insertReportworkTimeWage" parameterType="ReportworkTimeWage" useGeneratedKeys="true" keyProperty="id">
+        insert into reportwork_time_wage
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="reportworkNo != null">reportwork_no,</if>
+            <if test="standardOrder != null">standard_order,</if>
+            <if test="productionOrder != null">production_order,</if>
+            <if test="productionTaskDetailId != null">production_task_detail_id,</if>
+            <if test="factory != null">factory,</if>
+            <if test="workCenter != null">work_center,</if>
+            <if test="reportingDate != null">reporting_date,</if>
+            <if test="remarks != null">remarks,</if>
+            <if test="formStatus != null">form_status,</if>
+            <if test="approver != null">approver,</if>
+            <if test="approvalDate != null">approval_date,</if>
+            <if test="creator != null">creator,</if>
+            <if test="creationTime != null">creation_time,</if>
+            <if test="modifier != null">modifier,</if>
+            <if test="modificationTime != null">modification_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="reportworkNo != null">#{reportworkNo},</if>
+            <if test="standardOrder != null">#{standardOrder},</if>
+            <if test="productionOrder != null">#{productionOrder},</if>
+            <if test="productionTaskDetailId != null">#{productionTaskDetailId},</if>
+            <if test="factory != null">#{factory},</if>
+            <if test="workCenter != null">#{workCenter},</if>
+            <if test="reportingDate != null">#{reportingDate},</if>
+            <if test="remarks != null">#{remarks},</if>
+            <if test="formStatus != null">#{formStatus},</if>
+            <if test="approver != null">#{approver},</if>
+            <if test="approvalDate != null">#{approvalDate},</if>
+            <if test="creator != null">#{creator},</if>
+            <if test="creationTime != null">#{creationTime},</if>
+            <if test="modifier != null">#{modifier},</if>
+            <if test="modificationTime != null">#{modificationTime},</if>
+         </trim>
+    </insert>
+
+
+    <update id="updateReportworkTimeWageWithoutNullCheck" parameterType="ReportworkTimeWage">
+        update reportwork_time_wage
+        <trim prefix="SET" suffixOverrides=",">
+                reportwork_no = #{reportworkNo},
+                standard_order = #{standardOrder},
+                production_order = #{productionOrder},
+                production_task_detail_id = #{productionTaskDetailId},
+                factory = #{factory},
+                work_center = #{workCenter},
+                reporting_date = #{reportingDate},
+                remarks = #{remarks},
+                form_status = #{formStatus},
+                approver = #{approver},
+                approval_date = #{approvalDate},
+                modifier = #{modifier},
+                modification_time = #{modificationTime},
+        </trim>
+        where id = #{id}
+    </update>
+
+    <update id="updateReportworkTimeWage" parameterType="ReportworkTimeWage">
+        update reportwork_time_wage
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="reportworkNo != null">reportwork_no = #{reportworkNo},</if>
+            <if test="standardOrder != null">standard_order = #{standardOrder},</if>
+            <if test="productionOrder != null">production_order = #{productionOrder},</if>
+            <if test="productionTaskDetailId != null">production_task_detail_id = #{productionTaskDetailId},</if>
+            <if test="factory != null">factory = #{factory},</if>
+            <if test="workCenter != null">work_center = #{workCenter},</if>
+            <if test="reportingDate != null">reporting_date = #{reportingDate},</if>
+            <if test="remarks != null">remarks = #{remarks},</if>
+            <if test="formStatus != null">form_status = #{formStatus},</if>
+            <if test="approver != null">approver = #{approver},</if>
+            <if test="approvalDate != null">approval_date = #{approvalDate},</if>
+            <if test="creator != null">creator = #{creator},</if>
+            <if test="creationTime != null">creation_time = #{creationTime},</if>
+            <if test="modifier != null">modifier = #{modifier},</if>
+            <if test="modificationTime != null">modification_time = #{modificationTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteReportworkTimeWageById" parameterType="Long">
+        delete from reportwork_time_wage where id = #{id}
+    </delete>
+
+    <delete id="deleteReportworkTimeWageByIds" parameterType="String">
+        delete from reportwork_time_wage where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+    
+    <delete id="deleteReportworkTimeWageDetailsByReportworkTimeWageIds" parameterType="String">
+        delete from reportwork_time_wage_details where reportwork_time_wage_id in 
+        <foreach item="reportworkTimeWageId" collection="array" open="(" separator="," close=")">
+            #{reportworkTimeWageId}
+        </foreach>
+    </delete>
+
+    <delete id="deleteReportworkTimeWageDetailsByReportworkTimeWageId" parameterType="Long">
+        delete from reportwork_time_wage_details where reportwork_time_wage_id = #{reportworkTimeWageId}
+    </delete>
+
+    <insert id="batchReportworkTimeWageDetails">
+        insert into reportwork_time_wage_details( id, reportwork_time_wage_id, production_task_detail_id, employee_id, employee_no, employee_name, daily_work_time, daily_work_over_time, hourly_rate, mold_change_times, mold_change_price, total_amount, remarks, document_status, approval_date, approver, creator, creation_date, modifier, modification_date) values
+		<foreach item="item" index="index" collection="list" separator=",">
+            ( #{item.id}, #{item.reportworkTimeWageId}, #{item.productionTaskDetailId}, #{item.employeeId}, #{item.employeeNo}, #{item.employeeName}, #{item.dailyWorkTime}, #{item.dailyWorkOverTime}, #{item.hourlyRate}, #{item.moldChangeTimes}, #{item.moldChangePrice}, #{item.totalAmount}, #{item.remarks}, #{item.documentStatus}, #{item.approvalDate}, #{item.approver}, #{item.creator}, #{item.creationDate}, #{item.modifier}, #{item.modificationDate})
+        </foreach>
+    </insert>
+</mapper>

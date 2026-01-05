@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.stock.mapper.PrintTemplateMapper">
+
+    <resultMap type="PrintTemplate" id="PrintTemplateResult">
+        <result property="id"    column="id"    />
+        <result property="templateName"    column="template_name"    />
+        <result property="templateType"    column="template_type"    />
+        <result property="templateWidth"    column="template_width"    />
+        <result property="templateHeight"    column="template_height"    />
+        <result property="templatePaperWidth"    column="template_paper_width"    />
+        <result property="templateContent"    column="template_content"    />
+        <result property="templatePaperHeight"    column="template_paper_height"    />
+        <result property="bizCode"    column="biz_code"    />
+        <result property="remarks"    column="remarks"    />
+        <result property="creator"    column="creator"    />
+        <result property="creationTime"    column="creation_time"    />
+        <result property="modifier"    column="modifier"    />
+        <result property="modificationTime"    column="modification_time"    />
+    </resultMap>
+
+    <sql id="selectPrintTemplateVo">
+        select a.id, a.template_name, a.template_type, a.template_width, a.template_height, a.template_paper_width, a.template_content, a.template_paper_height, a.biz_code, a.remarks, a.creator, a.creation_time, a.modifier, a.modification_time from print_template a
+    </sql>
+
+    <select id="selectPrintTemplateList" parameterType="PrintTemplate"  resultMap="PrintTemplateResult" >
+        <include refid="selectPrintTemplateVo"/>
+        <where>
+            <if test="templateName != null  and templateName != ''"> and a.template_name like concat('%', #{templateName}, '%')</if>
+            <if test="templateType != null  and templateType != ''"> and a.template_type = #{templateType}</if>
+            <if test="templateWidth != null  and templateWidth != ''"> and a.template_width = #{templateWidth}</if>
+            <if test="templateHeight != null  and templateHeight != ''"> and a.template_height = #{templateHeight}</if>
+            <if test="templatePaperWidth != null  and templatePaperWidth != ''"> and a.template_paper_width = #{templatePaperWidth}</if>
+            <if test="templatePaperHeight != null  and templatePaperHeight != ''"> and a.template_paper_height = #{templatePaperHeight}</if>
+            <if test="remarks != null  and remarks != ''"> and a.remarks like concat('%', #{remarks}, '%')</if>
+            <if test="params.beginModificationTime != null and params.beginModificationTime != '' and params.endModificationTime != null and params.endModificationTime != ''"> and a.modification_time between #{params.beginModificationTime} and #{params.endModificationTime}</if>
+        </where>
+        order by a.id desc
+    </select>
+
+    <select id="selectPrintTemplateById" parameterType="Long" resultMap="PrintTemplateResult">
+        <include refid="selectPrintTemplateVo"/>
+        where id = #{id}
+    </select>
+
+    <select id="selectPrintTemplateByType" parameterType="String" resultMap="PrintTemplateResult">
+        <include refid="selectPrintTemplateVo"/>
+        where template_type = #{templateType}
+        limit 1
+    </select>
+
+    <insert id="insertPrintTemplate" parameterType="PrintTemplate" useGeneratedKeys="true" keyProperty="id">
+        insert into print_template
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="templateName != null">template_name,</if>
+            <if test="templateType != null">template_type,</if>
+            <if test="templateWidth != null">template_width,</if>
+            <if test="templateHeight != null">template_height,</if>
+            <if test="templatePaperWidth != null">template_paper_width,</if>
+            <if test="templateContent != null">template_content,</if>
+            <if test="templatePaperHeight != null">template_paper_height,</if>
+            <if test="bizCode != null">biz_code,</if>
+            <if test="remarks != null">remarks,</if>
+            <if test="creator != null">creator,</if>
+            <if test="creationTime != null">creation_time,</if>
+            <if test="modifier != null">modifier,</if>
+            <if test="modificationTime != null">modification_time,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="templateName != null">#{templateName},</if>
+            <if test="templateType != null">#{templateType},</if>
+            <if test="templateWidth != null">#{templateWidth},</if>
+            <if test="templateHeight != null">#{templateHeight},</if>
+            <if test="templatePaperWidth != null">#{templatePaperWidth},</if>
+            <if test="templateContent != null">#{templateContent},</if>
+            <if test="templatePaperHeight != null">#{templatePaperHeight},</if>
+            <if test="bizCode != null">#{bizCode},</if>
+            <if test="remarks != null">#{remarks},</if>
+            <if test="creator != null">#{creator},</if>
+            <if test="creationTime != null">#{creationTime},</if>
+            <if test="modifier != null">#{modifier},</if>
+            <if test="modificationTime != null">#{modificationTime},</if>
+        </trim>
+    </insert>
+
+
+    <update id="updatePrintTemplateWithoutNullCheck" parameterType="PrintTemplate">
+        update print_template
+        <trim prefix="SET" suffixOverrides=",">
+            template_name = #{templateName},
+            template_type = #{templateType},
+            template_width = #{templateWidth},
+            template_height = #{templateHeight},
+            template_paper_width = #{templatePaperWidth},
+            template_content = #{templateContent},
+            template_paper_height = #{templatePaperHeight},
+            biz_code = #{bizCode},
+            remarks = #{remarks},
+            modifier = #{modifier},
+            modification_time = #{modificationTime},
+        </trim>
+        where id = #{id}
+    </update>
+
+    <update id="updatePrintTemplate" parameterType="PrintTemplate">
+        update print_template
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="templateName != null">template_name = #{templateName},</if>
+            <if test="templateType != null">template_type = #{templateType},</if>
+            <if test="templateWidth != null">template_width = #{templateWidth},</if>
+            <if test="templateHeight != null">template_height = #{templateHeight},</if>
+            <if test="templatePaperWidth != null">template_paper_width = #{templatePaperWidth},</if>
+            <if test="templateContent != null">template_content = #{templateContent},</if>
+            <if test="templatePaperHeight != null">template_paper_height = #{templatePaperHeight},</if>
+            <if test="bizCode != null">biz_code = #{bizCode},</if>
+            <if test="remarks != null">remarks = #{remarks},</if>
+            <if test="creator != null">creator = #{creator},</if>
+            <if test="creationTime != null">creation_time = #{creationTime},</if>
+            <if test="modifier != null">modifier = #{modifier},</if>
+            <if test="modificationTime != null">modification_time = #{modificationTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deletePrintTemplateById" parameterType="Long">
+        delete from print_template where id = #{id}
+    </delete>
+
+    <delete id="deletePrintTemplateByIds" parameterType="String">
+        delete from print_template where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.stock.mapper.AssetManagementInventoryMapper">
+    
+    <resultMap type="AssetManagementInventory" id="AssetManagementInventoryResult">
+        <result property="id"    column="id"    />
+        <result property="branchFactory"    column="branch_factory"    />
+        <result property="warehouseType"    column="warehouse_type"    />
+        <result property="warehouseCode"    column="warehouse_code"    />
+        <result property="warehouseName"    column="warehouse_name"    />
+        <result property="assetId"    column="asset_id"    />
+        <result property="assetCode"    column="asset_code"    />
+        <result property="assetName"    column="asset_name"    />
+        <result property="oldAssetCode"    column="old_asset_code"    />
+        <result property="assetImagePath"    column="asset_image_path"    />
+        <result property="unit"    column="unit"    />
+        <result property="inventoryQuantity"    column="inventory_quantity"    />
+        <result property="totalInboundQuantity"    column="total_inbound_quantity"    />
+        <result property="totalOutboundQuantity"    column="total_outbound_quantity"    />
+        <result property="assetType"    column="asset_type"    />
+        <result property="remark"    column="remark"    />
+        <result property="formStatus"    column="form_status"    />
+        <result property="approver"    column="approver"    />
+        <result property="approvalDate"    column="approval_date"    />
+        <result property="creator"    column="creator"    />
+        <result property="creationTime"    column="creation_time"    />
+        <result property="modifier"    column="modifier"    />
+        <result property="modificationTime"    column="modification_time"    />
+    </resultMap>
+
+    <sql id="selectAssetManagementInventoryVo">
+         select a.id, a.branch_factory, a.warehouse_type, a.warehouse_code, a.warehouse_name, a.asset_id, a.asset_code, a.asset_name, a.old_asset_code, a.asset_image_path, a.unit, a.inventory_quantity, a.total_inbound_quantity, a.total_outbound_quantity, a.asset_type, a.remark, a.form_status, a.approver, a.approval_date, a.creator, a.creation_time, a.modifier, a.modification_time from asset_management_inventory a
+    </sql>
+
+    <select id="selectAssetManagementInventoryList" parameterType="AssetManagementInventory"  resultMap="AssetManagementInventoryResult" >
+        <include refid="selectAssetManagementInventoryVo"/>
+        <where>  
+            <if test="warehouseCode != null  and warehouseCode != ''"> and a.warehouse_code like concat('%', #{warehouseCode}, '%')</if>
+            <if test="warehouseName != null  and warehouseName != ''"> and a.warehouse_name like concat('%', #{warehouseName}, '%')</if>
+            <if test="assetId != null "> and a.asset_id = #{assetId}</if>
+            <if test="assetCode != null  and assetCode != ''"> and a.asset_code like concat('%', #{assetCode}, '%')</if>
+            <if test="assetName != null  and assetName != ''"> and a.asset_name like concat('%', #{assetName}, '%')</if>
+            <if test="oldAssetCode != null  and oldAssetCode != ''"> and a.old_asset_code like concat('%', #{oldAssetCode}, '%')</if>
+            <if test="params.hasInventory != null and params.hasInventory == 'has'"> <![CDATA[ and a.inventory_quantity > 0 ]]></if>
+            <if test="params.hasInventory != null and params.hasInventory == 'no'"> and (a.inventory_quantity is null or a.inventory_quantity= 0) </if>
+        </where>
+        order by a.id desc
+    </select>
+    
+    <select id="selectAssetManagementInventoryById" parameterType="Long" resultMap="AssetManagementInventoryResult">
+        <include refid="selectAssetManagementInventoryVo"/>
+        where id = #{id}
+    </select>
+
+    <select id="selectAssetManagementInventoryByAsset" resultMap="AssetManagementInventoryResult">
+        <include refid="selectAssetManagementInventoryVo"/>
+        where asset_id = #{assetId}
+        and warehouse_code = #{warehouseCode}
+    </select>
+
+
+    <insert id="insertAssetManagementInventory" parameterType="AssetManagementInventory" useGeneratedKeys="true" keyProperty="id">
+        insert into asset_management_inventory
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="branchFactory != null">branch_factory,</if>
+            <if test="warehouseType != null">warehouse_type,</if>
+            <if test="warehouseCode != null">warehouse_code,</if>
+            <if test="warehouseName != null">warehouse_name,</if>
+            <if test="assetId != null">asset_id,</if>
+            <if test="assetCode != null">asset_code,</if>
+            <if test="assetName != null">asset_name,</if>
+            <if test="oldAssetCode != null">old_asset_code,</if>
+            <if test="assetImagePath != null">asset_image_path,</if>
+            <if test="unit != null">unit,</if>
+            <if test="inventoryQuantity != null">inventory_quantity,</if>
+            <if test="totalInboundQuantity != null">total_inbound_quantity,</if>
+            <if test="totalOutboundQuantity != null">total_outbound_quantity,</if>
+            <if test="assetType != null">asset_type,</if>
+            <if test="remark != null">remark,</if>
+            <if test="formStatus != null">form_status,</if>
+            <if test="approver != null">approver,</if>
+            <if test="approvalDate != null">approval_date,</if>
+            <if test="creator != null">creator,</if>
+            <if test="creationTime != null">creation_time,</if>
+            <if test="modifier != null">modifier,</if>
+            <if test="modificationTime != null">modification_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="branchFactory != null">#{branchFactory},</if>
+            <if test="warehouseType != null">#{warehouseType},</if>
+            <if test="warehouseCode != null">#{warehouseCode},</if>
+            <if test="warehouseName != null">#{warehouseName},</if>
+            <if test="assetId != null">#{assetId},</if>
+            <if test="assetCode != null">#{assetCode},</if>
+            <if test="assetName != null">#{assetName},</if>
+            <if test="oldAssetCode != null">#{oldAssetCode},</if>
+            <if test="assetImagePath != null">#{assetImagePath},</if>
+            <if test="unit != null">#{unit},</if>
+            <if test="inventoryQuantity != null">#{inventoryQuantity},</if>
+            <if test="totalInboundQuantity != null">#{totalInboundQuantity},</if>
+            <if test="totalOutboundQuantity != null">#{totalOutboundQuantity},</if>
+            <if test="assetType != null">#{assetType},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="formStatus != null">#{formStatus},</if>
+            <if test="approver != null">#{approver},</if>
+            <if test="approvalDate != null">#{approvalDate},</if>
+            <if test="creator != null">#{creator},</if>
+            <if test="creationTime != null">#{creationTime},</if>
+            <if test="modifier != null">#{modifier},</if>
+            <if test="modificationTime != null">#{modificationTime},</if>
+         </trim>
+    </insert>
+
+
+    <update id="updateAssetManagementInventoryWithoutNullCheck" parameterType="AssetManagementInventory">
+        update asset_management_inventory
+        <trim prefix="SET" suffixOverrides=",">
+            branch_factory = #{branchFactory},
+            warehouse_type = #{warehouseType},
+            warehouse_code = #{warehouseCode},
+            warehouse_name = #{warehouseName},
+            asset_id = #{assetId},
+            asset_code = #{assetCode},
+            asset_name = #{assetName},
+            old_asset_code = #{oldAssetCode},
+            asset_image_path = #{assetImagePath},
+            unit = #{unit},
+            inventory_quantity = #{inventoryQuantity},
+            total_inbound_quantity = #{totalInboundQuantity},
+            total_outbound_quantity = #{totalOutboundQuantity},
+            asset_type = #{assetType},
+            remark = #{remark},
+            form_status = #{formStatus},
+            approver = #{approver},
+            approval_date = #{approvalDate},
+            modifier = #{modifier},
+            modification_time = #{modificationTime},
+        </trim>
+        where id = #{id}
+    </update>
+
+    <update id="updateAssetManagementInventory" parameterType="AssetManagementInventory">
+        update asset_management_inventory
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="branchFactory != null">branch_factory = #{branchFactory},</if>
+            <if test="warehouseType != null">warehouse_type = #{warehouseType},</if>
+            <if test="warehouseCode != null">warehouse_code = #{warehouseCode},</if>
+            <if test="warehouseName != null">warehouse_name = #{warehouseName},</if>
+            <if test="assetId != null">asset_id = #{assetId},</if>
+            <if test="assetCode != null">asset_code = #{assetCode},</if>
+            <if test="assetName != null">asset_name = #{assetName},</if>
+            <if test="oldAssetCode != null">old_asset_code = #{oldAssetCode},</if>
+            <if test="assetImagePath != null">asset_image_path = #{assetImagePath},</if>
+            <if test="unit != null">unit = #{unit},</if>
+            <if test="inventoryQuantity != null">inventory_quantity = #{inventoryQuantity},</if>
+            <if test="totalInboundQuantity != null">total_inbound_quantity = #{totalInboundQuantity},</if>
+            <if test="totalOutboundQuantity != null">total_outbound_quantity = #{totalOutboundQuantity},</if>
+            <if test="assetType != null">asset_type = #{assetType},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="formStatus != null">form_status = #{formStatus},</if>
+            <if test="approver != null">approver = #{approver},</if>
+            <if test="approvalDate != null">approval_date = #{approvalDate},</if>
+            <if test="creator != null">creator = #{creator},</if>
+            <if test="creationTime != null">creation_time = #{creationTime},</if>
+            <if test="modifier != null">modifier = #{modifier},</if>
+            <if test="modificationTime != null">modification_time = #{modificationTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteAssetManagementInventoryById" parameterType="Long">
+        delete from asset_management_inventory where id = #{id}
+    </delete>
+
+    <delete id="deleteAssetManagementInventoryByIds" parameterType="String">
+        delete from asset_management_inventory where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

@@ -1,0 +1,420 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.stock.mapper.SalesAndPackagingMapper">
+    
+    <resultMap type="SalesAndPackaging" id="SalesAndPackagingResult">
+        <result property="id"    column="id"    />
+        <result property="foreignTradeNumber"    column="foreign_trade_number"    />
+        <result property="foreignTradeName"    column="foreign_trade_name"    />
+        <result property="customerNumber"    column="customer_number"    />
+        <result property="customerName"    column="customer_name"    />
+        <result property="salesNumber"    column="sales_number"    />
+        <result property="customerItemNumber"    column="customer_item_number"    />
+        <result property="customerColor"    column="customer_color"    />
+        <result property="basicQuantity"    column="basic_quantity"    />
+        <result property="accessoryQuantity"    column="accessory_quantity"    />
+        <result property="unitBasicNumber"    column="unit_basic_number"    />
+        <result property="sizeBookId"    column="size_book_id"    />
+        <result property="sizeBookNumber"    column="size_book_number"    />
+        <result property="cubicFeet"    column="cubic_feet"    />
+        <result property="productNumber"    column="product_number"    />
+        <result property="innerBoxBranches"    column="inner_box_branches"    />
+        <result property="boxesPerInnerBox"    column="boxes_per_inner_box"    />
+        <result property="outerBoxBranches"    column="outer_box_branches"    />
+        <result property="materialCode"    column="material_code"    />
+        <result property="unit"    column="unit"    />
+        <result property="currency"    column="currency"    />
+        <result property="conversionRate"    column="conversion_rate"    />
+        <result property="miscellaneousPackaging"    column="miscellaneous_packaging"    />
+        <result property="remark"    column="remark"    />
+        <result property="formStatus"    column="form_status"    />
+        <result property="approvalDate"    column="approval_date"    />
+        <result property="approver"    column="approver"    />
+        <result property="creator"    column="creator"    />
+        <result property="creationDate"    column="creation_date"    />
+        <result property="modifier"    column="modifier"    />
+        <result property="modificationDate"    column="modification_date"    />
+        <result property="materialImagePath"    column="material_image_path"    />
+        <result property="englishDescription"    column="english_description"    />
+        <result property="labelInstructions"    column="label_instructions"    />
+    </resultMap>
+
+    <resultMap id="SalesAndPackagingSalesPackagingProductRelationResult" type="SalesAndPackaging" extends="SalesAndPackagingResult">
+        <collection property="salesPackagingProductRelationList" notNullColumn="sub_id" javaType="java.util.List" resultMap="SalesPackagingProductRelationResult" />
+        <collection property="salesPackagingMaterialRelationList"  javaType="java.util.List" resultMap="SalesPackagingMaterialResult" />
+    </resultMap>
+
+    <resultMap type="SalesPackagingMaterial" id="SalesPackagingMaterialResult">
+        <result property="id"    column="mat_sub_id"    />
+        <result property="salesPackagingId"    column="mat_sub_sales_packaging_id"    />
+        <result property="packagingMaterialId"    column="mat_sub_packaging_material_id"    />
+        <result property="packagingCode"    column="mat_sub_packaging_code"    />
+        <result property="boxCode"    column="mat_sub_box_code"    />
+        <result property="basicQuantity"    column="mat_sub_basic_quantity"    />
+        <result property="name"    column="mat_sub_name"    />
+        <result property="height"    column="mat_sub_height"    />
+        <result property="width"    column="mat_sub_width"    />
+        <result property="length"    column="mat_sub_length"    />
+        <result property="lengthUnit"    column="mat_sub_length_unit"    />
+        <result property="grossWeightP"    column="mat_sub_gross_weight_p"    />
+        <result property="netWeightP"    column="mat_sub_net_weight_p"    />
+        <result property="nameCode"    column="mat_sub_name_code"    />
+        <result property="boxColor"    column="mat_sub_box_color"    />
+        <result property="specification"    column="mat_sub_specification"    />
+        <result property="accessoryQuantity"    column="mat_sub_accessory_quantity"    />
+        <result property="remark"    column="mat_sub_remark"    />
+        <result property="creator"    column="mat_sub_creator"    />
+        <result property="creationDate"    column="mat_sub_creation_date"    />
+        <result property="modifier"    column="mat_sub_modifier"    />
+        <result property="modificationDate"    column="mat_sub_modification_date"    />
+    </resultMap>
+
+    <resultMap type="SalesPackagingProductRelation" id="SalesPackagingProductRelationResult">
+        <result property="id"    column="sub_id"    />
+        <result property="salesPackagingId"    column="sub_sales_packaging_id"    />
+        <result property="materialMainId"    column="sub_material_main_id"    />
+        <result property="materialCode"    column="sub_material_code"    />
+        <result property="oldProductNo"    column="sub_old_product_no"    />
+        <result property="materialName"    column="sub_material_name"    />
+        <result property="productColorNumber"    column="sub_product_color_number"    />
+        <result property="materialImagePath"    column="sub_material_image_path"    />
+        <result property="basicUnit"    column="sub_basic_unit"    />
+        <result property="productionUnit"    column="sub_production_unit"    />
+        <result property="salesColor"    column="sub_sales_color"    />
+        <result property="productNumber"    column="sub_product_number"    />
+        <result property="salesNumber"    column="sub_sales_number"    />
+        <result property="quantity"    column="sub_quantity"    />
+        <result property="branchFactory"    column="sub_branch_factory"    />
+        <result property="creator"    column="sub_creator"    />
+        <result property="creationDate"    column="sub_creation_date"    />
+        <result property="modifier"    column="sub_modifier"    />
+        <result property="modificationDate"    column="sub_modification_date"    />
+    </resultMap>
+
+    <sql id="selectSalesAndPackagingVo">
+        select a.id, a.foreign_trade_number, a.foreign_trade_name, a.customer_number, a.customer_name, a.sales_number,  a.customer_item_number, a.customer_color, a.basic_quantity, a.accessory_quantity, a.unit_basic_number, a.size_book_id, a.size_book_number, a.cubic_feet, a.product_number, a.inner_box_branches, a.boxes_per_inner_box, a.outer_box_branches, a.material_code, a.unit, a.currency, a.conversion_rate, a.miscellaneous_packaging, a.remark, a.form_status, a.approval_date, a.approver, a.creator, a.creation_date, a.modifier, a.modification_date, a.material_image_path,  a.english_description, a.label_instructions  from sales_and_packaging a
+    </sql>
+
+    <select id="selectSalesAndPackagingList" parameterType="SalesAndPackaging" resultMap="SalesAndPackagingResult">
+        <include refid="selectSalesAndPackagingVo"/>
+        <where>  
+            <if test="foreignTradeNumber != null  and foreignTradeNumber != ''"> and a.foreign_trade_number like concat('%', #{foreignTradeNumber}, '%')</if>
+            <if test="foreignTradeName != null  and foreignTradeName != ''"> and a.foreign_trade_name like concat('%', #{foreignTradeName}, '%')</if>
+            <if test="customerNumber != null  and customerNumber != ''"> and a.customer_number like concat('%', #{customerNumber}, '%')</if>
+            <if test="customerName != null  and customerName != ''"> and a.customer_name like concat('%', #{customerName}, '%')</if>
+            <if test="salesNumber != null  and salesNumber != ''"> and a.sales_number like concat('%', #{salesNumber}, '%')</if>
+            <if test="customerItemNumber != null  and customerItemNumber != ''"> and a.customer_item_number = #{customerItemNumber}</if>
+            <if test="customerColor != null  and customerColor != ''"> and a.customer_color = #{customerColor}</if>
+            <if test="basicQuantity != null "> and a.basic_quantity = #{basicQuantity}</if>
+            <if test="accessoryQuantity != null "> and a.accessory_quantity = #{accessoryQuantity}</if>
+            <if test="unitBasicNumber != null "> and a.unit_basic_number = #{unitBasicNumber}</if>
+            <if test="sizeBookId != null "> and a.size_book_id = #{sizeBookId}</if>
+            <if test="sizeBookNumber != null  and sizeBookNumber != ''"> and a.size_book_number = #{sizeBookNumber}</if>
+            <if test="cubicFeet != null "> and a.cubic_feet = #{cubicFeet}</if>
+            <if test="productNumber != null  and productNumber != ''"> and a.product_number like concat(#{productNumber}, '%') </if>
+            <if test="innerBoxBranches != null "> and a.inner_box_branches = #{innerBoxBranches}</if>
+            <if test="boxesPerInnerBox != null "> and a.boxes_per_inner_box = #{boxesPerInnerBox}</if>
+            <if test="outerBoxBranches != null "> and a.outer_box_branches = #{outerBoxBranches}</if>
+            <if test="materialCode != null  and materialCode != ''"> and a.material_code = #{materialCode}</if>
+            <if test="unit != null  and unit != ''"> and a.unit = #{unit}</if>
+            <if test="currency != null  and currency != ''"> and a.currency = #{currency}</if>
+            <if test="conversionRate != null "> and a.conversion_rate = #{conversionRate}</if>
+            <if test="miscellaneousPackaging != null "> and a.miscellaneous_packaging = #{miscellaneousPackaging}</if>
+            <if test="formStatus != null  and formStatus != ''"> and a.form_status = #{formStatus}</if>
+            <if test="approvalDate != null "> and a.approval_date = #{approvalDate}</if>
+            <if test="approver != null  and approver != ''"> and a.approver = #{approver}</if>
+            <if test="creator != null  and creator != ''"> and a.creator = #{creator}</if>
+            <if test="creationDate != null "> and a.creation_date = #{creationDate}</if>
+            <if test="modifier != null  and modifier != ''"> and a.modifier = #{modifier}</if>
+            <if test="modificationDate != null "> and a.modification_date = #{modificationDate}</if>
+            <if test="materialImagePath != null  and materialImagePath != ''"> and a.material_image_path = #{materialImagePath}</if>
+            <if test="params.materialCode != null  and params.materialCode != ''">
+                and exists (select 1 from sales_packaging_product_relation d where d.sales_packaging_id = a.id and d.material_code like concat(#{params.materialCode}, '%'))
+            </if>
+            <if test="params.oldProductNo != null  and params.oldProductNo != ''">
+                and exists (select 1 from sales_packaging_product_relation d where d.sales_packaging_id = a.id and d.old_product_no like concat(#{params.oldProductNo}, '%'))
+            </if>
+        </where>
+        order by a.id desc
+    </select>
+
+    <select id="selectSalesAndPackagingByMaterialCode"  resultMap="SalesAndPackagingResult">
+        <include refid="selectSalesAndPackagingVo"/>
+        where a.material_code = #{materialCode}
+        limit 1
+    </select>
+
+    <select id="selectSalesAndPackagingBySalesNumber"  resultMap="SalesAndPackagingResult">
+        <include refid="selectSalesAndPackagingVo"/>
+        where a.sales_number = #{salesNumber}
+        limit 1
+    </select>
+
+
+    <sql id="selectSalesAndPackagingSql" >
+        select a.id, a.foreign_trade_number, a.foreign_trade_name, a.customer_number, a.customer_item_number, a.customer_color, a.customer_name, a.sales_number, a.basic_quantity, a.material_code, a.accessory_quantity, a.unit_basic_number, a.size_book_id, a.size_book_number, a.cubic_feet, a.product_number, a.inner_box_branches, a.boxes_per_inner_box, a.outer_box_branches, a.unit, a.currency, a.conversion_rate, a.miscellaneous_packaging, a.remark, a.form_status, a.approval_date, a.approver, a.creator, a.creation_date, a.modifier, a.modification_date,a.material_image_path,a.english_description, a.label_instructions,
+               b.id as sub_id, b.sales_packaging_id as sub_sales_packaging_id, b.old_product_no as sub_old_product_no, b.material_main_id as sub_material_main_id, b.material_code as sub_material_code, b.material_name as sub_material_name, b.product_color_number as sub_product_color_number, b.material_image_path as sub_material_image_path, b.basic_unit as sub_basic_unit, b.production_unit as sub_production_unit, b.sales_color as sub_sales_color, b.product_number as sub_product_number, b.sales_number as sub_sales_number, b.quantity as sub_quantity, b.branch_factory as sub_branch_factory, b.creator as sub_creator, b.creation_date as sub_creation_date, b.modifier as sub_modifier, b.modification_date as sub_modification_date,
+               c.id as mat_sub_id, c.sales_packaging_id as mat_sub_sales_packaging_id, c.packaging_material_id as mat_sub_packaging_material_id, c.packaging_code as mat_sub_packaging_code, c.box_code as mat_sub_box_code, c.basic_quantity as mat_sub_basic_quantity, c.name as mat_sub_name, c.name_code as mat_sub_name_code, c.box_color as mat_sub_box_color, c.specification as mat_sub_specification, c.accessory_quantity as mat_sub_accessory_quantity, c.remark as mat_sub_remark, c.creator as mat_sub_creator, c.creation_date as mat_sub_creation_date, c.modifier as mat_sub_modifier, c.modification_date as mat_sub_modification_date
+        from sales_and_packaging a
+                 left join sales_packaging_product_relation b on b.sales_packaging_id = a.id
+                 left join sales_packaging_material c on c.sales_packaging_id = a.id
+    </sql>
+    <select id="selectSalesAndPackagingById" parameterType="Integer" resultMap="SalesAndPackagingSalesPackagingProductRelationResult">
+        <include refid="selectSalesAndPackagingSql"/>
+        where a.id = #{id}
+    </select>
+
+    <select id="selectSalesAndPackagingIds" resultMap="SalesAndPackagingResult">
+        <include refid="selectSalesAndPackagingVo"/>
+    </select>
+
+
+    <select id="selectSalesPackagingProductRelationBySalesNumber" parameterType="java.util.List" resultMap="SalesAndPackagingSalesPackagingProductRelationResult">
+        <include refid="selectSalesAndPackagingSql"/>
+        where a.sales_number in
+        <foreach item="salesNumber" collection="list" open="(" separator="," close=")">
+            #{salesNumber}
+        </foreach>
+    </select>
+
+    <insert id="insertSalesAndPackaging" parameterType="SalesAndPackaging" useGeneratedKeys="true" keyProperty="id">
+        insert into sales_and_packaging
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="foreignTradeNumber != null and foreignTradeNumber != ''">foreign_trade_number,</if>
+            <if test="foreignTradeName != null">foreign_trade_name,</if>
+            <if test="customerNumber != null and customerNumber != ''">customer_number,</if>
+            <if test="customerName != null">customer_name,</if>
+            <if test="salesNumber != null">sales_number,</if>
+            <if test="customerItemNumber != null">customer_item_number,</if>
+            <if test="customerColor != null">customer_color,</if>
+            <if test="basicQuantity != null">basic_quantity,</if>
+            <if test="accessoryQuantity != null">accessory_quantity,</if>
+            <if test="unitBasicNumber != null">unit_basic_number,</if>
+            <if test="sizeBookId != null">size_book_id,</if>
+            <if test="sizeBookNumber != null">size_book_number,</if>
+            <if test="cubicFeet != null">cubic_feet,</if>
+            <if test="productNumber != null">product_number,</if>
+            <if test="innerBoxBranches != null">inner_box_branches,</if>
+            <if test="boxesPerInnerBox != null">boxes_per_inner_box,</if>
+            <if test="outerBoxBranches != null">outer_box_branches,</if>
+            <if test="materialCode != null">material_code,</if>
+            <if test="unit != null">unit,</if>
+            <if test="currency != null">currency,</if>
+            <if test="conversionRate != null">conversion_rate,</if>
+            <if test="miscellaneousPackaging != null">miscellaneous_packaging,</if>
+            <if test="remark != null">remark,</if>
+            <if test="formStatus != null">form_status,</if>
+            <if test="approvalDate != null">approval_date,</if>
+            <if test="approver != null">approver,</if>
+            <if test="creator != null">creator,</if>
+            <if test="creationDate != null">creation_date,</if>
+            <if test="modifier != null">modifier,</if>
+            <if test="modificationDate != null">modification_date,</if>
+            <if test="materialImagePath != null">material_image_path,</if>
+            <if test="englishDescription != null">english_description,</if>
+            <if test="labelInstructions != null">label_instructions,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="foreignTradeNumber != null and foreignTradeNumber != ''">#{foreignTradeNumber},</if>
+            <if test="foreignTradeName != null">#{foreignTradeName},</if>
+            <if test="customerNumber != null and customerNumber != ''">#{customerNumber},</if>
+            <if test="customerName != null">#{customerName},</if>
+            <if test="salesNumber != null">#{salesNumber},</if>
+            <if test="customerItemNumber != null">#{customerItemNumber},</if>
+            <if test="customerColor != null">#{customerColor},</if>
+            <if test="basicQuantity != null">#{basicQuantity},</if>
+            <if test="accessoryQuantity != null">#{accessoryQuantity},</if>
+            <if test="unitBasicNumber != null">#{unitBasicNumber},</if>
+            <if test="sizeBookId != null">#{sizeBookId},</if>
+            <if test="sizeBookNumber != null">#{sizeBookNumber},</if>
+            <if test="cubicFeet != null">#{cubicFeet},</if>
+            <if test="productNumber != null">#{productNumber},</if>
+            <if test="innerBoxBranches != null">#{innerBoxBranches},</if>
+            <if test="boxesPerInnerBox != null">#{boxesPerInnerBox},</if>
+            <if test="outerBoxBranches != null">#{outerBoxBranches},</if>
+            <if test="materialCode != null">#{materialCode},</if>
+            <if test="unit != null">#{unit},</if>
+            <if test="currency != null">#{currency},</if>
+            <if test="conversionRate != null">#{conversionRate},</if>
+            <if test="miscellaneousPackaging != null">#{miscellaneousPackaging},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="formStatus != null">#{formStatus},</if>
+            <if test="approvalDate != null">#{approvalDate},</if>
+            <if test="approver != null">#{approver},</if>
+            <if test="creator != null">#{creator},</if>
+            <if test="creationDate != null">#{creationDate},</if>
+            <if test="modifier != null">#{modifier},</if>
+            <if test="modificationDate != null">#{modificationDate},</if>
+            <if test="materialImagePath != null">#{materialImagePath},</if>
+            <if test="englishDescription != null">#{englishDescription},</if>
+            <if test="labelInstructions != null">#{labelInstructions},</if>
+        </trim>
+    </insert>
+
+    <update id="updateSalesAndPackagingWithoutNullCheck" parameterType="SalesAndPackaging">
+        update sales_and_packaging
+        SET
+            foreign_trade_number = #{foreignTradeNumber},
+            foreign_trade_name = #{foreignTradeName},
+            customer_number = #{customerNumber},
+            customer_name = #{customerName},
+            sales_number = #{salesNumber},
+            customer_item_number = #{customerItemNumber},
+            customer_color = #{customerColor},
+            basic_quantity = #{basicQuantity},
+            accessory_quantity = #{accessoryQuantity},
+            unit_basic_number = #{unitBasicNumber},
+            size_book_id = #{sizeBookId},
+            size_book_number = #{sizeBookNumber},
+            cubic_feet = #{cubicFeet},
+            product_number = #{productNumber},
+            inner_box_branches = #{innerBoxBranches},
+            boxes_per_inner_box = #{boxesPerInnerBox},
+            outer_box_branches = #{outerBoxBranches},
+            material_code = #{materialCode},
+            unit = #{unit},
+            currency = #{currency},
+            conversion_rate = #{conversionRate},
+            miscellaneous_packaging = #{miscellaneousPackaging},
+            remark = #{remark},
+            form_status = #{formStatus},
+            approval_date = #{approvalDate},
+            approver = #{approver},
+            modifier = #{modifier},
+            modification_date = #{modificationDate},
+            material_image_path = #{materialImagePath},
+            english_description = #{englishDescription},
+            label_instructions = #{labelInstructions}
+        where id = #{id}
+    </update>
+
+    <update id="updateSalesAndPackaging" parameterType="SalesAndPackaging">
+        update sales_and_packaging
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="foreignTradeNumber != null and foreignTradeNumber != ''">foreign_trade_number = #{foreignTradeNumber},</if>
+            <if test="foreignTradeName != null">foreign_trade_name = #{foreignTradeName},</if>
+            <if test="customerNumber != null and customerNumber != ''">customer_number = #{customerNumber},</if>
+            <if test="customerName != null">customer_name = #{customerName},</if>
+            <if test="salesNumber != null">sales_number = #{salesNumber},</if>
+            <if test="customerItemNumber != null">customer_item_number = #{customerItemNumber},</if>
+            <if test="customerColor != null">customer_color = #{customerColor},</if>
+            <if test="basicQuantity != null">basic_quantity = #{basicQuantity},</if>
+            <if test="accessoryQuantity != null">accessory_quantity = #{accessoryQuantity},</if>
+            <if test="unitBasicNumber != null">unit_basic_number = #{unitBasicNumber},</if>
+            <if test="sizeBookId != null">size_book_id = #{sizeBookId},</if>
+            <if test="sizeBookNumber != null">size_book_number = #{sizeBookNumber},</if>
+            <if test="cubicFeet != null">cubic_feet = #{cubicFeet},</if>
+            <if test="productNumber != null">product_number = #{productNumber},</if>
+            <if test="innerBoxBranches != null">inner_box_branches = #{innerBoxBranches},</if>
+            <if test="boxesPerInnerBox != null">boxes_per_inner_box = #{boxesPerInnerBox},</if>
+            <if test="outerBoxBranches != null">outer_box_branches = #{outerBoxBranches},</if>
+            <if test="materialCode != null">material_code = #{materialCode},</if>
+            <if test="unit != null">unit = #{unit},</if>
+            <if test="currency != null">currency = #{currency},</if>
+            <if test="conversionRate != null">conversion_rate = #{conversionRate},</if>
+            <if test="miscellaneousPackaging != null">miscellaneous_packaging = #{miscellaneousPackaging},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="formStatus != null">form_status = #{formStatus},</if>
+            <if test="approvalDate != null">approval_date = #{approvalDate},</if>
+            <if test="approver != null">approver = #{approver},</if>
+            <if test="creator != null">creator = #{creator},</if>
+            <if test="creationDate != null">creation_date = #{creationDate},</if>
+            <if test="modifier != null">modifier = #{modifier},</if>
+            <if test="modificationDate != null">modification_date = #{modificationDate},</if>
+            <if test="materialImagePath != null">material_image_path = #{materialImagePath},</if>
+            <if test="englishDescription != null">english_description = #{englishDescription},</if>
+            <if test="labelInstructions != null">label_instructions = #{labelInstructions},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteSalesAndPackagingById" parameterType="Long">
+        delete from sales_and_packaging where id = #{id}
+    </delete>
+
+    <delete id="deleteSalesAndPackagingByIds" parameterType="String">
+        delete from sales_and_packaging where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <select id="getSalesNumberByProductNumber" parameterType="String" resultType="int">
+        select count(1) from sales_and_packaging where product_number like concat('%', #{productNumber}, '%')
+    </select>
+    
+    <delete id="deleteSalesPackagingProductRelationBySalesPackagingIds" parameterType="String">
+        delete from sales_packaging_product_relation where sales_packaging_id in 
+        <foreach item="salesPackagingId" collection="array" open="(" separator="," close=")">
+            #{salesPackagingId}
+        </foreach>
+    </delete>
+
+    <delete id="deleteSalesPackagingProductRelationBySalesPackagingId" parameterType="Long">
+        delete from sales_packaging_product_relation where sales_packaging_id = #{salesPackagingId}
+    </delete>
+
+    <insert id="batchSalesPackagingProductRelation">
+        insert into sales_packaging_product_relation
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            id,
+            sales_packaging_id,
+            old_product_no,
+            material_main_id,
+            material_code,
+            material_name,
+            product_color_number,
+            material_image_path,
+            basic_unit,
+            production_unit,
+            sales_color,
+            product_number,
+            sales_number,
+            quantity,
+            branch_factory,
+            creator,
+            creation_date,
+            modifier,
+            modification_date
+        </trim>
+        values
+        <foreach item="item" index="index" collection="list" separator=",">
+            <trim prefix="(" suffix=")" suffixOverrides=",">
+                #{item.id},
+                #{item.salesPackagingId},
+                #{item.oldProductNo},
+                #{item.materialMainId},
+                #{item.materialCode},
+                #{item.materialName},
+                #{item.productColorNumber},
+                #{item.materialImagePath},
+                #{item.basicUnit},
+                #{item.productionUnit},
+                #{item.salesColor},
+                #{item.productNumber},
+                #{item.salesNumber},
+                #{item.quantity},
+                #{item.branchFactory},
+                #{item.creator},
+                #{item.creationDate},
+                #{item.modifier},
+                #{item.modificationDate}
+            </trim>
+        </foreach>
+    </insert>
+
+
+    <update id="updateRelationFields">
+        UPDATE sales_packaging_product_relation
+        SET
+            material_name = #{materialName},
+            production_unit = #{productionUnit},
+            basic_unit = #{basicUnit},
+            sales_color = #{salesColor},
+            product_color_number = #{productColorNumber}
+        WHERE material_code = #{materialCode}
+    </update>
+
+</mapper>

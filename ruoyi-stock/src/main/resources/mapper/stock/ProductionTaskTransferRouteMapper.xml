@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.stock.mapper.ProductionTaskTransferRouteMapper">
+    
+    <resultMap type="ProductionTaskTransferRoute" id="ProductionTaskTransferRouteResult">
+        <result property="id"    column="id"    />
+        <result property="productionTaskTransferId"    column="production_task_transfer_id"    />
+        <result property="productionTaskDetailId"    column="production_task_detail_id"    />
+        <result property="productionPlanProcessId"    column="production_plan_process_id"    />
+        <result property="transferOutboundQuantity"    column="transfer_outbound_quantity"    />
+        <result property="transferDemandQuantity"    column="transfer_demand_quantity"    />
+        <result property="productionDemandQuantity"    column="production_demand_quantity"    />
+        <result property="inventoryQuantity"    column="inventory_quantity"    />
+        <result property="productionUnit"    column="production_unit"    />
+        <result property="productionOrder"    column="production_order"    />
+        <result property="productNumber"    column="product_number"    />
+        <result property="materialCode"    column="material_code"    />
+        <result property="materialDescription"    column="material_description"    />
+        <result property="unitConvertRate"    column="unit_convert_rate"    />
+        <result property="perDemandQuantity"    column="per_demand_quantity"    />
+        <result property="workCenter"    column="work_center"    />
+        <result property="moldCode"    column="mold_code"    />
+        <result property="moldName"    column="mold_name"    />
+        <result property="factory"    column="factory"    />
+        <result property="creator"    column="creator"    />
+        <result property="creationDate"    column="creation_date"    />
+        <result property="modifier"    column="modifier"    />
+        <result property="modificationDate"    column="modification_date"    />
+    </resultMap>
+
+    <sql id="selectProductionTaskTransferRouteVo">
+         select a.id, a.production_task_transfer_id, a.production_task_detail_id, a.production_plan_process_id, a.transfer_outbound_quantity, a.transfer_demand_quantity, a.production_demand_quantity, a.inventory_quantity, a.production_unit, a.production_order, a.product_number, a.material_code, a.material_description, a.unit_convert_rate, a.per_demand_quantity, a.work_center, a.mold_code, a.mold_name, a.factory, a.creator, a.creation_date, a.modifier, a.modification_date from production_task_transfer_route a
+    </sql>
+
+    <select id="selectProductionTaskTransferRouteList" parameterType="ProductionTaskTransferRoute"  resultMap="ProductionTaskTransferRouteResult" >
+        <include refid="selectProductionTaskTransferRouteVo"/>
+        <where>  
+            <if test="productionTaskTransferId != null "> and a.production_task_transfer_id = #{productionTaskTransferId}</if>
+            <if test="productionTaskDetailId != null "> and a.production_task_detail_id = #{productionTaskDetailId}</if>
+            <if test="productionPlanProcessId != null "> and a.production_plan_process_id = #{productionPlanProcessId}</if>
+            <if test="transferOutboundQuantity != null "> and a.transfer_outbound_quantity = #{transferOutboundQuantity}</if>
+            <if test="transferDemandQuantity != null "> and a.transfer_demand_quantity = #{transferDemandQuantity}</if>
+            <if test="productionDemandQuantity != null "> and a.production_demand_quantity = #{productionDemandQuantity}</if>
+            <if test="inventoryQuantity != null "> and a.inventory_quantity = #{inventoryQuantity}</if>
+            <if test="productionUnit != null  and productionUnit != ''"> and a.production_unit = #{productionUnit}</if>
+            <if test="productionOrder != null  and productionOrder != ''"> and a.production_order = #{productionOrder}</if>
+            <if test="productNumber != null  and productNumber != ''"> and a.product_number = #{productNumber}</if>
+            <if test="materialCode != null  and materialCode != ''"> and a.material_code = #{materialCode}</if>
+            <if test="materialDescription != null  and materialDescription != ''"> and a.material_description = #{materialDescription}</if>
+            <if test="workCenter != null  and workCenter != ''"> and a.work_center = #{workCenter}</if>
+            <if test="moldCode != null  and moldCode != ''"> and a.mold_code = #{moldCode}</if>
+            <if test="moldName != null  and moldName != ''"> and a.mold_name like concat('%', #{moldName}, '%')</if>
+            <if test="factory != null  and factory != ''"> and a.factory = #{factory}</if>
+            <if test="creator != null  and creator != ''"> and a.creator = #{creator}</if>
+            <if test="creationDate != null "> and a.creation_date = #{creationDate}</if>
+            <if test="modifier != null  and modifier != ''"> and a.modifier = #{modifier}</if>
+            <if test="modificationDate != null "> and a.modification_date = #{modificationDate}</if>
+        </where>
+        order by a.id desc
+    </select>
+    
+    <select id="selectProductionTaskTransferRouteById" parameterType="Long" resultMap="ProductionTaskTransferRouteResult">
+        <include refid="selectProductionTaskTransferRouteVo"/>
+        where id = #{id}
+    </select>
+
+    <select id="selectProductionTaskTransferRouteByProductionTaskTransferId" parameterType="Long" resultMap="ProductionTaskTransferRouteResult">
+        <include refid="selectProductionTaskTransferRouteVo"/>
+        where production_task_transfer_id = #{productionTaskTransferId}
+    </select>
+
+        
+    <insert id="insertProductionTaskTransferRoute" parameterType="ProductionTaskTransferRoute" useGeneratedKeys="true" keyProperty="id">
+        insert into production_task_transfer_route
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="productionTaskTransferId != null">production_task_transfer_id,</if>
+            <if test="productionTaskDetailId != null">production_task_detail_id,</if>
+            <if test="productionPlanProcessId != null">production_plan_process_id,</if>
+            <if test="transferOutboundQuantity != null">transfer_outbound_quantity,</if>
+            <if test="transferDemandQuantity != null">transfer_demand_quantity,</if>
+            <if test="productionDemandQuantity != null">production_demand_quantity,</if>
+            <if test="inventoryQuantity != null">inventory_quantity,</if>
+            <if test="productionUnit != null">production_unit,</if>
+            <if test="productionOrder != null">production_order,</if>
+            <if test="productNumber != null">product_number,</if>
+            <if test="materialCode != null">material_code,</if>
+            <if test="materialDescription != null">material_description,</if>
+            <if test="unitConvertRate != null">unit_convert_rate,</if>
+            <if test="perDemandQuantity != null">per_demand_quantity,</if>
+            <if test="workCenter != null">work_center,</if>
+            <if test="moldCode != null">mold_code,</if>
+            <if test="moldName != null">mold_name,</if>
+            <if test="factory != null">factory,</if>
+            <if test="creator != null">creator,</if>
+            <if test="creationDate != null">creation_date,</if>
+            <if test="modifier != null">modifier,</if>
+            <if test="modificationDate != null">modification_date,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="productionTaskTransferId != null">#{productionTaskTransferId},</if>
+            <if test="productionTaskDetailId != null">#{productionTaskDetailId},</if>
+            <if test="productionPlanProcessId != null">#{productionPlanProcessId},</if>
+            <if test="transferOutboundQuantity != null">#{transferOutboundQuantity},</if>
+            <if test="transferDemandQuantity != null">#{transferDemandQuantity},</if>
+            <if test="productionDemandQuantity != null">#{productionDemandQuantity},</if>
+            <if test="inventoryQuantity != null">#{inventoryQuantity},</if>
+            <if test="productionUnit != null">#{productionUnit},</if>
+            <if test="productionOrder != null">#{productionOrder},</if>
+            <if test="productNumber != null">#{productNumber},</if>
+            <if test="materialCode != null">#{materialCode},</if>
+            <if test="materialDescription != null">#{materialDescription},</if>
+            <if test="unitConvertRate != null">#{unitConvertRate},</if>
+            <if test="perDemandQuantity != null">#{perDemandQuantity},</if>
+            <if test="workCenter != null">#{workCenter},</if>
+            <if test="moldCode != null">#{moldCode},</if>
+            <if test="moldName != null">#{moldName},</if>
+            <if test="factory != null">#{factory},</if>
+            <if test="creator != null">#{creator},</if>
+            <if test="creationDate != null">#{creationDate},</if>
+            <if test="modifier != null">#{modifier},</if>
+            <if test="modificationDate != null">#{modificationDate},</if>
+         </trim>
+    </insert>
+
+
+    <update id="updateProductionTaskTransferRouteWithoutNullCheck" parameterType="ProductionTaskTransferRoute">
+        update production_task_transfer_route
+        <trim prefix="SET" suffixOverrides=",">
+                production_task_transfer_id = #{productionTaskTransferId},
+                production_task_detail_id = #{productionTaskDetailId},
+                production_plan_process_id = #{productionPlanProcessId},
+                transfer_outbound_quantity = #{transferOutboundQuantity},
+                transfer_demand_quantity = #{transferDemandQuantity},
+                production_demand_quantity = #{productionDemandQuantity},
+                inventory_quantity = #{inventoryQuantity},
+                production_unit = #{productionUnit},
+                production_order = #{productionOrder},
+                product_number = #{productNumber},
+                material_code = #{materialCode},
+                material_description = #{materialDescription},
+                unit_convert_rate = #{unitConvertRate},
+                per_demand_quantity = #{perDemandQuantity},
+                work_center = #{workCenter},
+                mold_code = #{moldCode},
+                mold_name = #{moldName},
+                factory = #{factory},
+                modifier = #{modifier},
+                modification_date = #{modificationDate},
+        </trim>
+        where id = #{id}
+    </update>
+
+    <update id="updateProductionTaskTransferRoute" parameterType="ProductionTaskTransferRoute">
+        update production_task_transfer_route
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="productionTaskTransferId != null">production_task_transfer_id = #{productionTaskTransferId},</if>
+            <if test="productionTaskDetailId != null">production_task_detail_id = #{productionTaskDetailId},</if>
+            <if test="productionPlanProcessId != null">production_plan_process_id = #{productionPlanProcessId},</if>
+            <if test="transferOutboundQuantity != null">transfer_outbound_quantity = #{transferOutboundQuantity},</if>
+            <if test="transferDemandQuantity != null">transfer_demand_quantity = #{transferDemandQuantity},</if>
+            <if test="productionDemandQuantity != null">production_demand_quantity = #{productionDemandQuantity},</if>
+            <if test="inventoryQuantity != null">inventory_quantity = #{inventoryQuantity},</if>
+            <if test="productionUnit != null">production_unit = #{productionUnit},</if>
+            <if test="productionOrder != null">production_order = #{productionOrder},</if>
+            <if test="productNumber != null">product_number = #{productNumber},</if>
+            <if test="materialCode != null">material_code = #{materialCode},</if>
+            <if test="materialDescription != null">material_description = #{materialDescription},</if>
+            <if test="unitConvertRate != null">unit_convert_rate = #{unitConvertRate},</if>
+            <if test="perDemandQuantity != null">per_demand_quantity = #{perDemandQuantity},</if>
+            <if test="workCenter != null">work_center = #{workCenter},</if>
+            <if test="moldCode != null">mold_code = #{moldCode},</if>
+            <if test="moldName != null">mold_name = #{moldName},</if>
+            <if test="factory != null">factory = #{factory},</if>
+            <if test="creator != null">creator = #{creator},</if>
+            <if test="creationDate != null">creation_date = #{creationDate},</if>
+            <if test="modifier != null">modifier = #{modifier},</if>
+            <if test="modificationDate != null">modification_date = #{modificationDate},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteProductionTaskTransferRouteById" parameterType="Long">
+        delete from production_task_transfer_route where id = #{id}
+    </delete>
+
+    <delete id="deleteProductionTaskTransferRouteByIds" parameterType="String">
+        delete from production_task_transfer_route where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

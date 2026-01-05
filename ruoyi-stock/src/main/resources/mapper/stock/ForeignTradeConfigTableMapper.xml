@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.stock.mapper.ForeignTradeConfigTableMapper">
+    
+    <resultMap type="ForeignTradeConfigTable" id="ForeignTradeConfigTableResult">
+        <result property="id"    column="id"    />
+        <result property="foreignTradeCode"    column="foreign_trade_code"    />
+        <result property="oldCode"    column="old_code"    />
+        <result property="englishName"    column="english_name"    />
+        <result property="chineseName"    column="chinese_name"    />
+        <result property="abbreviation"    column="abbreviation"    />
+        <result property="address1"    column="address_1"    />
+        <result property="address2"    column="address_2"    />
+        <result property="address3"    column="address_3"    />
+        <result property="countryId"    column="country_id"    />
+        <result property="countryChineseName"    column="country_chinese_name"    />
+        <result property="countryEnglishName"    column="country_english_name"    />
+        <result property="phone"    column="phone"    />
+        <result property="fax"    column="fax"    />
+        <result property="email"    column="email"    />
+        <result property="contactPerson"    column="contact_person"    />
+        <result property="paymentMethod"    column="payment_method"    />
+        <result property="salesOrganization"    column="sales_organization"    />
+        <result property="remark"    column="remark"    />
+        <result property="billStatus"    column="bill_status"    />
+        <result property="approver"    column="approver"    />
+        <result property="creator"    column="creator"    />
+        <result property="creationDate"    column="creation_date"    />
+        <result property="modifier"    column="modifier"    />
+        <result property="modificationDate"    column="modification_date"    />
+    </resultMap>
+
+    <sql id="selectForeignTradeConfigTableVo">
+         select a.id, a.foreign_trade_code, a.old_code, a.english_name, a.chinese_name, a.abbreviation, a.address_1, a.address_2, a.address_3, a.country_id, a.country_chinese_name, a.country_english_name, a.phone, a.fax, a.email, a.contact_person, a.payment_method, a.sales_organization, a.remark, a.bill_status, a.approver, a.creator, a.creation_date, a.modifier, a.modification_date from foreign_trade_config_table a
+    </sql>
+
+    <select id="selectForeignTradeConfigTableList" parameterType="ForeignTradeConfigTable" resultMap="ForeignTradeConfigTableResult">
+        <include refid="selectForeignTradeConfigTableVo"/>
+        <where>  
+            <if test="foreignTradeCode != null  and foreignTradeCode != ''"> and a.foreign_trade_code like concat('%', #{foreignTradeCode}, '%')</if>
+            <if test="oldCode != null  and oldCode != ''"> and a.old_code like concat('%', #{oldCode}, '%')</if>
+            <if test="englishName != null  and englishName != ''"> and a.english_name like concat('%', #{englishName}, '%')</if>
+            <if test="chineseName != null  and chineseName != ''"> and a.chinese_name like concat('%', #{chineseName}, '%')</if>
+            <if test="abbreviation != null  and abbreviation != ''"> and a.abbreviation = #{abbreviation}</if>
+            <if test="address1 != null  and address1 != ''"> and a.address_1 = #{address1}</if>
+            <if test="address2 != null  and address2 != ''"> and a.address_2 = #{address2}</if>
+            <if test="address3 != null  and address3 != ''"> and a.address_3 = #{address3}</if>
+            <if test="countryId != null "> and a.country_id = #{countryId}</if>
+            <if test="countryChineseName != null  and countryChineseName != ''"> and a.country_chinese_name like concat('%', #{countryChineseName}, '%')</if>
+            <if test="countryEnglishName != null  and countryEnglishName != ''"> and a.country_english_name like concat('%', #{countryEnglishName}, '%')</if>
+            <if test="phone != null  and phone != ''"> and a.phone = #{phone}</if>
+            <if test="fax != null  and fax != ''"> and a.fax = #{fax}</if>
+            <if test="email != null  and email != ''"> and a.email = #{email}</if>
+            <if test="contactPerson != null  and contactPerson != ''"> and a.contact_person = #{contactPerson}</if>
+            <if test="paymentMethod != null  and paymentMethod != ''"> and a.payment_method = #{paymentMethod}</if>
+            <if test="salesOrganization != null  and salesOrganization != ''"> and a.sales_organization = #{salesOrganization}</if>
+            <if test="billStatus != null  and billStatus != ''"> and a.bill_status = #{billStatus}</if>
+            <if test="approver != null  and approver != ''"> and a.approver = #{approver}</if>
+            <if test="creator != null  and creator != ''"> and a.creator = #{creator}</if>
+            <if test="creationDate != null "> and a.creation_date = #{creationDate}</if>
+            <if test="modifier != null  and modifier != ''"> and a.modifier = #{modifier}</if>
+            <if test="modificationDate != null "> and a.modification_date = #{modificationDate}</if>
+        </where>
+    </select>
+    
+    <select id="selectForeignTradeConfigTableById" parameterType="Long" resultMap="ForeignTradeConfigTableResult">
+        <include refid="selectForeignTradeConfigTableVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertForeignTradeConfigTable" parameterType="ForeignTradeConfigTable" useGeneratedKeys="true" keyProperty="id">
+        insert into foreign_trade_config_table
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="foreignTradeCode != null">foreign_trade_code,</if>
+            <if test="oldCode != null">old_code,</if>
+            <if test="englishName != null">english_name,</if>
+            <if test="chineseName != null">chinese_name,</if>
+            <if test="abbreviation != null">abbreviation,</if>
+            <if test="address1 != null">address_1,</if>
+            <if test="address2 != null">address_2,</if>
+            <if test="address3 != null">address_3,</if>
+            <if test="countryId != null">country_id,</if>
+            <if test="countryChineseName != null">country_chinese_name,</if>
+            <if test="countryEnglishName != null">country_english_name,</if>
+            <if test="phone != null">phone,</if>
+            <if test="fax != null">fax,</if>
+            <if test="email != null">email,</if>
+            <if test="contactPerson != null">contact_person,</if>
+            <if test="paymentMethod != null">payment_method,</if>
+            <if test="salesOrganization != null">sales_organization,</if>
+            <if test="remark != null">remark,</if>
+            <if test="billStatus != null">bill_status,</if>
+            <if test="approver != null">approver,</if>
+            <if test="creator != null">creator,</if>
+            <if test="creationDate != null">creation_date,</if>
+            <if test="modifier != null">modifier,</if>
+            <if test="modificationDate != null">modification_date,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="foreignTradeCode != null">#{foreignTradeCode},</if>
+            <if test="oldCode != null">#{oldCode},</if>
+            <if test="englishName != null">#{englishName},</if>
+            <if test="chineseName != null">#{chineseName},</if>
+            <if test="abbreviation != null">#{abbreviation},</if>
+            <if test="address1 != null">#{address1},</if>
+            <if test="address2 != null">#{address2},</if>
+            <if test="address3 != null">#{address3},</if>
+            <if test="countryId != null">#{countryId},</if>
+            <if test="countryChineseName != null">#{countryChineseName},</if>
+            <if test="countryEnglishName != null">#{countryEnglishName},</if>
+            <if test="phone != null">#{phone},</if>
+            <if test="fax != null">#{fax},</if>
+            <if test="email != null">#{email},</if>
+            <if test="contactPerson != null">#{contactPerson},</if>
+            <if test="paymentMethod != null">#{paymentMethod},</if>
+            <if test="salesOrganization != null">#{salesOrganization},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="billStatus != null">#{billStatus},</if>
+            <if test="approver != null">#{approver},</if>
+            <if test="creator != null">#{creator},</if>
+            <if test="creationDate != null">#{creationDate},</if>
+            <if test="modifier != null">#{modifier},</if>
+            <if test="modificationDate != null">#{modificationDate},</if>
+         </trim>
+    </insert>
+
+    <update id="updateForeignTradeConfigTable" parameterType="ForeignTradeConfigTable">
+        update foreign_trade_config_table
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="foreignTradeCode != null">foreign_trade_code = #{foreignTradeCode},</if>
+            <if test="oldCode != null">old_code = #{oldCode},</if>
+            <if test="englishName != null">english_name = #{englishName},</if>
+            <if test="chineseName != null">chinese_name = #{chineseName},</if>
+            <if test="abbreviation != null">abbreviation = #{abbreviation},</if>
+            <if test="address1 != null">address_1 = #{address1},</if>
+            <if test="address2 != null">address_2 = #{address2},</if>
+            <if test="address3 != null">address_3 = #{address3},</if>
+            <if test="countryId != null">country_id = #{countryId},</if>
+            <if test="countryChineseName != null">country_chinese_name = #{countryChineseName},</if>
+            <if test="countryEnglishName != null">country_english_name = #{countryEnglishName},</if>
+            <if test="phone != null">phone = #{phone},</if>
+            <if test="fax != null">fax = #{fax},</if>
+            <if test="email != null">email = #{email},</if>
+            <if test="contactPerson != null">contact_person = #{contactPerson},</if>
+            <if test="paymentMethod != null">payment_method = #{paymentMethod},</if>
+            <if test="salesOrganization != null">sales_organization = #{salesOrganization},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="billStatus != null">bill_status = #{billStatus},</if>
+            <if test="approver != null">approver = #{approver},</if>
+            <if test="creator != null">creator = #{creator},</if>
+            <if test="creationDate != null">creation_date = #{creationDate},</if>
+            <if test="modifier != null">modifier = #{modifier},</if>
+            <if test="modificationDate != null">modification_date = #{modificationDate},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteForeignTradeConfigTableById" parameterType="Long">
+        delete from foreign_trade_config_table where id = #{id}
+    </delete>
+
+    <delete id="deleteForeignTradeConfigTableByIds" parameterType="String">
+        delete from foreign_trade_config_table where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

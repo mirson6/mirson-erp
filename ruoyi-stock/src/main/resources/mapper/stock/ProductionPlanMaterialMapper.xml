@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.stock.mapper.ProductionPlanMaterialMapper">
+    
+    <resultMap type="ProductionPlanMaterial" id="ProductionPlanMaterialResult">
+        <result property="id"    column="id"    />
+        <result property="productionPlanId"    column="production_plan_id"    />
+        <result property="salesDetailId"    column="sales_detail_id"    />
+        <result property="materialId"    column="material_id"    />
+        <result property="materialBomId"    column="material_bom_id"    />
+        <result property="parentMaterialCode"    column="parent_material_code"    />
+        <result property="deliveryDateNumber"    column="delivery_date_number"    />
+        <result property="productionOrderNo"    column="production_order_no"    />
+        <result property="materialCode"    column="material_code"    />
+        <result property="materialName"    column="material_name"    />
+        <result property="materialDescription"    column="material_description"    />
+        <result property="basicUnit"    column="basic_unit"    />
+        <result property="productionUnit"    column="production_unit"    />
+        <result property="purchaseUnit"    column="purchase_unit"    />
+        <result property="rawMaterialCategory"    column="raw_material_category"    />
+        <result property="orderRequirement"    column="order_requirement"    />
+        <result property="orderRequirementUnit"    column="order_requirement_unit"    />
+        <result property="productionNumber"    column="production_number"    />
+        <result property="creator"    column="creator"    />
+        <result property="creationDate"    column="creation_date"    />
+        <result property="modifier"    column="modifier"    />
+        <result property="modificationDate"    column="modification_date"    />
+        <result property="workCenter" column="work_center"/> <!-- 新增work_center字段映射 -->
+    </resultMap>
+
+    <sql id="selectProductionPlanMaterialVo">
+        select a.id, a.production_plan_id, a.sales_detail_id, a.material_id, a.material_bom_id, a.parent_material_code, a.delivery_date_number, a.production_order_no, a.material_code, a.material_name, a.material_description, a.basic_unit, a.production_unit, a.purchase_unit, a.raw_material_category, a.order_requirement, a.order_requirement_unit, a.production_number, a.creator, a.creation_date, a.modifier, a.modification_date, a.work_center from production_plan_material a <!-- 新增字段 -->
+    </sql>
+
+    <select id="selectProductionPlanMaterialList" parameterType="ProductionPlanMaterial"  resultMap="ProductionPlanMaterialResult" >
+        <include refid="selectProductionPlanMaterialVo"/>
+        <where>  
+            <if test="productionPlanId != null "> and a.production_plan_id = #{productionPlanId}</if>
+            <if test="salesDetailId != null "> and a.sales_detail_id = #{salesDetailId}</if>
+            <if test="materialId != null "> and a.material_id = #{materialId}</if>
+            <if test="materialBomId != null "> and a.material_bom_id = #{materialBomId}</if>
+            <if test="parentMaterialCode != null  and parentMaterialCode != ''"> and a.parent_material_code = #{parentMaterialCode}</if>
+            <if test="deliveryDateNumber != null  and deliveryDateNumber != ''"> and a.delivery_date_number = #{deliveryDateNumber}</if>
+            <if test="productionOrderNo != null  and productionOrderNo != ''"> and a.production_order_no = #{productionOrderNo}</if>
+            <if test="materialCode != null  and materialCode != ''"> and a.material_code = #{materialCode}</if>
+            <if test="materialName != null  and materialName != ''"> and a.material_name like concat('%', #{materialName}, '%')</if>
+            <if test="materialDescription != null  and materialDescription != ''"> and a.material_description = #{materialDescription}</if>
+            <if test="basicUnit != null  and basicUnit != ''"> and a.basic_unit = #{basicUnit}</if>
+            <if test="productionUnit != null  and productionUnit != ''"> and a.production_unit = #{productionUnit}</if>
+            <if test="purchaseUnit != null  and purchaseUnit != ''"> and a.purchase_unit = #{purchaseUnit}</if>
+            <if test="rawMaterialCategory != null  and rawMaterialCategory != ''"> and a.raw_material_category = #{rawMaterialCategory}</if>
+            <if test="orderRequirement != null "> and a.order_requirement = #{orderRequirement}</if>
+            <if test="orderRequirementUnit != null  and orderRequirementUnit != ''"> and a.order_requirement_unit = #{orderRequirementUnit}</if>
+            <if test="productionNumber != null "> and a.production_number = #{productionNumber}</if>
+            <if test="creator != null  and creator != ''"> and a.creator = #{creator}</if>
+            <if test="creationDate != null "> and a.creation_date = #{creationDate}</if>
+            <if test="modifier != null  and modifier != ''"> and a.modifier = #{modifier}</if>
+            <if test="modificationDate != null "> and a.modification_date = #{modificationDate}</if>
+        </where>
+        order by a.id desc
+    </select>
+    
+    <select id="selectProductionPlanMaterialById" parameterType="Long" resultMap="ProductionPlanMaterialResult">
+        <include refid="selectProductionPlanMaterialVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertProductionPlanMaterial" parameterType="ProductionPlanMaterial" useGeneratedKeys="true" keyProperty="id">
+        insert into production_plan_material
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="productionPlanId != null">production_plan_id,</if>
+            <if test="salesDetailId != null">sales_detail_id,</if>
+            <if test="materialId != null">material_id,</if>
+            <if test="materialBomId != null">material_bom_id,</if>
+            <if test="parentMaterialCode != null">parent_material_code,</if>
+            <if test="deliveryDateNumber != null">delivery_date_number,</if>
+            <if test="productionOrderNo != null">production_order_no,</if>
+            <if test="materialCode != null">material_code,</if>
+            <if test="materialName != null">material_name,</if>
+            <if test="materialDescription != null">material_description,</if>
+            <if test="basicUnit != null">basic_unit,</if>
+            <if test="productionUnit != null">production_unit,</if>
+            <if test="purchaseUnit != null">purchase_unit,</if>
+            <if test="rawMaterialCategory != null">raw_material_category,</if>
+            <if test="orderRequirement != null">order_requirement,</if>
+            <if test="orderRequirementUnit != null">order_requirement_unit,</if>
+            <if test="productionNumber != null">production_number,</if>
+            <if test="creator != null">creator,</if>
+            <if test="creationDate != null">creation_date,</if>
+            <if test="modifier != null">modifier,</if>
+            <if test="modificationDate != null">modification_date,</if>
+            <if test="workCenter != null">work_center,</if> <!-- 新增字段 -->
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="productionPlanId != null">#{productionPlanId},</if>
+            <if test="salesDetailId != null">#{salesDetailId},</if>
+            <if test="materialId != null">#{materialId},</if>
+            <if test="materialBomId != null">#{materialBomId},</if>
+            <if test="parentMaterialCode != null">#{parentMaterialCode},</if>
+            <if test="deliveryDateNumber != null">#{deliveryDateNumber},</if>
+            <if test="productionOrderNo != null">#{productionOrderNo},</if>
+            <if test="materialCode != null">#{materialCode},</if>
+            <if test="materialName != null">#{materialName},</if>
+            <if test="materialDescription != null">#{materialDescription},</if>
+            <if test="basicUnit != null">#{basicUnit},</if>
+            <if test="productionUnit != null">#{productionUnit},</if>
+            <if test="purchaseUnit != null">#{purchaseUnit},</if>
+            <if test="rawMaterialCategory != null">#{rawMaterialCategory},</if>
+            <if test="orderRequirement != null">#{orderRequirement},</if>
+            <if test="orderRequirementUnit != null">#{orderRequirementUnit},</if>
+            <if test="productionNumber != null">#{productionNumber},</if>
+            <if test="creator != null">#{creator},</if>
+            <if test="creationDate != null">#{creationDate},</if>
+            <if test="modifier != null">#{modifier},</if>
+            <if test="modificationDate != null">#{modificationDate},</if>
+            <if test="workCenter != null">#{workCenter},</if> <!-- 新增字段 -->
+         </trim>
+    </insert>
+
+    <update id="updateProductionPlanMaterialWithoutNullCheck" parameterType="ProductionPlanMaterial">
+        update production_plan_material
+        <trim prefix="SET" suffixOverrides=",">
+            production_plan_id = #{productionPlanId},
+            sales_detail_id = #{salesDetailId},
+            material_id = #{materialId},
+            material_bom_id = #{materialBomId},
+            parent_material_code = #{parentMaterialCode},
+            delivery_date_number = #{deliveryDateNumber},
+            production_order_no = #{productionOrderNo},
+            material_code = #{materialCode},
+            material_name = #{materialName},
+            material_description = #{materialDescription},
+            basic_unit = #{basicUnit},
+            production_unit = #{productionUnit},
+            purchase_unit = #{purchaseUnit},
+            raw_material_category = #{rawMaterialCategory},
+            order_requirement = #{orderRequirement},
+            order_requirement_unit = #{orderRequirementUnit},
+            production_number = #{productionNumber},
+            modifier = #{modifier},
+            modification_date = #{modificationDate},
+            work_center = #{workCenter}, <!-- 新增字段 -->
+        </trim>
+        where id = #{id}
+    </update>
+
+    <update id="updateProductionPlanMaterial" parameterType="ProductionPlanMaterial">
+        update production_plan_material
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="productionPlanId != null">production_plan_id = #{productionPlanId},</if>
+            <if test="salesDetailId != null">sales_detail_id = #{salesDetailId},</if>
+            <if test="materialId != null">material_id = #{materialId},</if>
+            <if test="materialBomId != null">material_bom_id = #{materialBomId},</if>
+            <if test="parentMaterialCode != null">parent_material_code = #{parentMaterialCode},</if>
+            <if test="deliveryDateNumber != null">delivery_date_number = #{deliveryDateNumber},</if>
+            <if test="productionOrderNo != null">production_order_no = #{productionOrderNo},</if>
+            <if test="materialCode != null">material_code = #{materialCode},</if>
+            <if test="materialName != null">material_name = #{materialName},</if>
+            <if test="materialDescription != null">material_description = #{materialDescription},</if>
+            <if test="basicUnit != null">basic_unit = #{basicUnit},</if>
+            <if test="productionUnit != null">production_unit = #{productionUnit},</if>
+            <if test="purchaseUnit != null">purchase_unit = #{purchaseUnit},</if>
+            <if test="rawMaterialCategory != null">raw_material_category = #{rawMaterialCategory},</if>
+            <if test="orderRequirement != null">order_requirement = #{orderRequirement},</if>
+            <if test="orderRequirementUnit != null">order_requirement_unit = #{orderRequirementUnit},</if>
+            <if test="productionNumber != null">production_number = #{productionNumber},</if>
+            <if test="creator != null">creator = #{creator},</if>
+            <if test="creationDate != null">creation_date = #{creationDate},</if>
+            <if test="modifier != null">modifier = #{modifier},</if>
+            <if test="modificationDate != null">modification_date = #{modificationDate},</if>
+            <if test="workCenter != null">work_center = #{workCenter},</if> <!-- 新增字段 -->
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteProductionPlanMaterialById" parameterType="Long">
+        delete from production_plan_material where id = #{id}
+    </delete>
+
+    <delete id="deleteProductionPlanMaterialByProductionPlanId" parameterType="Long">
+        delete from production_plan_material where production_plan_id = #{productionPlanId}
+    </delete>
+
+    <delete id="deleteProductionPlanMaterialByIds" parameterType="String">
+        delete from production_plan_material where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

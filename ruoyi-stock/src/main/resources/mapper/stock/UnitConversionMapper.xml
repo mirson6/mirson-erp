@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.stock.mapper.UnitConversionMapper">
+    
+    <resultMap type="UnitConversion" id="UnitConversionResult">
+        <result property="id"    column="id"    />
+        <result property="materialId"    column="material_id"    />
+        <result property="materialCode"    column="material_code"    />
+        <result property="materialName"    column="material_name"    />
+        <result property="materialType"    column="material_type"    />
+        <result property="materialDescription"    column="material_description"    />
+        <result property="baseQuantity"    column="base_quantity"    />
+        <result property="basicUnit"    column="basic_unit"    />
+        <result property="conversionRate"    column="conversion_rate"    />
+        <result property="conversionUnit"    column="conversion_unit"    />
+        <result property="formStatus"    column="form_status"    />
+        <result property="remark"    column="remark"    />
+        <result property="approver"    column="approver"    />
+        <result property="approvalDate"    column="approval_date"    />
+        <result property="creator"    column="creator"    />
+        <result property="creationTime"    column="creation_time"    />
+        <result property="modifier"    column="modifier"    />
+        <result property="modificationTime"    column="modification_time"    />
+    </resultMap>
+
+    <sql id="selectUnitConversionVo">
+         select a.id, a.material_id, a.material_code, a.material_name, a.material_type, a.material_description, a.base_quantity, a.basic_unit, a.conversion_rate, a.conversion_unit, a.form_status, a.remark, a.approver, a.approval_date, a.creator, a.creation_time, a.modifier, a.modification_time from unit_conversion a
+    </sql>
+
+    <select id="selectUnitConversionList" parameterType="UnitConversion"  resultMap="UnitConversionResult" >
+        <include refid="selectUnitConversionVo"/>
+        <where>  
+            <if test="materialCode != null  and materialCode != ''"> and a.material_code like concat('%', #{materialCode}, '%')</if>
+            <if test="materialType != null  and materialType != ''"> and a.material_type = #{materialType}</if>
+            <if test="materialDescription != null  and materialDescription != ''"> and a.material_description like concat('%', #{materialDescription}, '%')</if>
+            <if test="formStatus != null  and formStatus != ''"> and a.form_status = #{formStatus}</if>
+        </where>
+        order by a.id desc
+    </select>
+
+    <select id="existsByMaterialCodeAndBaseUnitAndConversionUnit" resultType="int">
+        SELECT COUNT(*)
+        FROM unit_conversion
+        WHERE material_code = #{materialCode}
+          AND basic_unit = #{basicUnit}
+          AND conversion_unit = #{conversionUnit}
+          AND id != #{id}
+    </select>
+
+    <select id="selectUnitConversionById" parameterType="Long" resultMap="UnitConversionResult">
+        <include refid="selectUnitConversionVo"/>
+        where id = #{id}
+    </select>
+
+    <select id="selectUnitConversionByMaterialId" parameterType="Long" resultMap="UnitConversionResult">
+        <include refid="selectUnitConversionVo"/>
+        where material_id = #{materialId} and form_status = '2'
+    </select>
+        
+    <insert id="insertUnitConversion" parameterType="UnitConversion" useGeneratedKeys="true" keyProperty="id">
+        insert into unit_conversion
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="materialId != null">material_id,</if>
+            <if test="materialCode != null and materialCode != ''">material_code,</if>
+            <if test="materialName != null">material_name,</if>
+            <if test="materialType != null">material_type,</if>
+            <if test="materialDescription != null">material_description,</if>
+            <if test="baseQuantity != null">base_quantity,</if>
+            <if test="basicUnit != null">basic_unit,</if>
+            <if test="conversionRate != null">conversion_rate,</if>
+            <if test="conversionUnit != null">conversion_unit,</if>
+            <if test="formStatus != null">form_status,</if>
+            <if test="remark != null">remark,</if>
+            <if test="approver != null">approver,</if>
+            <if test="approvalDate != null">approval_date,</if>
+            <if test="creator != null">creator,</if>
+            <if test="creationTime != null">creation_time,</if>
+            <if test="modifier != null">modifier,</if>
+            <if test="modificationTime != null">modification_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="materialId != null">#{materialId},</if>
+            <if test="materialCode != null and materialCode != ''">#{materialCode},</if>
+            <if test="materialName != null">#{materialName},</if>
+            <if test="materialType != null">#{materialType},</if>
+            <if test="materialDescription != null">#{materialDescription},</if>
+            <if test="baseQuantity != null">#{baseQuantity},</if>
+            <if test="basicUnit != null">#{basicUnit},</if>
+            <if test="conversionRate != null">#{conversionRate},</if>
+            <if test="conversionUnit != null">#{conversionUnit},</if>
+            <if test="formStatus != null">#{formStatus},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="approver != null">#{approver},</if>
+            <if test="approvalDate != null">#{approvalDate},</if>
+            <if test="creator != null">#{creator},</if>
+            <if test="creationTime != null">#{creationTime},</if>
+            <if test="modifier != null">#{modifier},</if>
+            <if test="modificationTime != null">#{modificationTime},</if>
+         </trim>
+    </insert>
+
+
+    <update id="updateUnitConversionWithoutNullCheck" parameterType="UnitConversion">
+        update unit_conversion
+        <trim prefix="SET" suffixOverrides=",">
+                material_id = #{materialId},
+                material_code = #{materialCode},
+                material_name = #{materialName},
+                material_type = #{materialType},
+                material_description = #{materialDescription},
+                base_quantity = #{baseQuantity},
+                basic_unit = #{basicUnit},
+                conversion_rate = #{conversionRate},
+                conversion_unit = #{conversionUnit},
+                form_status = #{formStatus},
+                remark = #{remark},
+                approver = #{approver},
+                approval_date = #{approvalDate},
+                modifier = #{modifier},
+                modification_time = #{modificationTime},
+        </trim>
+        where id = #{id}
+    </update>
+
+    <update id="updateUnitConversion" parameterType="UnitConversion">
+        update unit_conversion
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="materialId != null">material_id = #{materialId},</if>
+            <if test="materialCode != null and materialCode != ''">material_code = #{materialCode},</if>
+            <if test="materialName != null">material_name = #{materialName},</if>
+            <if test="materialType != null">material_type = #{materialType},</if>
+            <if test="materialDescription != null">material_description = #{materialDescription},</if>
+            <if test="baseQuantity != null">base_quantity = #{baseQuantity},</if>
+            <if test="basicUnit != null">basic_unit = #{basicUnit},</if>
+            <if test="conversionRate != null">conversion_rate = #{conversionRate},</if>
+            <if test="conversionUnit != null">conversion_unit = #{conversionUnit},</if>
+            <if test="formStatus != null">form_status = #{formStatus},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="approver != null">approver = #{approver},</if>
+            <if test="approvalDate != null">approval_date = #{approvalDate},</if>
+            <if test="creator != null">creator = #{creator},</if>
+            <if test="creationTime != null">creation_time = #{creationTime},</if>
+            <if test="modifier != null">modifier = #{modifier},</if>
+            <if test="modificationTime != null">modification_time = #{modificationTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteUnitConversionById" parameterType="Long">
+        delete from unit_conversion where id = #{id}
+    </delete>
+
+    <delete id="deleteUnitConversionByIds" parameterType="String">
+        delete from unit_conversion where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <select id="selectUnitConversionByMaterialCode" parameterType="String" resultMap="UnitConversionResult">
+        <include refid="selectUnitConversionVo"/>
+        where material_code = #{materialCode}
+          and basic_unit =  #{basicUnit}
+          and conversion_unit = #{conversionUnit}
+          and form_status = '2'
+    </select>
+</mapper>

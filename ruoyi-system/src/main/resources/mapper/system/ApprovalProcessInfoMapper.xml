@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.ApprovalProcessInfoMapper">
+    
+    <resultMap type="ApprovalProcessInfo" id="ApprovalProcessInfoResult">
+        <result property="id"    column="id"    />
+        <result property="approvalSubject"    column="approval_subject"    />
+        <result property="approvalNumber"    column="approval_number"    />
+        <result property="approvalId"    column="approval_id"    />
+        <result property="firstLevelApprover"    column="first_level_approver"    />
+        <result property="firstLevelApproverDepartment"    column="first_level_approver_department"    />
+        <result property="firstLevelApprovalTime"    column="first_level_approval_time"    />
+        <result property="firstLevelActApprover"    column="first_level_act_approver"    />
+        <result property="firstLevelApprovalComments"    column="first_level_approval_comments"    />
+        <result property="firstLevelApprovalStatus"    column="first_level_approval_status"    />
+        <result property="firstLevelApprovalComments"    column="first_level_approval_comments"    />
+        <result property="secondLevelApprover"    column="second_level_approver"    />
+        <result property="secondLevelApproverDepartment"    column="second_level_approver_department"    />
+        <result property="secondLevelApprovalTime"    column="second_level_approval_time"    />
+        <result property="secondLevelApprovalComments"    column="second_level_approval_comments"    />
+        <result property="thirdLevelApprover"    column="third_level_approver"    />
+        <result property="secondLevelApprovalStatus"    column="second_level_approval_status"    />
+        <result property="secondLevelActApprover"    column="second_level_act_approver"    />
+        <result property="thirdLevelApproverDepartment"    column="third_level_approver_department"    />
+        <result property="thirdLevelApprovalTime"    column="third_level_approval_time"    />
+        <result property="thirdLevelApprovalComments"    column="third_level_approval_comments"    />
+        <result property="currentApproverDepartment"    column="current_approver_department"    />
+        <result property="thirdLevelApprovalStatus"    column="third_level_approval_status"    />
+        <result property="currentApprover"    column="current_approver"    />
+        <result property="thirdLevelActApprover"    column="third_level_act_approver"    />
+        <result property="currentApprovalStatus"    column="current_approval_status"    />
+        <result property="approvalDocumentCreationTime"    column="approval_document_creation_time"    />
+        <result property="creator"    column="creator"    />
+        <result property="creationTime"    column="creation_time"    />
+        <result property="creatorDepartment"    column="creator_department"    />
+        <result property="modifier"    column="modifier"    />
+        <result property="modificationTime"    column="modification_time"    />
+        <result property="processStatus"    column="process_status"    />
+        <result property="approveDesc"    column="approve_desc"    />
+    </resultMap>
+
+    <sql id="selectApprovalProcessInfoVo">
+        select a.id, a.approval_subject, a.approval_number, a.first_level_approver, a.approval_id, a.first_level_approver_department, a.first_level_approval_time, a.first_level_act_approver, a.first_level_approval_comments, a.first_level_approval_status, a.second_level_approver, a.second_level_approver_department, a.second_level_approval_time, a.second_level_approval_comments, a.third_level_approver, a.second_level_approval_status, a.second_level_act_approver, a.third_level_approver_department, a.third_level_approval_time, a.third_level_approval_comments, a.current_approver_department, a.third_level_approval_status, a.current_approver, a.third_level_act_approver, a.current_approval_status, a.approval_document_creation_time, a.creator, a.creation_time, a.creator_department, a.modifier, a.modification_time, a.process_status, a.approve_desc from approval_process_info a
+    </sql>
+
+    <select id="selectApprovalProcessInfoList" parameterType="ApprovalProcessInfo"  resultMap="ApprovalProcessInfoResult" >
+        <include refid="selectApprovalProcessInfoVo"/>
+        <where>  
+            <if test="approvalSubject != null  and approvalSubject != ''"> and a.approval_subject  like concat('%', #{approvalSubject}, '%')</if>
+            <if test="approvalNumber != null  and approvalNumber != ''"> and a.approval_number like concat('%', #{approvalNumber}, '%')</if>
+            <if test="approvalId != null "> and a.approval_id = #{approvalId}</if>
+            <if test="firstLevelApprover != null  and firstLevelApprover != ''"> and a.first_level_approver = #{firstLevelApprover}</if>
+            <if test="firstLevelApproverDepartment != null  and firstLevelApproverDepartment != ''"> and a.first_level_approver_department = #{firstLevelApproverDepartment}</if>
+            <if test="firstLevelApprovalTime != null "> and a.first_level_approval_time = #{firstLevelApprovalTime}</if>
+            <if test="firstLevelActApprover != null  and firstLevelActApprover != ''"> and a.first_level_act_approver = #{firstLevelActApprover}</if>
+            <if test="firstLevelApprovalComments != null  and firstLevelApprovalComments != ''"> and a.first_level_approval_comments = #{firstLevelApprovalComments}</if>
+            <if test="secondLevelApprover != null  and secondLevelApprover != ''"> and a.second_level_approver = #{secondLevelApprover}</if>
+            <if test="secondLevelApproverDepartment != null  and secondLevelApproverDepartment != ''"> and a.second_level_approver_department = #{secondLevelApproverDepartment}</if>
+            <if test="secondLevelApprovalTime != null "> and a.second_level_approval_time = #{secondLevelApprovalTime}</if>
+            <if test="secondLevelApprovalComments != null  and secondLevelApprovalComments != ''"> and a.second_level_approval_comments = #{secondLevelApprovalComments}</if>
+            <if test="thirdLevelApprover != null  and thirdLevelApprover != ''"> and a.third_level_approver = #{thirdLevelApprover}</if>
+            <if test="secondLevelApprovalStatus != null  and secondLevelApprovalStatus != ''"> and a.second_level_approval_status = #{secondLevelApprovalStatus}</if>
+            <if test="secondLevelActApprover != null  and secondLevelActApprover != ''"> and a.second_level_act_approver = #{secondLevelActApprover}</if>
+            <if test="thirdLevelApproverDepartment != null  and thirdLevelApproverDepartment != ''"> and a.third_level_approver_department = #{thirdLevelApproverDepartment}</if>
+            <if test="thirdLevelApprovalTime != null "> and a.third_level_approval_time = #{thirdLevelApprovalTime}</if>
+            <if test="thirdLevelApprovalComments != null  and thirdLevelApprovalComments != ''"> and a.third_level_approval_comments = #{thirdLevelApprovalComments}</if>
+            <if test="currentApproverDepartment != null  and currentApproverDepartment != ''"> and a.current_approver_department = #{currentApproverDepartment}</if>
+            <if test="thirdLevelApprovalStatus != null  and thirdLevelApprovalStatus != ''"> and a.third_level_approval_status = #{thirdLevelApprovalStatus}</if>
+            <if test="thirdLevelActApprover != null  and thirdLevelActApprover != ''"> and a.third_level_act_approver = #{thirdLevelActApprover}</if>
+            <if test="currentApprovalStatus != null  and currentApprovalStatus != ''"> and a.current_approval_status = #{currentApprovalStatus}</if>
+            <if test="approvalDocumentCreationTime != null "> and a.approval_document_creation_time = #{approvalDocumentCreationTime}</if>
+            <if test="creatorDepartment != null  and creatorDepartment != ''"> and a.creator_department = #{creatorDepartment}</if>
+            <if test="keyword != null  and keyword != ''"> and ( a.approval_subject like concat(#{keyword}, '%')
+                or a.approval_number like concat(#{keyword}, '%'))
+            </if>
+            <if test="filterStatus != null  and filterStatus == 'apply'">
+                and a.creator = #{currentUser}
+            </if>
+            <if test="filterStatus != null  and filterStatus == 'wait'">
+                and MATCH(a.current_approver) AGAINST(concat('"', #{currentUserAndDept}, '"') IN BOOLEAN MODE)
+                and a.process_status != '审批完成'
+            </if>
+            <if test="filterStatus != null  and filterStatus == 'approved'">
+                and (
+                 MATCH(a.first_level_act_approver) AGAINST(concat('"', #{currentUserAndDept}, '"') IN BOOLEAN MODE)
+                 or MATCH(a.second_level_act_approver) AGAINST(concat('"', #{currentUserAndDept}, '"') IN BOOLEAN MODE)
+                )
+            </if>
+            <if test="params.beginCreationTime != null and params.beginCreationTime != '' and params.endCreationTime != null and params.endCreationTime != ''">
+                and a.creation_time between #{params.beginCreationTime} and #{params.endCreationTime}
+            </if>
+
+        </where>
+        order by a.id desc
+    </select>
+    
+    <select id="selectApprovalProcessInfoById" parameterType="Long" resultMap="ApprovalProcessInfoResult">
+        <include refid="selectApprovalProcessInfoVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertApprovalProcessInfo" parameterType="ApprovalProcessInfo" useGeneratedKeys="true" keyProperty="id">
+        insert into approval_process_info
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="approvalSubject != null">approval_subject,</if>
+            <if test="approvalNumber != null">approval_number,</if>
+            <if test="firstLevelApprover != null">first_level_approver,</if>
+            <if test="approvalId != null">approval_id,</if>
+            <if test="firstLevelApproverDepartment != null">first_level_approver_department,</if>
+            <if test="firstLevelApprovalTime != null">first_level_approval_time,</if>
+            <if test="firstLevelActApprover != null">first_level_act_approver,</if>
+            <if test="firstLevelApprovalComments != null">first_level_approval_comments,</if>
+            <if test="firstLevelApprovalStatus != null">first_level_approval_status,</if>
+            <if test="secondLevelApprover != null">second_level_approver,</if>
+            <if test="secondLevelApproverDepartment != null">second_level_approver_department,</if>
+            <if test="secondLevelApprovalTime != null">second_level_approval_time,</if>
+            <if test="secondLevelApprovalComments != null">second_level_approval_comments,</if>
+            <if test="thirdLevelApprover != null">third_level_approver,</if>
+            <if test="secondLevelApprovalStatus != null">second_level_approval_status,</if>
+            <if test="secondLevelActApprover != null">second_level_act_approver,</if>
+            <if test="thirdLevelApproverDepartment != null">third_level_approver_department,</if>
+            <if test="thirdLevelApprovalTime != null">third_level_approval_time,</if>
+            <if test="thirdLevelApprovalComments != null">third_level_approval_comments,</if>
+            <if test="currentApproverDepartment != null">current_approver_department,</if>
+            <if test="thirdLevelApprovalStatus != null">third_level_approval_status,</if>
+            <if test="currentApprover != null">current_approver,</if>
+            <if test="thirdLevelActApprover != null">third_level_act_approver,</if>
+            <if test="currentApprovalStatus != null">current_approval_status,</if>
+            <if test="approvalDocumentCreationTime != null">approval_document_creation_time,</if>
+            <if test="creator != null">creator,</if>
+            <if test="creationTime != null">creation_time,</if>
+            <if test="creatorDepartment != null">creator_department,</if>
+            <if test="modifier != null">modifier,</if>
+            <if test="modificationTime != null">modification_time,</if>
+            <if test="processStatus != null">process_status,</if>
+            <if test="approveDesc != null">approve_desc,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="approvalSubject != null">#{approvalSubject},</if>
+            <if test="approvalNumber != null">#{approvalNumber},</if>
+            <if test="firstLevelApprover != null">#{firstLevelApprover},</if>
+            <if test="approvalId != null">#{approvalId},</if>
+            <if test="firstLevelApproverDepartment != null">#{firstLevelApproverDepartment},</if>
+            <if test="firstLevelApprovalTime != null">#{firstLevelApprovalTime},</if>
+            <if test="firstLevelActApprover != null">#{firstLevelActApprover},</if>
+            <if test="firstLevelApprovalComments != null">#{firstLevelApprovalComments},</if>
+            <if test="firstLevelApprovalStatus != null">#{firstLevelApprovalStatus},</if>
+            <if test="secondLevelApprover != null">#{secondLevelApprover},</if>
+            <if test="secondLevelApproverDepartment != null">#{secondLevelApproverDepartment},</if>
+            <if test="secondLevelApprovalTime != null">#{secondLevelApprovalTime},</if>
+            <if test="secondLevelApprovalComments != null">#{secondLevelApprovalComments},</if>
+            <if test="thirdLevelApprover != null">#{thirdLevelApprover},</if>
+            <if test="secondLevelApprovalStatus != null">#{secondLevelApprovalStatus},</if>
+            <if test="secondLevelActApprover != null">#{secondLevelActApprover},</if>
+            <if test="thirdLevelApproverDepartment != null">#{thirdLevelApproverDepartment},</if>
+            <if test="thirdLevelApprovalTime != null">#{thirdLevelApprovalTime},</if>
+            <if test="thirdLevelApprovalComments != null">#{thirdLevelApprovalComments},</if>
+            <if test="currentApproverDepartment != null">#{currentApproverDepartment},</if>
+            <if test="thirdLevelApprovalStatus != null">#{thirdLevelApprovalStatus},</if>
+            <if test="currentApprover != null">#{currentApprover},</if>
+            <if test="thirdLevelActApprover != null">#{thirdLevelActApprover},</if>
+            <if test="currentApprovalStatus != null">#{currentApprovalStatus},</if>
+            <if test="approvalDocumentCreationTime != null">#{approvalDocumentCreationTime},</if>
+            <if test="creator != null">#{creator},</if>
+            <if test="creationTime != null">#{creationTime},</if>
+            <if test="creatorDepartment != null">#{creatorDepartment},</if>
+            <if test="modifier != null">#{modifier},</if>
+            <if test="modificationTime != null">#{modificationTime},</if>
+            <if test="processStatus != null">#{processStatus},</if>
+            <if test="approveDesc != null">#{approveDesc},</if>
+        </trim>
+    </insert>
+
+
+    <update id="updateApprovalProcessInfoWithoutNullCheck" parameterType="ApprovalProcessInfo">
+        update approval_process_info
+        <trim prefix="SET" suffixOverrides=",">
+            approval_subject = #{approvalSubject},
+            approval_number = #{approvalNumber},
+            first_level_approver = #{firstLevelApprover},
+            approval_id = #{approvalId},
+            first_level_approver_department = #{firstLevelApproverDepartment},
+            first_level_approval_time = #{firstLevelApprovalTime},
+            first_level_act_approver = #{firstLevelActApprover},
+            first_level_approval_comments = #{firstLevelApprovalComments},
+            first_level_approval_status = #{firstLevelApprovalStatus},
+            second_level_approver = #{secondLevelApprover},
+            second_level_approver_department = #{secondLevelApproverDepartment},
+            second_level_approval_time = #{secondLevelApprovalTime},
+            second_level_approval_comments = #{secondLevelApprovalComments},
+            third_level_approver = #{thirdLevelApprover},
+            second_level_approval_status = #{secondLevelApprovalStatus},
+            second_level_act_approver = #{secondLevelActApprover},
+            third_level_approver_department = #{thirdLevelApproverDepartment},
+            third_level_approval_time = #{thirdLevelApprovalTime},
+            third_level_approval_comments = #{thirdLevelApprovalComments},
+            current_approver_department = #{currentApproverDepartment},
+            third_level_approval_status = #{thirdLevelApprovalStatus},
+            current_approver = #{currentApprover},
+            third_level_act_approver = #{thirdLevelActApprover},
+            current_approval_status = #{currentApprovalStatus},
+            approval_document_creation_time = #{approvalDocumentCreationTime},
+            modifier = #{modifier},
+            modification_time = #{modificationTime},
+            process_status = #{processStatus},
+            approve_desc = #{approveDesc},
+        </trim>
+        where id = #{id}
+    </update>
+
+    <update id="updateApprovalProcessInfo" parameterType="ApprovalProcessInfo">
+        update approval_process_info
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="approvalSubject != null">approval_subject = #{approvalSubject},</if>
+            <if test="approvalNumber != null">approval_number = #{approvalNumber},</if>
+            <if test="firstLevelApprover != null">first_level_approver = #{firstLevelApprover},</if>
+            <if test="approvalId != null">approval_id = #{approvalId},</if>
+            <if test="firstLevelApproverDepartment != null">first_level_approver_department = #{firstLevelApproverDepartment},</if>
+            <if test="firstLevelApprovalTime != null">first_level_approval_time = #{firstLevelApprovalTime},</if>
+            <if test="firstLevelActApprover != null">first_level_act_approver = #{firstLevelActApprover},</if>
+            <if test="firstLevelApprovalComments != null">first_level_approval_comments = #{firstLevelApprovalComments},</if>
+            <if test="firstLevelApprovalStatus != null">first_level_approval_status = #{firstLevelApprovalStatus},</if>
+            <if test="secondLevelApprover != null">second_level_approver = #{secondLevelApprover},</if>
+            <if test="secondLevelApproverDepartment != null">second_level_approver_department = #{secondLevelApproverDepartment},</if>
+            <if test="secondLevelApprovalTime != null">second_level_approval_time = #{secondLevelApprovalTime},</if>
+            <if test="secondLevelApprovalComments != null">second_level_approval_comments = #{secondLevelApprovalComments},</if>
+            <if test="thirdLevelApprover != null">third_level_approver = #{thirdLevelApprover},</if>
+            <if test="secondLevelApprovalStatus != null">second_level_approval_status = #{secondLevelApprovalStatus},</if>
+            <if test="secondLevelActApprover != null">second_level_act_approver = #{secondLevelActApprover},</if>
+            <if test="thirdLevelApproverDepartment != null">third_level_approver_department = #{thirdLevelApproverDepartment},</if>
+            <if test="thirdLevelApprovalTime != null">third_level_approval_time = #{thirdLevelApprovalTime},</if>
+            <if test="thirdLevelApprovalComments != null">third_level_approval_comments = #{thirdLevelApprovalComments},</if>
+            <if test="currentApproverDepartment != null">current_approver_department = #{currentApproverDepartment},</if>
+            <if test="thirdLevelApprovalStatus != null">third_level_approval_status = #{thirdLevelApprovalStatus},</if>
+            <if test="currentApprover != null">current_approver = #{currentApprover},</if>
+            <if test="thirdLevelActApprover != null">third_level_act_approver = #{thirdLevelActApprover},</if>
+            <if test="currentApprovalStatus != null">current_approval_status = #{currentApprovalStatus},</if>
+            <if test="approvalDocumentCreationTime != null">approval_document_creation_time = #{approvalDocumentCreationTime},</if>
+            <if test="creator != null">creator = #{creator},</if>
+            <if test="creationTime != null">creation_time = #{creationTime},</if>
+            <if test="creatorDepartment != null">creator_department = #{creatorDepartment},</if>
+            <if test="modifier != null">modifier = #{modifier},</if>
+            <if test="modificationTime != null">modification_time = #{modificationTime},</if>
+            <if test="processStatus != null">process_status = #{processStatus},</if>
+            <if test="approveDesc != null">approve_desc = #{approveDesc},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteApprovalProcessInfoById" parameterType="Long">
+        delete from approval_process_info where id = #{id}
+    </delete>
+
+    <delete id="deleteApprovalProcessInfoByIds" parameterType="String">
+        delete from approval_process_info where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <delete id="deleteApprovalProcessInfoByRecall" >
+        delete from approval_process_info where approval_subject = #{approvalSubject} and approval_number = #{approvalNumber}
+    </delete>
+
+    <select id="selectApprovalProcessInfoByAudit"  resultMap="ApprovalProcessInfoResult">
+        <include refid="selectApprovalProcessInfoVo"/>
+        where approval_subject = #{approvalSubject} and approval_number = #{approvalNumber}
+    </select>
+</mapper>

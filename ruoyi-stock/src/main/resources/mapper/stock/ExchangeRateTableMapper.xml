@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.stock.mapper.ExchangeRateTableMapper">
+    
+    <resultMap type="ExchangeRateTable" id="ExchangeRateTableResult">
+        <result property="id"    column="id"    />
+        <result property="baseCurrency"    column="base_currency"    />
+        <result property="exchangeCurrency"    column="exchange_currency"    />
+        <result property="startDate"    column="start_date"    />
+        <result property="endDate"    column="end_date"    />
+        <result property="exchangeRate"    column="exchange_rate"    />
+        <result property="formStatus"    column="form_status"    />
+        <result property="remark"    column="remark"    />
+        <result property="approver"    column="approver"    />
+        <result property="approvalDate"    column="approval_date"    />
+        <result property="creator"    column="creator"    />
+        <result property="creationTime"    column="creation_time"    />
+        <result property="modifier"    column="modifier"    />
+        <result property="modificationTime"    column="modification_time"    />
+    </resultMap>
+
+    <sql id="selectExchangeRateTableVo">
+         select a.id, a.base_currency, a.exchange_currency, a.start_date, a.end_date, a.exchange_rate, a.form_status, a.remark, a.approver, a.approval_date, a.creator, a.creation_time, a.modifier, a.modification_time from exchange_rate_table a
+    </sql>
+
+    <select id="selectExchangeRateTableList" parameterType="ExchangeRateTable"  resultMap="ExchangeRateTableResult" >
+        <include refid="selectExchangeRateTableVo"/>
+        <where>  
+            <if test="id != null "> and a.id = #{id}</if>
+            <if test="baseCurrency != null  and baseCurrency != ''"> and a.base_currency = #{baseCurrency}</if>
+            <if test="exchangeCurrency != null  and exchangeCurrency != ''"> and a.exchange_currency = #{exchangeCurrency}</if>
+            <if test="startDate != null "> and a.start_date = #{startDate}</if>
+            <if test="endDate != null "> and a.end_date = #{endDate}</if>
+            <if test="exchangeRate != null "> and a.exchange_rate = #{exchangeRate}</if>
+            <if test="formStatus != null  and formStatus != ''"> and a.form_status = #{formStatus}</if>
+            <if test="remark != null  and remark != ''"> and a.remark = #{remark}</if>
+            <if test="approver != null  and approver != ''"> and a.approver = #{approver}</if>
+            <if test="approvalDate != null "> and a.approval_date = #{approvalDate}</if>
+            <if test="creator != null  and creator != ''"> and a.creator = #{creator}</if>
+            <if test="creationTime != null "> and a.creation_time = #{creationTime}</if>
+            <if test="modifier != null  and modifier != ''"> and a.modifier = #{modifier}</if>
+            <if test="modificationTime != null "> and a.modification_time = #{modificationTime}</if>
+        </where>
+        order by a.id desc
+    </select>
+    
+    <select id="selectExchangeRateTableById" parameterType="Long" resultMap="ExchangeRateTableResult">
+        <include refid="selectExchangeRateTableVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertExchangeRateTable" parameterType="ExchangeRateTable" useGeneratedKeys="true" keyProperty="id">
+        insert into exchange_rate_table
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="baseCurrency != null">base_currency,</if>
+            <if test="exchangeCurrency != null">exchange_currency,</if>
+            <if test="startDate != null">start_date,</if>
+            <if test="endDate != null">end_date,</if>
+            <if test="exchangeRate != null">exchange_rate,</if>
+            <if test="formStatus != null">form_status,</if>
+            <if test="remark != null">remark,</if>
+            <if test="approver != null">approver,</if>
+            <if test="approvalDate != null">approval_date,</if>
+            <if test="creator != null">creator,</if>
+            <if test="creationTime != null">creation_time,</if>
+            <if test="modifier != null">modifier,</if>
+            <if test="modificationTime != null">modification_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="baseCurrency != null">#{baseCurrency},</if>
+            <if test="exchangeCurrency != null">#{exchangeCurrency},</if>
+            <if test="startDate != null">#{startDate},</if>
+            <if test="endDate != null">#{endDate},</if>
+            <if test="exchangeRate != null">#{exchangeRate},</if>
+            <if test="formStatus != null">#{formStatus},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="approver != null">#{approver},</if>
+            <if test="approvalDate != null">#{approvalDate},</if>
+            <if test="creator != null">#{creator},</if>
+            <if test="creationTime != null">#{creationTime},</if>
+            <if test="modifier != null">#{modifier},</if>
+            <if test="modificationTime != null">#{modificationTime},</if>
+         </trim>
+    </insert>
+
+
+    <update id="updateExchangeRateTableWithoutNullCheck" parameterType="ExchangeRateTable">
+        update exchange_rate_table
+        <trim prefix="SET" suffixOverrides=",">
+                base_currency = #{baseCurrency},
+                exchange_currency = #{exchangeCurrency},
+                start_date = #{startDate},
+                end_date = #{endDate},
+                exchange_rate = #{exchangeRate},
+                form_status = #{formStatus},
+                remark = #{remark},
+                approver = #{approver},
+                approval_date = #{approvalDate},
+                modifier = #{modifier},
+                modification_time = #{modificationTime},
+        </trim>
+        where id = #{id}
+    </update>
+
+    <update id="updateExchangeRateTable" parameterType="ExchangeRateTable">
+        update exchange_rate_table
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="baseCurrency != null">base_currency = #{baseCurrency},</if>
+            <if test="exchangeCurrency != null">exchange_currency = #{exchangeCurrency},</if>
+            <if test="startDate != null">start_date = #{startDate},</if>
+            <if test="endDate != null">end_date = #{endDate},</if>
+            <if test="exchangeRate != null">exchange_rate = #{exchangeRate},</if>
+            <if test="formStatus != null">form_status = #{formStatus},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="approver != null">approver = #{approver},</if>
+            <if test="approvalDate != null">approval_date = #{approvalDate},</if>
+            <if test="creator != null">creator = #{creator},</if>
+            <if test="creationTime != null">creation_time = #{creationTime},</if>
+            <if test="modifier != null">modifier = #{modifier},</if>
+            <if test="modificationTime != null">modification_time = #{modificationTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteExchangeRateTableById" parameterType="Long">
+        delete from exchange_rate_table where id = #{id}
+    </delete>
+
+    <delete id="deleteExchangeRateTableByIds" parameterType="String">
+        delete from exchange_rate_table where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.stock.mapper.ProductionTaskAddedMapper">
+    
+    <resultMap type="ProductionTaskAdded" id="ProductionTaskAddedResult">
+        <result property="id"    column="id"    />
+        <result property="salesMainId"    column="sales_main_id"    />
+        <result property="salesDetailId"    column="sales_detail_id"    />
+        <result property="productionPlanId"    column="production_plan_id"    />
+        <result property="productionRouteId"    column="production_route_id"    />
+        <result property="productionRouteType"    column="production_route_type"    />
+        <result property="productionTaskDetailId"    column="production_task_detail_id"    />
+        <result property="standardOrder"    column="standard_order"    />
+        <result property="factory"    column="factory"    />
+        <result property="productionOrderNo"    column="production_order_no"    />
+        <result property="ironFixedShipDate"    column="iron_fixed_ship_date"    />
+        <result property="productNo"    column="product_no"    />
+        <result property="processCode"    column="process_code"    />
+        <result property="processName"    column="process_name"    />
+        <result property="colorNumber"    column="color_number"    />
+        <result property="workCenter"    column="work_center"    />
+        <result property="moldCode"    column="mold_code"    />
+        <result property="productionNumber"    column="production_number"    />
+        <result property="producedQuantity"    column="produced_quantity"    />
+        <result property="remainingQuantity"    column="remaining_quantity"    />
+        <result property="productionPcNumber"    column="production_pc_number"    />
+        <result property="originalOrderQuantity"    column="original_order_quantity"    />
+        <result property="unit"    column="unit"    />
+        <result property="nextDepartment"    column="next_department"    />
+        <result property="temporaryTask"    column="temporary_task"    />
+        <result property="documentStatus"    column="document_status"    />
+        <result property="creator"    column="creator"    />
+        <result property="creationDate"    column="creation_date"    />
+        <result property="approvalDate"    column="approval_date"    />
+        <result property="approver"    column="approver"    />
+        <result property="modifier"    column="modifier"    />
+        <result property="modificationDate"    column="modification_date"    />
+    </resultMap>
+
+    <sql id="selectProductionTaskAddedVo">
+        select a.id, a.sales_main_id, a.sales_detail_id, a.production_plan_id, a.production_route_id, a.production_route_type, a.production_task_detail_id, a.standard_order, a.factory, a.production_order_no, a.iron_fixed_ship_date, a.product_no, a.process_code, a.process_name, a.color_number, a.work_center, a.mold_code, a.production_number, a.produced_quantity, a.remaining_quantity, a.production_pc_number, a.original_order_quantity, a.unit, a.next_department, a.temporary_task, a.document_status, a.creator, a.creation_date, a.approval_date, a.approver, a.modifier, a.modification_date from production_task_added a
+    </sql>
+
+    <select id="selectProductionTaskAddedList" parameterType="ProductionTaskAdded"  resultMap="ProductionTaskAddedResult" >
+        <include refid="selectProductionTaskAddedVo"/>
+        <where>  
+            <if test="salesMainId != null "> and a.sales_main_id = #{salesMainId}</if>
+            <if test="salesDetailId != null "> and a.sales_detail_id = #{salesDetailId}</if>
+            <if test="productionPlanId != null "> and a.production_plan_id = #{productionPlanId}</if>
+            <if test="productionRouteId != null "> and a.production_route_id = #{productionRouteId}</if>
+            <if test="productionRouteType != null  and productionRouteType != ''"> and a.production_route_type = #{productionRouteType}</if>
+            <if test="productionTaskDetailId != null "> and a.production_task_detail_id = #{productionTaskDetailId}</if>
+            <if test="standardOrder != null  and standardOrder != ''"> and a.standard_order = #{standardOrder}</if>
+            <if test="factory != null  and factory != ''"> and a.factory = #{factory}</if>
+            <if test="productionOrderNo != null  and productionOrderNo != ''"> and a.production_order_no = #{productionOrderNo}</if>
+            <if test="ironFixedShipDate != null "> and a.iron_fixed_ship_date = #{ironFixedShipDate}</if>
+            <if test="productNo != null  and productNo != ''"> and a.product_no = #{productNo}</if>
+            <if test="processCode != null  and processCode != ''"> and a.process_code = #{processCode}</if>
+            <if test="processName != null  and processName != ''"> and a.process_name like concat('%', #{processName}, '%')</if>
+            <if test="colorNumber != null  and colorNumber != ''"> and a.color_number = #{colorNumber}</if>
+            <if test="workCenter != null  and workCenter != ''"> and a.work_center = #{workCenter}</if>
+            <if test="moldCode != null  and moldCode != ''"> and a.mold_code = #{moldCode}</if>
+            <if test="productionNumber != null "> and a.production_number = #{productionNumber}</if>
+            <if test="producedQuantity != null "> and a.produced_quantity = #{producedQuantity}</if>
+            <if test="remainingQuantity != null "> and a.remaining_quantity = #{remainingQuantity}</if>
+            <if test="productionPcNumber != null "> and a.production_pc_number = #{productionPcNumber}</if>
+            <if test="originalOrderQuantity != null "> and a.original_order_quantity = #{originalOrderQuantity}</if>
+            <if test="unit != null  and unit != ''"> and a.unit = #{unit}</if>
+            <if test="nextDepartment != null  and nextDepartment != ''"> and a.next_department = #{nextDepartment}</if>
+            <if test="temporaryTask != null  and temporaryTask != ''"> and a.temporary_task = #{temporaryTask}</if>
+            <if test="documentStatus != null  and documentStatus != ''"> and a.document_status = #{documentStatus}</if>
+            <if test="creator != null  and creator != ''"> and a.creator = #{creator}</if>
+            <if test="creationDate != null "> and a.creation_date = #{creationDate}</if>
+            <if test="approvalDate != null "> and a.approval_date = #{approvalDate}</if>
+            <if test="approver != null  and approver != ''"> and a.approver = #{approver}</if>
+            <if test="modifier != null  and modifier != ''"> and a.modifier = #{modifier}</if>
+            <if test="modificationDate != null "> and a.modification_date = #{modificationDate}</if>
+        </where>
+        order by a.id desc
+    </select>
+    
+    <select id="selectProductionTaskAddedById" parameterType="Long" resultMap="ProductionTaskAddedResult">
+        <include refid="selectProductionTaskAddedVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertProductionTaskAdded" parameterType="ProductionTaskAdded" useGeneratedKeys="true" keyProperty="id">
+        insert into production_task_added
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="salesMainId != null">sales_main_id,</if>
+            <if test="salesDetailId != null">sales_detail_id,</if>
+            <if test="productionPlanId != null">production_plan_id,</if>
+            <if test="productionRouteId != null">production_route_id,</if>
+            <if test="productionRouteType != null">production_route_type,</if>
+            <if test="productionTaskDetailId != null">production_task_detail_id,</if>
+            <if test="standardOrder != null">standard_order,</if>
+            <if test="factory != null">factory,</if>
+            <if test="productionOrderNo != null">production_order_no,</if>
+            <if test="ironFixedShipDate != null">iron_fixed_ship_date,</if>
+            <if test="productNo != null and productNo != ''">product_no,</if>
+            <if test="processCode != null">process_code,</if>
+            <if test="processName != null">process_name,</if>
+            <if test="colorNumber != null">color_number,</if>
+            <if test="workCenter != null">work_center,</if>
+            <if test="moldCode != null">mold_code,</if>
+            <if test="productionNumber != null">production_number,</if>
+            <if test="producedQuantity != null">produced_quantity,</if>
+            <if test="remainingQuantity != null">remaining_quantity,</if>
+            <if test="productionPcNumber != null">production_pc_number,</if>
+            <if test="originalOrderQuantity != null">original_order_quantity,</if>
+            <if test="unit != null">unit,</if>
+            <if test="nextDepartment != null">next_department,</if>
+            <if test="temporaryTask != null">temporary_task,</if>
+            <if test="documentStatus != null">document_status,</if>
+            <if test="creator != null">creator,</if>
+            <if test="creationDate != null">creation_date,</if>
+            <if test="approvalDate != null">approval_date,</if>
+            <if test="approver != null">approver,</if>
+            <if test="modifier != null">modifier,</if>
+            <if test="modificationDate != null">modification_date,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="salesMainId != null">#{salesMainId},</if>
+            <if test="salesDetailId != null">#{salesDetailId},</if>
+            <if test="productionPlanId != null">#{productionPlanId},</if>
+            <if test="productionRouteId != null">#{productionRouteId},</if>
+            <if test="productionRouteType != null">#{productionRouteType},</if>
+            <if test="productionTaskDetailId != null">#{productionTaskDetailId},</if>
+            <if test="standardOrder != null">#{standardOrder},</if>
+            <if test="factory != null">#{factory},</if>
+            <if test="productionOrderNo != null">#{productionOrderNo},</if>
+            <if test="ironFixedShipDate != null">#{ironFixedShipDate},</if>
+            <if test="productNo != null and productNo != ''">#{productNo},</if>
+            <if test="processCode != null">#{processCode},</if>
+            <if test="processName != null">#{processName},</if>
+            <if test="colorNumber != null">#{colorNumber},</if>
+            <if test="workCenter != null">#{workCenter},</if>
+            <if test="moldCode != null">#{moldCode},</if>
+            <if test="productionNumber != null">#{productionNumber},</if>
+            <if test="producedQuantity != null">#{producedQuantity},</if>
+            <if test="remainingQuantity != null">#{remainingQuantity},</if>
+            <if test="productionPcNumber != null">#{productionPcNumber},</if>
+            <if test="originalOrderQuantity != null">#{originalOrderQuantity},</if>
+            <if test="unit != null">#{unit},</if>
+            <if test="nextDepartment != null">#{nextDepartment},</if>
+            <if test="temporaryTask != null">#{temporaryTask},</if>
+            <if test="documentStatus != null">#{documentStatus},</if>
+            <if test="creator != null">#{creator},</if>
+            <if test="creationDate != null">#{creationDate},</if>
+            <if test="approvalDate != null">#{approvalDate},</if>
+            <if test="approver != null">#{approver},</if>
+            <if test="modifier != null">#{modifier},</if>
+            <if test="modificationDate != null">#{modificationDate},</if>
+         </trim>
+    </insert>
+
+
+    <update id="updateProductionTaskAddedWithoutNullCheck" parameterType="ProductionTaskAdded">
+        update production_task_added
+        <trim prefix="SET" suffixOverrides=",">
+            sales_main_id = #{salesMainId},
+            sales_detail_id = #{salesDetailId},
+            production_plan_id = #{productionPlanId},
+            production_route_id = #{productionRouteId},
+            production_route_type = #{productionRouteType},
+            production_task_detail_id = #{productionTaskDetailId},
+            standard_order = #{standardOrder},
+            factory = #{factory},
+            production_order_no = #{productionOrderNo},
+            iron_fixed_ship_date = #{ironFixedShipDate},
+            product_no = #{productNo},
+            process_code = #{processCode},
+            process_name = #{processName},
+            color_number = #{colorNumber},
+            work_center = #{workCenter},
+            mold_code = #{moldCode},
+            production_number = #{productionNumber},
+            produced_quantity = #{producedQuantity},
+            remaining_quantity = #{remainingQuantity},
+            production_pc_number = #{productionPcNumber},
+            original_order_quantity = #{originalOrderQuantity},
+            unit = #{unit},
+            next_department = #{nextDepartment},
+            temporary_task = #{temporaryTask},
+            document_status = #{documentStatus},
+            approval_date = #{approvalDate},
+            approver = #{approver},
+            modifier = #{modifier},
+            modification_date = #{modificationDate},
+        </trim>
+        where id = #{id}
+    </update>
+
+    <update id="updateProductionTaskAdded" parameterType="ProductionTaskAdded">
+        update production_task_added
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="salesMainId != null">sales_main_id = #{salesMainId},</if>
+            <if test="salesDetailId != null">sales_detail_id = #{salesDetailId},</if>
+            <if test="productionPlanId != null">production_plan_id = #{productionPlanId},</if>
+            <if test="productionRouteId != null">production_route_id = #{productionRouteId},</if>
+            <if test="productionRouteType != null">production_route_type = #{productionRouteType},</if>
+            <if test="productionTaskDetailId != null">production_task_detail_id = #{productionTaskDetailId},</if>
+            <if test="standardOrder != null">standard_order = #{standardOrder},</if>
+            <if test="factory != null">factory = #{factory},</if>
+            <if test="productionOrderNo != null">production_order_no = #{productionOrderNo},</if>
+            <if test="ironFixedShipDate != null">iron_fixed_ship_date = #{ironFixedShipDate},</if>
+            <if test="productNo != null and productNo != ''">product_no = #{productNo},</if>
+            <if test="processCode != null">process_code = #{processCode},</if>
+            <if test="processName != null">process_name = #{processName},</if>
+            <if test="colorNumber != null">color_number = #{colorNumber},</if>
+            <if test="workCenter != null">work_center = #{workCenter},</if>
+            <if test="moldCode != null">mold_code = #{moldCode},</if>
+            <if test="productionNumber != null">production_number = #{productionNumber},</if>
+            <if test="producedQuantity != null">produced_quantity = #{producedQuantity},</if>
+            <if test="remainingQuantity != null">remaining_quantity = #{remainingQuantity},</if>
+            <if test="productionPcNumber != null">production_pc_number = #{productionPcNumber},</if>
+            <if test="originalOrderQuantity != null">original_order_quantity = #{originalOrderQuantity},</if>
+            <if test="unit != null">unit = #{unit},</if>
+            <if test="nextDepartment != null">next_department = #{nextDepartment},</if>
+            <if test="temporaryTask != null">temporary_task = #{temporaryTask},</if>
+            <if test="documentStatus != null">document_status = #{documentStatus},</if>
+            <if test="creator != null">creator = #{creator},</if>
+            <if test="creationDate != null">creation_date = #{creationDate},</if>
+            <if test="approvalDate != null">approval_date = #{approvalDate},</if>
+            <if test="approver != null">approver = #{approver},</if>
+            <if test="modifier != null">modifier = #{modifier},</if>
+            <if test="modificationDate != null">modification_date = #{modificationDate},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteProductionTaskAddedById" parameterType="Long">
+        delete from production_task_added where id = #{id}
+    </delete>
+
+    <delete id="deleteProductionTaskAddedByIds" parameterType="String">
+        delete from production_task_added where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <delete id="deleteProductionTaskMaterialByProductionTaskAddedId" parameterType="Long">
+        delete from production_task_material where production_task_added_id = #{productionTaskAddedId}
+    </delete>
+
+    <delete id="deleteProductionTaskRouteByProductionTaskAddedId" parameterType="Long">
+        delete from production_task_route where production_task_added_id = #{productionTaskAddedId}
+    </delete>
+
+</mapper>

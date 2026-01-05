@@ -1,0 +1,326 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.stock.mapper.ProductionReportworkMapper">
+
+    <resultMap type="ProductionReportwork" id="ProductionReportworkResult">
+        <result property="id"    column="id"    />
+        <result property="productionTaskDetailId"    column="production_task_detail_id"    />
+        <result property="productionPlanProcessId"    column="production_plan_process_id"    />
+        <result property="productionPlanPackagingProcessId"    column="production_plan_packaging_process_id"    />
+        <result property="standardOrder"    column="standard_order"    />
+        <result property="productionOrder"    column="production_order"    />
+        <result property="materialId"    column="material_id"    />
+        <result property="materialCode"    column="material_code"    />
+        <result property="materialType"    column="material_type"    />
+        <result property="materialDescription"    column="material_description"    />
+        <result property="factory"    column="factory"    />
+        <result property="workCenter"    column="work_center"    />
+        <result property="productionDemandQuantity"    column="production_demand_quantity"    />
+        <result property="toolingCode"    column="tooling_code"    />
+        <result property="unproducedQuantity"    column="unproduced_quantity"    />
+        <result property="toolingName"    column="tooling_name"    />
+        <result property="producedQuantity"    column="produced_quantity"    />
+        <result property="processName"    column="process_name"    />
+        <result property="taskStatus"    column="task_status"    />
+        <result property="documentStatus"    column="document_status"    />
+        <result property="approvalDate"    column="approval_date"    />
+        <result property="color" column="color"/> <!-- 新增 -->
+        <result property="remark" column="remark"/> <!-- 新增 -->
+        <result property="reportingTime"    column="reporting_time"    />
+        <result property="approver"    column="approver"    />
+        <result property="reportingPerson"    column="reporting_person"    />
+        <result property="reportworkType"    column="reportwork_type"    />
+        <result property="creator"    column="creator"    />
+        <result property="creationDate"    column="creation_date"    />
+        <result property="modifier"    column="modifier"    />
+        <result property="modificationDate"    column="modification_date"    />
+        <result property="innerOrder"    column="inner_order"    />
+    </resultMap>
+
+    <resultMap id="ProductionReportworkProductionReportworkDetailsResult" type="ProductionReportwork" extends="ProductionReportworkResult">
+        <collection property="productionReportworkDetailsList" notNullColumn="sub_id" javaType="java.util.List" resultMap="ProductionReportworkDetailsResult" />
+    </resultMap>
+
+    <resultMap type="ProductionReportworkDetails" id="ProductionReportworkDetailsResult">
+        <result property="id"    column="sub_id"    />
+        <result property="productionReportworkId"    column="sub_production_reportwork_id"    />
+        <result property="productionTaskDetailId"    column="sub_production_task_detail_id"    />
+        <result property="productionOrder"    column="sub_production_order"    />
+        <result property="standardOrder"    column="sub_standard_order"    />
+        <result property="toolingCode"    column="sub_tooling_code"    />
+        <result property="toolingName"    column="sub_tooling_name"    />
+        <result property="processName"    column="sub_process_name"    />
+        <result property="employeeId"    column="sub_employee_id"    />
+        <result property="employeeNo"    column="sub_employee_no"    />
+        <result property="employeeName"    column="sub_employee_name"    />
+        <result property="producedQuantityPerWorker"    column="sub_produced_quantity_per_worker"    />
+        <result property="factory"    column="sub_factory"    />
+        <result property="unproducedQuantity"    column="sub_unproduced_quantity"    />
+        <result property="workCenter"    column="sub_work_center"    />
+        <result property="producedQuantity"    column="sub_produced_quantity"    />
+        <result property="productionQuantity"    column="sub_production_quantity"    />
+        <result property="unit"    column="sub_unit"    />
+        <result property="overrunQuantity"    column="sub_overrun_quantity"    />
+        <result property="unitPrice"    column="sub_unit_price"    />
+        <result property="materialId"    column="sub_material_id"    />
+        <result property="materialCode"    column="sub_material_code"    />
+        <result property="materialType"    column="sub_material_type"    />
+        <result property="materialDescription"    column="sub_material_description"    />
+        <result property="printingScreenCount"    column="sub_printing_screen_count"    />
+        <result property="colorNumber"    column="sub_color_number"    />
+        <result property="reportingTime"    column="sub_reporting_time"    />
+        <result property="reportingPerson"    column="sub_reporting_person"    />
+        <result property="creator"    column="sub_creator"    />
+        <result property="remarks"    column="sub_remarks"    />
+        <result property="creationDate"    column="sub_creation_date"    />
+        <result property="modifier"    column="sub_modifier"    />
+        <result property="modificationDate"    column="sub_modification_date"    />
+        <result property="productionDate" column="sub_production_date"/>
+        <result property="documentStatus"    column="sub_document_status"    />
+        <result property="taskStatus"    column="sub_task_status"    />
+        <result property="approvalDate"    column="sub_approval_date"    />
+        <result property="reportworkType"    column="sub_reportwork_type"    />
+        <result property="approver"    column="sub_approver"    />
+    </resultMap>
+
+    <sql id="selectProductionReportworkVo">
+        select a.*, b.id as sub_id from production_reportwork a left join production_reportwork_details b on b.production_reportwork_id = a.id
+    </sql>
+
+    <select id="selectProductionReportworkList" parameterType="ProductionReportwork"  resultMap="ProductionReportworkProductionReportworkDetailsResult" >
+        <include refid="selectProductionReportworkVo"/>
+        <where>
+            <if test="standardOrder != null  and standardOrder != ''"> and a.standard_order like concat('%', #{standardOrder}, '%')</if>
+            <if test="productionOrder != null  and productionOrder != ''"> and a.production_order like concat('%', #{productionOrder}, '%')</if>
+            <if test="materialCode != null  and materialCode != ''"> and a.material_code like concat('%', #{materialCode}, '%')</if>
+            <if test="materialDescription != null  and materialDescription != ''"> and a.material_description like concat('%', #{materialDescription}, '%')</if>
+            <if test="factory != null  and factory != ''"> and a.factory = #{factory}</if>
+            <if test="productionPlanProcessId != null  and productionPlanProcessId != ''"> and a.production_plan_process_id = #{productionPlanProcessId}</if>
+            <if test="workCenter != null  and workCenter != ''"> and a.work_center = #{workCenter}</if>
+            <if test="toolingCode != null  and toolingCode != ''"> and a.tooling_code = #{toolingCode}</if>
+            <if test="toolingName != null  and toolingName != ''"> and a.tooling_name like concat('%', #{toolingName}, '%')</if>
+            <if test="processName != null  and processName != ''"> and a.process_name like concat('%', #{processName}, '%')</if>
+            <if test="params.beginReportingTime != null and params.beginReportingTime != '' and params.endReportingTime != null and params.endReportingTime != ''"> and a.reporting_time between #{params.beginReportingTime} and #{params.endReportingTime}</if>
+            <if test="reportworkType != null  and reportworkType != ''"> and a.reportwork_type = #{reportworkType}</if>
+            <if test="innerOrder != null "> and a.inner_order = #{innerOrder}</if>
+            <if test="keyword != null  and keyword != ''"> and ( a.standard_order like concat(#{keyword}, '%')
+             or a.production_order like concat(#{keyword}, '%')
+             or a.material_code like concat(#{keyword}, '%'))</if>
+        </where>
+        order by a.id desc
+    </select>
+
+    <sql id="selectProductionReportworkWithDetails">
+        select a.id, a.production_task_detail_id, a.production_plan_process_id, a.production_plan_packaging_process_id, a.standard_order, a.production_order, a.material_id, a.material_code, a.material_type, a.material_description, a.factory, a.work_center, a.production_demand_quantity, a.tooling_code, a.unproduced_quantity, a.tooling_name, a.produced_quantity, a.process_name, a.task_status, a.document_status, a.approval_date, a.reporting_time, a.approver, a.reporting_person, a.reportwork_type, a.creator, a.creation_date, a.modifier, a.modification_date,
+               a.inner_order, a.color, a.remark, b.id as sub_id, b.production_reportwork_id as sub_production_reportwork_id, b.production_task_detail_id as sub_production_task_detail_id, b.production_order as sub_production_order, b.standard_order as sub_standard_order, b.tooling_code as sub_tooling_code, b.tooling_name as sub_tooling_name, b.process_name as sub_process_name, b.employee_id as sub_employee_id, b.employee_no as sub_employee_no, b.employee_name as sub_employee_name, b.produced_quantity_per_worker as sub_produced_quantity_per_worker, b.factory as sub_factory, b.unproduced_quantity as sub_unproduced_quantity, b.work_center as sub_work_center, b.produced_quantity as sub_produced_quantity, b.production_quantity as sub_production_quantity, b.unit as sub_unit, b.overrun_quantity as sub_overrun_quantity, b.unit_price as sub_unit_price, b.material_id as sub_material_id, b.material_code as sub_material_code, b.material_type as sub_material_type, b.material_description as sub_material_description, b.printing_screen_count as sub_printing_screen_count, b.color_number as sub_color_number, b.reporting_time as sub_reporting_time, b.reporting_person as sub_reporting_person, b.creator as sub_creator, b.remarks as sub_remarks, b.creation_date as sub_creation_date, b.modifier as sub_modifier, b.modification_date as sub_modification_date, b.production_date as sub_production_date, b.document_status as sub_document_status, b.task_status as sub_task_status, b.approval_date as sub_approval_date, b.reportwork_type as sub_reportwork_type, b.approver as sub_approver
+        from production_reportwork a
+                 left join production_reportwork_details b on b.production_reportwork_id = a.id
+
+    </sql>
+    <select id="selectProductionReportworkById" parameterType="Long" resultMap="ProductionReportworkProductionReportworkDetailsResult">
+        <include refid="selectProductionReportworkWithDetails"/>
+        where a.id = #{id}
+    </select>
+
+    <select id="selectProductionReportworkByProductionTaskDetailId" resultMap="ProductionReportworkProductionReportworkDetailsResult">
+        <include refid="selectProductionReportworkWithDetails"/>
+        where a.production_task_detail_id = #{productionTaskDetailId}
+    </select>
+
+    <insert id="insertProductionReportwork" parameterType="ProductionReportwork" useGeneratedKeys="true" keyProperty="id">
+        insert into production_reportwork
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="productionTaskDetailId != null">production_task_detail_id,</if>
+            <if test="productionPlanProcessId != null">production_plan_process_id,</if>
+            <if test="productionPlanPackagingProcessId != null">production_plan_packaging_process_id,</if>
+            <if test="standardOrder != null">standard_order,</if>
+            <if test="productionOrder != null">production_order,</if>
+            <if test="materialId != null">material_id,</if>
+            <if test="materialCode != null">material_code,</if>
+            <if test="materialType != null">material_type,</if>
+            <if test="materialDescription != null">material_description,</if>
+            <if test="factory != null">factory,</if>
+            <if test="workCenter != null">work_center,</if>
+            <if test="productionDemandQuantity != null">production_demand_quantity,</if>
+            <if test="toolingCode != null">tooling_code,</if>
+            <if test="unproducedQuantity != null">unproduced_quantity,</if>
+            <if test="toolingName != null">tooling_name,</if>
+            <if test="producedQuantity != null">produced_quantity,</if>
+            <if test="processName != null">process_name,</if>
+            <if test="taskStatus != null">task_status,</if>
+            <if test="documentStatus != null">document_status,</if>
+            <if test="approvalDate != null">approval_date,</if>
+            <if test="color != null">color,</if> 
+            <if test="remark != null">remark,</if> 
+            <if test="reportingTime != null">reporting_time,</if>
+            <if test="reportingPerson != null">reporting_person,</if>
+            <if test="approver != null">approver,</if>
+            <if test="reportworkType != null">reportwork_type,</if>
+            <if test="creator != null">creator,</if>
+            <if test="creationDate != null">creation_date,</if>
+            <if test="modifier != null">modifier,</if>
+            <if test="modificationDate != null">modification_date,</if>
+            <if test="innerOrder != null">inner_order,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="productionTaskDetailId != null">#{productionTaskDetailId},</if>
+            <if test="productionPlanProcessId != null">#{productionPlanProcessId},</if>
+            <if test="productionPlanPackagingProcessId != null">#{productionPlanPackagingProcessId},</if>
+            <if test="standardOrder != null">#{standardOrder},</if>
+            <if test="productionOrder != null">#{productionOrder},</if>
+            <if test="materialId != null">#{materialId},</if>
+            <if test="materialCode != null">#{materialCode},</if>
+            <if test="materialType != null">#{materialType},</if>
+            <if test="materialDescription != null">#{materialDescription},</if>
+            <if test="factory != null">#{factory},</if>
+            <if test="workCenter != null">#{workCenter},</if>
+            <if test="productionDemandQuantity != null">#{productionDemandQuantity},</if>
+            <if test="toolingCode != null">#{toolingCode},</if>
+            <if test="unproducedQuantity != null">#{unproducedQuantity},</if>
+            <if test="toolingName != null">#{toolingName},</if>
+            <if test="producedQuantity != null">#{producedQuantity},</if>
+            <if test="processName != null">#{processName},</if>
+            <if test="taskStatus != null">#{taskStatus},</if>
+            <if test="documentStatus != null">#{documentStatus},</if>
+            <if test="approvalDate != null">#{approvalDate},</if>
+            <if test="color != null">#{color},</if> 
+            <if test="remark != null">#{remark},</if> 
+            <if test="reportingTime != null">#{reportingTime},</if>
+            <if test="reportingPerson != null">#{reportingPerson},</if>
+            <if test="approver != null">#{approver},</if>
+            <if test="reportworkType != null">#{reportworkType},</if>
+            <if test="creator != null">#{creator},</if>
+            <if test="creationDate != null">#{creationDate},</if>
+            <if test="modifier != null">#{modifier},</if>
+            <if test="modificationDate != null">#{modificationDate},</if>
+            <if test="innerOrder != null">#{innerOrder},</if>
+        </trim>
+    </insert>
+
+
+    <update id="updateProductionReportworkWithoutNullCheck" parameterType="ProductionReportwork">
+        update production_reportwork
+        <trim prefix="SET" suffixOverrides=",">
+            production_task_detail_id = #{productionTaskDetailId},
+            production_plan_process_id = #{productionPlanProcessId},
+            production_plan_packaging_process_id = #{productionPlanPackagingProcessId},
+            standard_order = #{standardOrder},
+            production_order = #{productionOrder},
+            material_id = #{materialId},
+            material_code = #{materialCode},
+            material_type = #{materialType},
+            material_description = #{materialDescription},
+            factory = #{factory},
+            work_center = #{workCenter},
+            production_demand_quantity = #{productionDemandQuantity},
+            tooling_code = #{toolingCode},
+            unproduced_quantity = #{unproducedQuantity},
+            tooling_name = #{toolingName},
+            produced_quantity = #{producedQuantity},
+            process_name = #{processName},
+            task_status = #{taskStatus},
+            document_status = #{documentStatus},
+            approval_date = #{approvalDate},
+            reporting_time = #{reportingTime},
+            approver = #{approver},
+            reportwork_type = #{reportworkType},
+            reporting_person = #{reportingPerson},
+            modifier = #{modifier},
+            modification_date = #{modificationDate},
+            inner_order = #{innerOrder},
+            color = #{color},
+            remark = #{remark},
+        </trim>
+        where id = #{id}
+    </update>
+
+    <update id="updateProductionReportwork" parameterType="ProductionReportwork">
+        update production_reportwork
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="productionTaskDetailId != null">production_task_detail_id = #{productionTaskDetailId},</if>
+            <if test="productionPlanProcessId != null">production_plan_process_id = #{productionPlanProcessId},</if>
+            <if test="productionPlanPackagingProcessId != null">production_plan_packaging_process_id = #{productionPlanPackagingProcessId},</if>
+            <if test="standardOrder != null">standard_order = #{standardOrder},</if>
+            <if test="productionOrder != null">production_order = #{productionOrder},</if>
+            <if test="materialId != null">material_id = #{materialId},</if>
+            <if test="materialCode != null">material_code = #{materialCode},</if>
+            <if test="materialType != null">material_type = #{materialType},</if>
+            <if test="materialDescription != null">material_description = #{materialDescription},</if>
+            <if test="factory != null">factory = #{factory},</if>
+            <if test="workCenter != null">work_center = #{workCenter},</if>
+            <if test="productionDemandQuantity != null">production_demand_quantity = #{productionDemandQuantity},</if>
+            <if test="toolingCode != null">tooling_code = #{toolingCode},</if>
+            <if test="unproducedQuantity != null">unproduced_quantity = #{unproducedQuantity},</if>
+            <if test="toolingName != null">tooling_name = #{toolingName},</if>
+            <if test="producedQuantity != null">produced_quantity = #{producedQuantity},</if>
+            <if test="processName != null">process_name = #{processName},</if>
+            <if test="taskStatus != null">task_status = #{taskStatus},</if>
+            <if test="documentStatus != null">document_status = #{documentStatus},</if>
+            <if test="approvalDate != null">approval_date = #{approvalDate},</if>
+            <if test="color != null">color = #{color},</if>
+            <if test="remark != null">remark = #{remark},</if> 
+            <if test="reportingTime != null">reporting_time = #{reportingTime},</if>
+            <if test="approver != null">approver = #{approver},</if>
+            <if test="reportworkType != null">reportwork_type = #{reportworkType},</if>
+            <if test="reportingPerson != null">reporting_person = #{reportingPerson},</if>
+            <if test="creator != null">creator = #{creator},</if>
+            <if test="creationDate != null">creation_date = #{creationDate},</if>
+            <if test="modifier != null">modifier = #{modifier},</if>
+            <if test="modificationDate != null">modification_date = #{modificationDate},</if>
+            <if test="innerOrder != null">inner_order = #{innerOrder},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteProductionReportworkById" parameterType="Long">
+        delete from production_reportwork where id = #{id}
+    </delete>
+
+    <update id="completeProductionReportwork" parameterType="Long">
+        update production_reportwork set document_status = '2' where production_task_detail_id = #{productionTaskDetailId}
+    </update>
+
+
+    <delete id="deleteProductionReportworkByIds" parameterType="String">
+        delete from production_reportwork where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <delete id="deleteProductionReportworkDetailsByProductionReportworkIds" parameterType="String">
+        delete from production_reportwork_details where production_reportwork_id in
+        <foreach item="productionReportworkId" collection="array" open="(" separator="," close=")">
+            #{productionReportworkId}
+        </foreach>
+    </delete>
+
+    <delete id="deleteProductionReportworkDetailsByProductionReportworkId" parameterType="Long">
+        delete from production_reportwork_details where production_reportwork_id = #{productionReportworkId}
+    </delete>
+
+    <delete id="deleteProductionReportworkDetailsByProductionTaskDetailIds" parameterType="Long">
+         delete from production_reportwork_details where production_reportwork_id in (select id from production_reportwork where production_task_detail_id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+         )
+    </delete>
+
+    <delete id="deleteProductionReportworkByProductionTaskDetailIds" parameterType="Long">
+        delete from production_reportwork where production_task_detail_id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+
+    <insert id="batchProductionReportworkDetails">
+        insert into production_reportwork_details( id, production_reportwork_id, production_task_detail_id, production_order, standard_order, tooling_code, tooling_name, process_name, employee_id, employee_no, employee_name, factory, produced_quantity_per_worker, work_center, unproduced_quantity, produced_quantity, production_quantity, unit, overrun_quantity, unit_price, material_id, material_code, material_type, material_description, printing_screen_count, color_number, reporting_time, reporting_person, remarks, creator, creation_date, modifier, production_date, document_status, modification_date, task_status, approval_date, reportwork_type, approver, inner_order, work_wage) values
+        <foreach item="item" index="index" collection="list" separator=",">
+            ( #{item.id}, #{item.productionReportworkId}, #{item.productionTaskDetailId}, #{item.productionOrder}, #{item.standardOrder}, #{item.toolingCode}, #{item.toolingName}, #{item.processName}, #{item.employeeId}, #{item.employeeNo}, #{item.employeeName}, #{item.factory}, #{item.producedQuantityPerWorker}, #{item.workCenter}, #{item.unproducedQuantity}, #{item.producedQuantity}, #{item.productionQuantity}, #{item.unit}, #{item.overrunQuantity}, #{item.unitPrice}, #{item.materialId}, #{item.materialCode}, #{item.materialType}, #{item.materialDescription}, #{item.printingScreenCount}, #{item.colorNumber}, #{item.reportingTime}, #{item.reportingPerson}, #{item.remarks}, #{item.creator}, #{item.creationDate}, #{item.modifier}, #{item.productionDate}, #{item.documentStatus}, #{item.modificationDate}, #{item.taskStatus}, #{item.approvalDate}, #{item.reportworkType}, #{item.approver}, #{item.innerOrder}, #{item.workWage})
+        </foreach>
+    </insert>
+</mapper>

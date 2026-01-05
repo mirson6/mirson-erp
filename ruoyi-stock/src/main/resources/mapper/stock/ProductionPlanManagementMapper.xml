@@ -1,0 +1,343 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.stock.mapper.ProductionPlanManagementMapper">
+    
+    <resultMap type="ProductionPlanManagement" id="ProductionPlanManagementResult">
+        <result property="id"    column="id"    />
+        <result property="salesContractId"    column="sales_contract_id"    />
+        <result property="contractNumber"    column="contract_number"    />
+        <result property="salesDetailId"    column="sales_detail_id"    />
+        <result property="sizeBookId"    column="size_book_id"    />
+        <result property="sizeBookNumber"    column="size_book_number"    />
+        <result property="standardOrder"    column="standard_order"    />
+        <result property="salesNumber"    column="sales_number"    />
+        <result property="productNo"    column="product_no"    />
+        <result property="materialDescription"    column="material_description"    />
+        <result property="marking"    column="marking"    />
+        <result property="orderStatus"    column="order_status"    />
+        <result property="inspectionDate"    column="inspection_date"    />
+        <result property="projectNumber"    column="project_number"    />
+        <result property="branchFactory"    column="branch_factory"    />
+        <result property="foreignTrade"    column="foreign_trade"    />
+        <result property="firmDate"    column="firm_date"    />
+        <result property="factoryDataAuditStatus"    column="factory_data_audit_status"    />
+        <result property="outPlanDate"    column="out_plan_date"    />
+        <result property="orderQuantity"    column="order_quantity"    />
+        <result property="unit"    column="unit"    />
+        <result property="currency"    column="currency"    />
+        <result property="operator"    column="operator"    />
+        <result property="finishedProduct"    column="finished_product"    />
+        <result property="operatorDate"    column="operator_date"    />
+        <result property="finishedPackagedProduct"    column="finished_packaged_product"    />
+        <result property="formStatus"    column="form_status"    />
+        <result property="approvalDate"    column="approval_date"    />
+        <result property="approver"    column="approver"    />
+        <result property="creator"    column="creator"    />
+        <result property="creationDate"    column="creation_date"    />
+        <result property="modifier"    column="modifier"    />
+        <result property="modificationDate"    column="modification_date"    />
+        <result property="innerOrder"    column="inner_order"    />
+    </resultMap>
+
+    <resultMap id="ProductionPlanManagementProductionPlanProcessDetailResult" type="ProductionPlanManagement" extends="ProductionPlanManagementResult">
+        <collection property="productionPlanProcessDetailList" notNullColumn="sub_id" javaType="java.util.List" resultMap="ProductionPlanProcessDetailResult" />
+    </resultMap>
+
+    <resultMap type="ProductionPlanProcessDetail" id="ProductionPlanProcessDetailResult">
+        <result property="id"    column="sub_id"    />
+        <result property="productionPlanId"    column="sub_production_plan_id"    />
+        <result property="salesDetailId"    column="sub_sales_detail_id"    />
+        <result property="productionOrderNo"    column="sub_production_order_no"    />
+        <result property="materialId"    column="sub_material_id"    />
+        <result property="materialCode"    column="sub_material_code"    />
+        <result property="materialType"    column="sub_material_type"    />
+        <result property="materialName"    column="sub_material_name"    />
+        <result property="materialDescription"    column="sub_material_description"    />
+        <result property="branchFactory"    column="sub_branch_factory"    />
+        <result property="productionWorkCenter"    column="sub_production_work_center"    />
+        <result property="lowerDepartment"    column="sub_lower_department"    />
+        <result property="productionSequence"    column="sub_production_sequence"    />
+        <result property="toolingNumber"    column="sub_tooling_number"    />
+        <result property="bomProcessId"    column="sub_bom_process_id"    />
+        <result property="processCode"    column="sub_process_code"    />
+        <result property="processName"    column="sub_process_name"    />
+        <result property="colorCode"    column="sub_color_code"    />
+        <result property="color"    column="sub_color"    />
+        <result property="orderProductionRequirement"    column="sub_order_production_requirement"    />
+        <result property="productionPcNumber"    column="sub_production_pc_number"    />
+        <result property="productionNumber"    column="sub_production_number"    />
+        <result property="productionUnit"    column="sub_production_unit"    />
+        <result property="matchingDate"    column="sub_matching_date"    />
+        <result property="latestMatchingDate"    column="sub_latest_matching_date"    />
+        <result property="deliveryDateNumber"    column="sub_delivery_date_number"    />
+        <result property="takeTime"    column="sub_take_time"    />
+        <result property="dayProductionQuantity"    column="sub_day_production_quantity"    />
+        <result property="blowoutPerOutputCount"    column="sub_blowout_per_output_count"    />
+        <result property="blowoutPerBlowTime"    column="sub_blowout_per_blow_time"    />
+        <result property="silkScreenCount"    column="sub_silk_screen_count"    />
+        <result property="creator"    column="sub_creator"    />
+        <result property="creationDate"    column="sub_creation_date"    />
+        <result property="modifier"    column="sub_modifier"    />
+        <result property="modificationDate"    column="sub_modification_date"    />
+    </resultMap>
+
+    <sql id="selectProductionPlanManagementVo">
+        select a.*
+        from production_plan_management a
+    </sql>
+
+    <select id="selectProductionPlanManagementList" parameterType="ProductionPlanManagement"  resultMap="ProductionPlanManagementResult" >
+        <include refid="selectProductionPlanManagementVo"/>
+        <where>  
+            <if test="standardOrder != null  and standardOrder != ''"> and a.standard_order like concat('%', #{standardOrder}, '%')</if>
+            <if test="productNo != null  and productNo != ''"> and a.product_no like concat('%', #{productNo}, '%')</if>
+            <if test="materialDescription != null  and materialDescription != ''"> and a.material_description like concat('%', #{materialDescription}, '%')</if>
+            <if test="materialCode != null  and materialCode != ''">
+                AND EXISTS (select 1 from production_plan_material d where d.production_plan_id = a.id and d.material_code like concat(#{materialCode}, '%'))
+            </if>
+            <if test="routeMaterialCode != null  and routeMaterialCode != ''">
+                AND EXISTS (select 1 from production_plan_process_detail d where d.production_plan_id = a.id and d.material_code like concat(#{routeMaterialCode}, '%'))
+            </if>
+            <if test="parentMaterialCode != null  and parentMaterialCode != ''">
+                AND EXISTS (select 1 from production_plan_material d where d.production_plan_id = a.id and d.parent_material_code like concat(#{parentMaterialCode}, '%'))
+            </if>
+            <if test="routeProductionOrderNo != null  and routeProductionOrderNo != ''">
+                AND EXISTS (select 1 from production_plan_process_detail d where d.production_plan_id = a.id and d.production_order_no like concat(#{routeProductionOrderNo}, '%'))
+            </if>
+            <if test="productionOrderNo != null  and productionOrderNo != ''">
+                AND EXISTS (select 1 from production_plan_material d where d.production_plan_id = a.id and d.production_order_no like concat(#{productionOrderNo}, '%'))
+            </if>
+            <if test="marking != null  and marking != ''"> and a.marking like concat('%', #{marking}, '%')</if>
+            <if test="orderStatus != null  and orderStatus != ''"> and a.order_status = #{orderStatus}</if>
+            <if test="formStatus != null  and formStatus != ''"> and a.form_status = #{formStatus}</if>
+            <if test="params.beginInspectionDate != null and params.beginInspectionDate != '' and params.endInspectionDate != null and params.endInspectionDate != ''"> and a.inspection_date between #{params.beginInspectionDate} and #{params.endInspectionDate}</if>
+            <if test="branchFactory != null  and branchFactory != ''"> and a.branch_factory = #{branchFactory}</if>
+            <if test="foreignTrade != null  and foreignTrade != ''"> and a.foreign_trade like concat('%', #{foreignTrade}, '%')</if>
+            <if test="params.beginFirmDate != null and params.beginFirmDate != '' and params.endFirmDate != null and params.endFirmDate != ''"> and a.firm_date between #{params.beginFirmDate} and #{params.endFirmDate}</if>
+            <if test="params.beginCreationDate != null and params.beginCreationDate != '' and params.endCreationDate != null and params.endCreationDate != ''"> and a.creation_date between #{params.beginCreationDate} and #{params.endCreationDate}</if>
+            <if test="innerOrder != null "> and a.inner_order = #{innerOrder}</if>
+        </where>
+        order by a.id desc
+    </select>
+
+    <sql id="selectProductionPlanManagementWithProcessDetail">
+        select a.id, a.sales_contract_id, a.contract_number, a.sales_detail_id, a.size_book_id, a.size_book_number, a.standard_order, a.sales_number, a.product_no, a.material_description, a.marking, a.order_status, a.inspection_date, a.project_number, a.branch_factory, a.foreign_trade, a.firm_date, a.factory_data_audit_status, a.out_plan_date, a.order_quantity, a.unit, a.currency,  a.operator, a.operator_date, a.form_status, a.finished_product, a.operator_date, a.finished_packaged_product, a.approver, a.creator, a.creation_date, a.modifier, a.modification_date,
+               a.inner_order, b.id as sub_id, b.production_plan_id as sub_production_plan_id, b.sales_detail_id as sub_sales_detail_id, b.bom_process_id as sub_bom_process_id, b.production_order_no as sub_production_order_no, b.material_id as sub_material_id, b.material_code as sub_material_code, b.material_type as sub_material_type, b.material_name as sub_material_name, b.material_description as sub_material_description, b.branch_factory as sub_branch_factory, b.production_work_center as sub_production_work_center, b.lower_department as sub_lower_department,
+               b.production_sequence as sub_production_sequence, b.tooling_number as sub_tooling_number, b.process_name as sub_process_name, b.color_code as sub_color_code, b.color as sub_color, b.order_production_requirement as sub_order_production_requirement,
+               b.production_pc_number as sub_production_pc_number, b.production_number as sub_production_number , b.production_unit as sub_production_unit,
+               b.matching_date as sub_matching_date, b.latest_matching_date as sub_latest_matching_date, b.delivery_date_number as sub_delivery_date_number, b.take_time as sub_take_time, b.day_production_quantity as sub_day_production_quantity,
+               b.blowout_per_output_count as sub_blowout_per_output_count, b.blowout_per_blow_time as sub_blowout_per_blow_time, b.silk_screen_count as sub_silk_screen_count,
+               b.creator as sub_creator, b.creation_date as sub_creation_date, b.modifier as sub_modifier, b.modification_date as sub_modification_date
+        from production_plan_management a
+                 left join production_plan_process_detail b on b.production_plan_id = a.id
+    </sql>
+
+    <select id="selectProductionPlanManagementById" parameterType="Long" resultMap="ProductionPlanManagementProductionPlanProcessDetailResult">
+        <include refid="selectProductionPlanManagementWithProcessDetail"/>
+        where a.id = #{id}
+    </select>
+        
+    <insert id="insertProductionPlanManagement" parameterType="ProductionPlanManagement" useGeneratedKeys="true" keyProperty="id">
+        insert into production_plan_management
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="salesContractId != null">sales_contract_id,</if>
+            <if test="contractNumber != null and contractNumber != ''">contract_number,</if>
+            <if test="salesDetailId != null">sales_detail_id,</if>
+            <if test="sizeBookId != null">size_book_id,</if>
+            <if test="sizeBookNumber != null">size_book_number,</if>
+            <if test="standardOrder != null">standard_order,</if>
+            <if test="salesNumber != null">sales_number,</if>
+            <if test="productNo != null">product_no,</if>
+            <if test="materialDescription != null">material_description,</if>
+            <if test="marking != null">marking,</if>
+            <if test="orderStatus != null">order_status,</if>
+            <if test="inspectionDate != null">inspection_date,</if>
+            <if test="projectNumber != null">project_number,</if>
+            <if test="branchFactory != null">branch_factory,</if>
+            <if test="foreignTrade != null">foreign_trade,</if>
+            <if test="firmDate != null">firm_date,</if>
+            <if test="factoryDataAuditStatus != null">factory_data_audit_status,</if>
+            <if test="outPlanDate != null">out_plan_date,</if>
+            <if test="orderQuantity != null">order_quantity,</if>
+            <if test="unit != null">unit,</if>
+            <if test="currency != null">currency,</if>
+            <if test="operator != null">operator,</if>
+            <if test="finishedProduct != null">finished_product,</if>
+            <if test="operatorDate != null">operator_date,</if>
+            <if test="finishedPackagedProduct != null">finished_packaged_product,</if>
+            <if test="formStatus != null">form_status,</if>
+            <if test="approvalDate != null">approval_date,</if>
+            <if test="approver != null">approver,</if>
+            <if test="creator != null">creator,</if>
+            <if test="creationDate != null">creation_date,</if>
+            <if test="modifier != null">modifier,</if>
+            <if test="modificationDate != null">modification_date,</if>
+            <if test="innerOrder != null">inner_order,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="salesContractId != null">#{salesContractId},</if>
+            <if test="contractNumber != null and contractNumber != ''">#{contractNumber},</if>
+            <if test="salesDetailId != null">#{salesDetailId},</if>
+            <if test="sizeBookId != null">#{sizeBookId},</if>
+            <if test="sizeBookNumber != null">#{sizeBookNumber},</if>
+            <if test="standardOrder != null">#{standardOrder},</if>
+            <if test="salesNumber != null">#{salesNumber},</if>
+            <if test="productNo != null">#{productNo},</if>
+            <if test="materialDescription != null">#{materialDescription},</if>
+            <if test="marking != null">#{marking},</if>
+            <if test="orderStatus != null">#{orderStatus},</if>
+            <if test="inspectionDate != null">#{inspectionDate},</if>
+            <if test="projectNumber != null">#{projectNumber},</if>
+            <if test="branchFactory != null">#{branchFactory},</if>
+            <if test="foreignTrade != null">#{foreignTrade},</if>
+            <if test="firmDate != null">#{firmDate},</if>
+            <if test="factoryDataAuditStatus != null">#{factoryDataAuditStatus},</if>
+            <if test="outPlanDate != null">#{outPlanDate},</if>
+            <if test="orderQuantity != null">#{orderQuantity},</if>
+            <if test="unit != null">#{unit},</if>
+            <if test="currency != null">#{currency},</if>
+            <if test="operator != null">#{operator},</if>
+            <if test="finishedProduct != null">#{finishedProduct},</if>
+            <if test="operatorDate != null">#{operatorDate},</if>
+            <if test="finishedPackagedProduct != null">#{finishedPackagedProduct},</if>
+            <if test="formStatus != null">#{formStatus},</if>
+            <if test="approvalDate != null">#{approvalDate},</if>
+            <if test="approver != null">#{approver},</if>
+            <if test="creator != null">#{creator},</if>
+            <if test="creationDate != null">#{creationDate},</if>
+            <if test="modifier != null">#{modifier},</if>
+            <if test="modificationDate != null">#{modificationDate},</if>
+            <if test="innerOrder != null">#{innerOrder},</if>
+         </trim>
+    </insert>
+
+
+    <update id="updateProductionPlanManagementWithoutNullCheck" parameterType="ProductionPlanManagement">
+        update production_plan_management
+        <trim prefix="SET" suffixOverrides=",">
+            sales_contract_id = #{salesContractId},
+            contract_number = #{contractNumber},
+            sales_detail_id = #{salesDetailId},
+            size_book_id = #{sizeBookId},
+            size_book_number = #{sizeBookNumber},
+            standard_order = #{standardOrder},
+            sales_number = #{salesNumber},
+            product_no = #{productNo},
+            material_description = #{materialDescription},
+            marking = #{marking},
+            order_status = #{orderStatus},
+            inspection_date = #{inspectionDate},
+            project_number = #{projectNumber},
+            branch_factory = #{branchFactory},
+            foreign_trade = #{foreignTrade},
+            firm_date = #{firmDate},
+            factory_data_audit_status = #{factoryDataAuditStatus},
+            out_plan_date = #{outPlanDate},
+            order_quantity = #{orderQuantity},
+            unit = #{unit},
+            currency = #{currency},
+            operator = #{operator},
+            finished_product = #{finishedProduct},
+            operator_date = #{operatorDate},
+            finished_packaged_product = #{finishedPackagedProduct},
+            form_status = #{formStatus},
+            approval_date = #{approvalDate},
+            approver = #{approver},
+            modifier = #{modifier},
+            modification_date = #{modificationDate},
+            inner_order = #{innerOrder}
+        </trim>
+        where id = #{id}
+    </update>
+
+    <update id="updateProductionPlanManagement" parameterType="ProductionPlanManagement">
+        update production_plan_management
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="salesContractId != null">sales_contract_id = #{salesContractId},</if>
+            <if test="contractNumber != null and contractNumber != ''">contract_number = #{contractNumber},</if>
+            <if test="salesDetailId != null">sales_detail_id = #{salesDetailId},</if>
+            <if test="sizeBookId != null">size_book_id = #{sizeBookId},</if>
+            <if test="sizeBookNumber != null">size_book_number = #{sizeBookNumber},</if>
+            <if test="standardOrder != null">standard_order = #{standardOrder},</if>
+            <if test="salesNumber != null">sales_number = #{salesNumber},</if>
+            <if test="productNo != null">product_no = #{productNo},</if>
+            <if test="materialDescription != null">material_description = #{materialDescription},</if>
+            <if test="marking != null">marking = #{marking},</if>
+            <if test="orderStatus != null">order_status = #{orderStatus},</if>
+            <if test="inspectionDate != null">inspection_date = #{inspectionDate},</if>
+            <if test="projectNumber != null">project_number = #{projectNumber},</if>
+            <if test="branchFactory != null">branch_factory = #{branchFactory},</if>
+            <if test="foreignTrade != null">foreign_trade = #{foreignTrade},</if>
+            <if test="firmDate != null">firm_date = #{firmDate},</if>
+            <if test="factoryDataAuditStatus != null">factory_data_audit_status = #{factoryDataAuditStatus},</if>
+            <if test="outPlanDate != null">out_plan_date = #{outPlanDate},</if>
+            <if test="orderQuantity != null">order_quantity = #{orderQuantity},</if>
+            <if test="unit != null">unit = #{unit},</if>
+            <if test="currency != null">currency = #{currency},</if>
+            <if test="operator != null">operator = #{operator},</if>
+            <if test="finishedProduct != null">finished_product = #{finishedProduct},</if>
+            <if test="operatorDate != null">operator_date = #{operatorDate},</if>
+            <if test="finishedPackagedProduct != null">finished_packaged_product = #{finishedPackagedProduct},</if>
+            <if test="formStatus != null">form_status = #{formStatus},</if>
+            <if test="approvalDate != null">approval_date = #{approvalDate},</if>
+            <if test="approver != null">approver = #{approver},</if>
+            <if test="creator != null">creator = #{creator},</if>
+            <if test="creationDate != null">creation_date = #{creationDate},</if>
+            <if test="modifier != null">modifier = #{modifier},</if>
+            <if test="modificationDate != null">modification_date = #{modificationDate},</if>
+            <if test="innerOrder != null">inner_order = #{innerOrder},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteProductionPlanManagementById" parameterType="Long">
+        delete from production_plan_management where id = #{id}
+    </delete>
+
+    <delete id="deleteProductionPlanManagementBySalesDetailId" parameterType="Long">
+        delete from production_plan_management where sales_detail_id = #{id}
+    </delete>
+
+    <delete id="deleteProductionPlanManagementBySalesContractId" parameterType="Long">
+        delete from production_plan_management where sales_contract_id = #{id}
+    </delete>
+
+    <select id="selectProductionPlanManagementBySalesContractId" parameterType="Long" resultMap="ProductionPlanManagementProductionPlanProcessDetailResult">
+        <include refid="selectProductionPlanManagementWithProcessDetail"/>
+        where a.sales_contract_id = #{id}
+    </select>
+
+
+    <delete id="deleteProductionPlanManagementByIds" parameterType="String">
+        delete from production_plan_management where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+    
+    <delete id="deleteProductionPlanProcessDetailByProductionPlanIds" parameterType="String">
+        delete from production_plan_process_detail where production_plan_id in 
+        <foreach item="productionPlanId" collection="array" open="(" separator="," close=")">
+            #{productionPlanId}
+        </foreach>
+    </delete>
+
+    <delete id="deleteProductionPlanProcessDetailByProductionPlanId" parameterType="Long">
+        delete from production_plan_process_detail where production_plan_id = #{productionPlanId}
+    </delete>
+
+    <insert id="batchProductionPlanProcessDetail">
+        insert into production_plan_process_detail( id, production_plan_id, sales_detail_id, bom_process_id, production_order_no, material_id, material_code, material_type, material_name, material_description, branch_factory, production_work_center, lower_department, production_sequence, tooling_number, process_name, color_code, color, order_production_requirement, production_pc_number, production_number, production_unit,  matching_date, latest_matching_date, delivery_date_number, take_time,  day_production_quantity, blowout_per_output_count, blowout_per_blow_time,  silk_screen_count, creator, creation_date, modifier, modification_date) values
+		<foreach item="item" index="index" collection="list" separator=",">
+            ( #{item.id}, #{item.productionPlanId}, #{item.salesDetailId}, #{item.bomProcessId}, #{item.productionOrderNo}, #{item.materialId}, #{item.materialCode}, #{item.materialType}, #{item.materialName}, #{item.materialDescription}, #{item.branchFactory}, #{item.productionWorkCenter}, #{item.lowerDepartment}, #{item.productionSequence}, #{item.toolingNumber}, #{item.processName}, #{item.colorCode}, #{item.color}, #{item.orderProductionRequirement}, #{item.productionPcNumber}, #{item.productionNumber}, #{item.productionUnit},  #{item.matchingDate}, #{item.latestMatchingDate}, #{item.deliveryDateNumber}, #{item.takeTime}, #{item.dayProductionQuantity}, #{item.blowoutPerOutputCount}, #{item.blowoutPerBlowTime}, #{item.silkScreenCount}, #{item.creator}, #{item.creationDate}, #{item.modifier}, #{item.modificationDate})
+        </foreach>
+    </insert>
+
+    <insert id="insertProductionPlanProcessDetail" parameterType="ProductionPlanProcessDetail" useGeneratedKeys="true" keyProperty="id">
+        insert into production_plan_process_detail( id, production_plan_id, sales_detail_id, bom_process_id, production_order_no, material_id, material_code, material_type, material_name,  material_description, branch_factory, production_work_center, lower_department, production_sequence, tooling_number, process_name, color_code, color, order_production_requirement, production_pc_number, production_number, production_unit,  matching_date, latest_matching_date, delivery_date_number, take_time,  day_production_quantity, blowout_per_output_count, blowout_per_blow_time, silk_screen_count, creator, creation_date, modifier, modification_date)
+        values ( #{id}, #{productionPlanId}, #{salesDetailId}, #{bomProcessId}, #{productionOrderNo}, #{materialId}, #{materialCode}, #{materialType}, #{materialName}, #{materialDescription}, #{branchFactory}, #{productionWorkCenter}, #{lowerDepartment}, #{productionSequence}, #{toolingNumber}, #{processName}, #{colorCode}, #{color}, #{orderProductionRequirement}, #{productionPcNumber}, #{productionNumber}, #{productionUnit},  #{matchingDate}, #{latestMatchingDate}, #{deliveryDateNumber}, #{takeTime}, #{dayProductionQuantity}, #{blowoutPerOutputCount}, #{blowoutPerBlowTime}, #{silkScreenCount}, #{creator}, #{creationDate}, #{modifier}, #{modificationDate})
+    </insert>
+
+</mapper>

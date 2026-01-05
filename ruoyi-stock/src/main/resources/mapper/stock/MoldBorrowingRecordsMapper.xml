@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.stock.mapper.MoldBorrowingRecordsMapper">
+
+    <resultMap type="MoldBorrowingRecords" id="MoldBorrowingRecordsResult">
+        <result property="id"    column="id"    />
+        <result property="moldId"    column="mold_id"    />
+        <result property="moldCode"    column="mold_code"    />
+        <result property="moldName"    column="mold_name"    />
+        <result property="oldMoldCode"    column="old_mold_code"    />
+        <result property="workCenter"    column="work_center"    />
+        <result property="borrowingStatus"    column="borrowing_status"    />
+        <result property="assetFactory"    column="asset_factory"    />
+        <result property="borrowingDestination"    column="borrowing_destination"    />
+        <result property="borrowingQuantity"    column="borrowing_quantity"    />
+        <result property="lender"    column="lender"    />
+        <result property="borrowingReceiver"    column="borrowing_receiver"    />
+        <result property="returnReceiver"    column="return_receiver"    />
+        <result property="documentDate"    column="document_date"    />
+        <result property="borrowingNumber"    column="borrowing_number"    />
+        <result property="borrowingReceiptDate"    column="borrowing_receipt_date"    />
+        <result property="returnReceiptDate"    column="return_receipt_date"    />
+        <result property="returnPerson"    column="return_person"    />
+        <result property="destinationShelf"    column="destination_shelf"    />
+        <result property="returnDate"    column="return_date"    />
+        <result property="moldType"    column="mold_type"    />
+        <result property="usageStatus"    column="usage_status"    />
+        <result property="remarks"    column="remarks"    />
+        <result property="documentStatus"    column="document_status"    />
+        <result property="approver"    column="approver"    />
+        <result property="approvalDate"    column="approval_date"    />
+        <result property="creator"    column="creator"    />
+        <result property="creationDate"    column="creation_date"    />
+        <result property="modifier"    column="modifier"    />
+        <result property="modificationDate"    column="modification_date"    />
+    </resultMap>
+
+    <sql id="selectMoldBorrowingRecordsVo">
+        select a.id, a.mold_id, a.mold_code, a.mold_name, a.old_mold_code, a.work_center, a.borrowing_status, a.asset_factory, a.borrowing_destination, a.borrowing_quantity, a.lender, a.borrowing_receiver, a.document_date, a.return_receiver, a.borrowing_number, a.borrowing_receipt_date, a.return_receipt_date, a.return_person, a.destination_shelf, a.return_date, a.mold_type, a.usage_status, a.remarks, a.document_status, a.approver, a.approval_date, a.creator, a.creation_date, a.modifier, a.modification_date from mold_borrowing_records a
+    </sql>
+
+    <select id="selectMoldBorrowingRecordsList" parameterType="MoldBorrowingRecords" resultMap="MoldBorrowingRecordsResult">
+        <include refid="selectMoldBorrowingRecordsVo"/>
+        <where>  
+            <if test="moldCode != null  and moldCode != ''"> and a.mold_code like concat('%', #{moldCode}, '%')</if>
+            <if test="moldName != null  and moldName != ''"> and a.mold_name like concat('%', #{moldName}, '%')</if>
+            <if test="oldMoldCode != null  and oldMoldCode != ''"> and a.old_mold_code like concat('%', #{oldMoldCode}, '%')</if>
+            <if test="borrowingStatus != null  and borrowingStatus != ''"> and a.borrowing_status = #{borrowingStatus}</if>
+            <if test="assetFactory != null  and assetFactory != ''"> and a.asset_factory = #{assetFactory}</if>
+            <if test="borrowingDestination != null  and borrowingDestination != ''"> and a.borrowing_destination = #{borrowingDestination}</if>
+            <if test="lender != null  and lender != ''"> and a.lender like concat('%', #{lender}, '%')</if>
+            <if test="params.beginDocumentDate != null and params.beginDocumentDate != '' and params.endDocumentDate != null and params.endDocumentDate != ''"> and a.document_date between #{params.beginDocumentDate} and #{params.endDocumentDate}</if>
+            <if test="borrowingNumber != null  and borrowingNumber != ''"> and a.borrowing_number like concat('%', #{borrowingNumber}, '%')</if>
+            <if test="params.beginBorrowingReceiptDate != null and params.beginBorrowingReceiptDate != '' and params.endBorrowingReceiptDate != null and params.endBorrowingReceiptDate != ''"> and a.borrowing_receipt_date between #{params.beginBorrowingReceiptDate} and #{params.endBorrowingReceiptDate}</if>
+            <if test="params.beginReturnReceiptDate != null and params.beginReturnReceiptDate != '' and params.endReturnReceiptDate != null and params.endReturnReceiptDate != ''"> and a.return_receipt_date between #{params.beginReturnReceiptDate} and #{params.endReturnReceiptDate}</if>
+        </where>
+        order by a.id desc
+    </select>
+    
+    <select id="selectMoldBorrowingRecordsById" parameterType="Long" resultMap="MoldBorrowingRecordsResult">
+        <include refid="selectMoldBorrowingRecordsVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertMoldBorrowingRecords" parameterType="MoldBorrowingRecords" useGeneratedKeys="true" keyProperty="id">
+        insert into mold_borrowing_records
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="moldId != null">mold_id,</if>
+            <if test="moldCode != null and moldCode != ''">mold_code,</if>
+            <if test="moldName != null and moldName != ''">mold_name,</if>
+            <if test="oldMoldCode != null">old_mold_code,</if>
+            <if test="workCenter != null and workCenter != ''">work_center,</if>
+            <if test="borrowingStatus != null">borrowing_status,</if>
+            <if test="assetFactory != null">asset_factory,</if>
+            <if test="borrowingDestination != null">borrowing_destination,</if>
+            <if test="borrowingQuantity != null">borrowing_quantity,</if>
+            <if test="lender != null">lender,</if>
+            <if test="borrowingReceiver != null">borrowing_receiver,</if>
+            <if test="returnReceiver != null">return_receiver,</if>
+            <if test="documentDate != null">document_date,</if>
+            <if test="borrowingNumber != null">borrowing_number,</if>
+            <if test="borrowingReceiptDate != null">borrowing_receipt_date,</if>
+            <if test="returnReceiptDate != null">return_receipt_date,</if>
+            <if test="returnPerson != null">return_person,</if>
+            <if test="destinationShelf != null">destination_shelf,</if>
+            <if test="returnDate != null">return_date,</if>
+            <if test="moldType != null">mold_type,</if>
+            <if test="usageStatus != null">usage_status,</if>
+            <if test="remarks != null">remarks,</if>
+            <if test="documentStatus != null">document_status,</if>
+            <if test="approver != null">approver,</if>
+            <if test="approvalDate != null">approval_date,</if>
+            <if test="creator != null">creator,</if>
+            <if test="creationDate != null">creation_date,</if>
+            <if test="modifier != null">modifier,</if>
+            <if test="modificationDate != null">modification_date,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="moldId != null">#{moldId},</if>
+            <if test="moldCode != null and moldCode != ''">#{moldCode},</if>
+            <if test="moldName != null and moldName != ''">#{moldName},</if>
+            <if test="oldMoldCode != null">#{oldMoldCode},</if>
+            <if test="workCenter != null and workCenter != ''">#{workCenter},</if>
+            <if test="borrowingStatus != null">#{borrowingStatus},</if>
+            <if test="assetFactory != null">#{assetFactory},</if>
+            <if test="borrowingDestination != null">#{borrowingDestination},</if>
+            <if test="borrowingQuantity != null">#{borrowingQuantity},</if>
+            <if test="lender != null">#{lender},</if>
+            <if test="borrowingReceiver != null">#{borrowingReceiver},</if>
+            <if test="returnReceiver != null">#{returnReceiver},</if>
+            <if test="documentDate != null">#{documentDate},</if>
+            <if test="borrowingNumber != null">#{borrowingNumber},</if>
+            <if test="borrowingReceiptDate != null">#{borrowingReceiptDate},</if>
+            <if test="returnReceiptDate != null">#{returnReceiptDate},</if>
+            <if test="returnPerson != null">#{returnPerson},</if>
+            <if test="destinationShelf != null">#{destinationShelf},</if>
+            <if test="returnDate != null">#{returnDate},</if>
+            <if test="moldType != null">#{moldType},</if>
+            <if test="usageStatus != null">#{usageStatus},</if>
+            <if test="remarks != null">#{remarks},</if>
+            <if test="documentStatus != null">#{documentStatus},</if>
+            <if test="approver != null">#{approver},</if>
+            <if test="approvalDate != null">#{approvalDate},</if>
+            <if test="creator != null">#{creator},</if>
+            <if test="creationDate != null">#{creationDate},</if>
+            <if test="modifier != null">#{modifier},</if>
+            <if test="modificationDate != null">#{modificationDate},</if>
+         </trim>
+    </insert>
+
+
+    <update id="updateMoldBorrowingRecordsWithoutNullCheck" parameterType="MoldBorrowingRecords">
+        update mold_borrowing_records
+        <trim prefix="SET" suffixOverrides=",">
+            mold_id = #{moldId},
+            mold_code = #{moldCode},
+            mold_name = #{moldName},
+            old_mold_code = #{oldMoldCode},
+            work_center = #{workCenter},
+            borrowing_status = #{borrowingStatus},
+            asset_factory = #{assetFactory},
+            borrowing_destination = #{borrowingDestination},
+            borrowing_quantity = #{borrowingQuantity},
+            lender = #{lender},
+            borrowing_receiver = #{borrowingReceiver},
+            return_receiver = #{returnReceiver},
+            document_date = #{documentDate},
+            borrowing_number = #{borrowingNumber},
+            borrowing_receipt_date = #{borrowingReceiptDate},
+            return_receipt_date = #{returnReceiptDate},
+            return_person = #{returnPerson},
+            destination_shelf = #{destinationShelf},
+            return_date = #{returnDate},
+            mold_type = #{moldType},
+            usage_status = #{usageStatus},
+            remarks = #{remarks},
+            document_status = #{documentStatus},
+            approver = #{approver},
+            approval_date = #{approvalDate},
+            modifier = #{modifier},
+            modification_date = #{modificationDate},
+        </trim>
+        where id = #{id}
+    </update>
+
+    <update id="updateMoldBorrowingRecords" parameterType="MoldBorrowingRecords">
+        update mold_borrowing_records
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="moldId != null">mold_id = #{moldId},</if>
+            <if test="moldCode != null and moldCode != ''">mold_code = #{moldCode},</if>
+            <if test="moldName != null and moldName != ''">mold_name = #{moldName},</if>
+            <if test="oldMoldCode != null">old_mold_code = #{oldMoldCode},</if>
+            <if test="workCenter != null and workCenter != ''">work_center = #{workCenter},</if>
+            <if test="borrowingStatus != null">borrowing_status = #{borrowingStatus},</if>
+            <if test="assetFactory != null">asset_factory = #{assetFactory},</if>
+            <if test="borrowingDestination != null">borrowing_destination = #{borrowingDestination},</if>
+            <if test="borrowingQuantity != null">borrowing_quantity = #{borrowingQuantity},</if>
+            <if test="lender != null">lender = #{lender},</if>
+            <if test="borrowingReceiver != null">borrowing_receiver = #{borrowingReceiver},</if>
+            <if test="returnReceiver != null">return_receiver = #{returnReceiver},</if>
+            <if test="documentDate != null">document_date = #{documentDate},</if>
+            <if test="borrowingNumber != null">borrowing_number = #{borrowingNumber},</if>
+            <if test="borrowingReceiptDate != null">borrowing_receipt_date = #{borrowingReceiptDate},</if>
+            <if test="returnReceiptDate != null">return_receipt_date = #{returnReceiptDate},</if>
+            <if test="returnPerson != null">return_person = #{returnPerson},</if>
+            <if test="destinationShelf != null">destination_shelf = #{destinationShelf},</if>
+            <if test="returnDate != null">return_date = #{returnDate},</if>
+            <if test="moldType != null">mold_type = #{moldType},</if>
+            <if test="usageStatus != null">usage_status = #{usageStatus},</if>
+            <if test="remarks != null">remarks = #{remarks},</if>
+            <if test="documentStatus != null">document_status = #{documentStatus},</if>
+            <if test="approver != null">approver = #{approver},</if>
+            <if test="approvalDate != null">approval_date = #{approvalDate},</if>
+            <if test="creator != null">creator = #{creator},</if>
+            <if test="creationDate != null">creation_date = #{creationDate},</if>
+            <if test="modifier != null">modifier = #{modifier},</if>
+            <if test="modificationDate != null">modification_date = #{modificationDate},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteMoldBorrowingRecordsById" parameterType="Long">
+        delete from mold_borrowing_records where id = #{id}
+    </delete>
+
+    <delete id="deleteMoldBorrowingRecordsByIds" parameterType="String">
+        delete from mold_borrowing_records where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

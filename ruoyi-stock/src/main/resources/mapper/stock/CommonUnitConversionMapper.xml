@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.stock.mapper.CommonUnitConversionMapper">
+    
+    <resultMap type="CommonUnitConversion" id="CommonUnitConversionResult">
+        <result property="id"    column="id"    />
+        <result property="mainUnit"    column="main_unit"    />
+        <result property="mainUnitDescription"    column="main_unit_description"    />
+        <result property="mainUnitBaseQuantity"    column="main_unit_base_quantity"    />
+        <result property="conversionUnit"    column="conversion_unit"    />
+        <result property="conversionUnitDescription"    column="conversion_unit_description"    />
+        <result property="conversionRate"    column="conversion_rate"    />
+        <result property="formStatus"    column="form_status"    />
+        <result property="remark"    column="remark"    />
+        <result property="approver"    column="approver"    />
+        <result property="approvalDate"    column="approval_date"    />
+        <result property="creator"    column="creator"    />
+        <result property="creationTime"    column="creation_time"    />
+        <result property="modifier"    column="modifier"    />
+        <result property="modificationTime"    column="modification_time"    />
+    </resultMap>
+
+    <sql id="selectCommonUnitConversionVo">
+         select a.id, a.main_unit, a.main_unit_description, a.main_unit_base_quantity, a.conversion_unit, a.conversion_unit_description, a.conversion_rate, a.form_status, a.remark, a.approver, a.approval_date, a.creator, a.creation_time, a.modifier, a.modification_time from common_unit_conversion a
+    </sql>
+
+    <select id="selectCommonUnitConversionList" parameterType="CommonUnitConversion"  resultMap="CommonUnitConversionResult" >
+        <include refid="selectCommonUnitConversionVo"/>
+        <where>  
+            <if test="mainUnit != null  and mainUnit != ''"> and a.main_unit like concat('%', #{mainUnit}, '%')</if>
+            <if test="conversionUnit != null  and conversionUnit != ''"> and a.conversion_unit like concat('%', #{conversionUnit}, '%')</if>
+            <if test="formStatus != null  and formStatus != ''"> and a.form_status = #{formStatus}</if>
+        </where>
+        order by a.id desc
+    </select>
+    
+    <select id="selectCommonUnitConversionById" parameterType="Long" resultMap="CommonUnitConversionResult">
+        <include refid="selectCommonUnitConversionVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertCommonUnitConversion" parameterType="CommonUnitConversion" useGeneratedKeys="true" keyProperty="id">
+        insert into common_unit_conversion
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="mainUnit != null">main_unit,</if>
+            <if test="mainUnitDescription != null">main_unit_description,</if>
+            <if test="mainUnitBaseQuantity != null">main_unit_base_quantity,</if>
+            <if test="conversionUnit != null">conversion_unit,</if>
+            <if test="conversionUnitDescription != null">conversion_unit_description,</if>
+            <if test="conversionRate != null">conversion_rate,</if>
+            <if test="formStatus != null">form_status,</if>
+            <if test="remark != null">remark,</if>
+            <if test="approver != null">approver,</if>
+            <if test="approvalDate != null">approval_date,</if>
+            <if test="creator != null">creator,</if>
+            <if test="creationTime != null">creation_time,</if>
+            <if test="modifier != null">modifier,</if>
+            <if test="modificationTime != null">modification_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="mainUnit != null">#{mainUnit},</if>
+            <if test="mainUnitDescription != null">#{mainUnitDescription},</if>
+            <if test="mainUnitBaseQuantity != null">#{mainUnitBaseQuantity},</if>
+            <if test="conversionUnit != null">#{conversionUnit},</if>
+            <if test="conversionUnitDescription != null">#{conversionUnitDescription},</if>
+            <if test="conversionRate != null">#{conversionRate},</if>
+            <if test="formStatus != null">#{formStatus},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="approver != null">#{approver},</if>
+            <if test="approvalDate != null">#{approvalDate},</if>
+            <if test="creator != null">#{creator},</if>
+            <if test="creationTime != null">#{creationTime},</if>
+            <if test="modifier != null">#{modifier},</if>
+            <if test="modificationTime != null">#{modificationTime},</if>
+         </trim>
+    </insert>
+
+
+    <update id="updateCommonUnitConversionWithoutNullCheck" parameterType="CommonUnitConversion">
+        update common_unit_conversion
+        <trim prefix="SET" suffixOverrides=",">
+                main_unit = #{mainUnit},
+                main_unit_description = #{mainUnitDescription},
+                main_unit_base_quantity = #{mainUnitBaseQuantity},
+                conversion_unit = #{conversionUnit},
+                conversion_unit_description = #{conversionUnitDescription},
+                conversion_rate = #{conversionRate},
+                form_status = #{formStatus},
+                remark = #{remark},
+                approver = #{approver},
+                approval_date = #{approvalDate},
+                modifier = #{modifier},
+                modification_time = #{modificationTime},
+        </trim>
+        where id = #{id}
+    </update>
+
+    <update id="updateCommonUnitConversion" parameterType="CommonUnitConversion">
+        update common_unit_conversion
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="mainUnit != null">main_unit = #{mainUnit},</if>
+            <if test="mainUnitDescription != null">main_unit_description = #{mainUnitDescription},</if>
+            <if test="mainUnitBaseQuantity != null">main_unit_base_quantity = #{mainUnitBaseQuantity},</if>
+            <if test="conversionUnit != null">conversion_unit = #{conversionUnit},</if>
+            <if test="conversionUnitDescription != null">conversion_unit_description = #{conversionUnitDescription},</if>
+            <if test="conversionRate != null">conversion_rate = #{conversionRate},</if>
+            <if test="formStatus != null">form_status = #{formStatus},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="approver != null">approver = #{approver},</if>
+            <if test="approvalDate != null">approval_date = #{approvalDate},</if>
+            <if test="creator != null">creator = #{creator},</if>
+            <if test="creationTime != null">creation_time = #{creationTime},</if>
+            <if test="modifier != null">modifier = #{modifier},</if>
+            <if test="modificationTime != null">modification_time = #{modificationTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteCommonUnitConversionById" parameterType="Long">
+        delete from common_unit_conversion where id = #{id}
+    </delete>
+
+    <delete id="deleteCommonUnitConversionByIds" parameterType="String">
+        delete from common_unit_conversion where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>
